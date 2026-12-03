@@ -1,42 +1,49 @@
-import React from 'react';
-import { Link } from 'react-router-dom';
-import {
-  FaInstagram,
-  FaFacebook,
-  FaWhatsapp
-} from 'react-icons/fa';
+import React from "react";
+import { Link } from "react-router-dom";
+import { FaInstagram, FaFacebook, FaPinterest } from "react-icons/fa";
 
 function Footer() {
   return (
-    <footer className="footer-section">
-
+    <footer className="luxury-footer">
       <div className="container">
 
-        <div className="row py-5">
+        <div className="row g-4">
 
           <div className="col-md-4">
-            <h2 className="footer-logo">THREADORA<span>.</span></h2>
+            <img
+              src="/rare-luxe-logo.webp"
+              className="footer-logo"
+              alt="Rare Luxe"
+            />
+
             <p>
-              Wear your style. Define your identity.
-              Discover premium fashion with us.
+              Luxury is not just what you wear.
+              It is how you express yourself.
             </p>
           </div>
 
-          <div className="col-md-4">
-            <h5>Quick Links</h5>
+          <div className="col-md-2">
+            <h5>EXPLORE</h5>
             <Link to="/">Home</Link>
             <Link to="/about">About</Link>
+            <Link to="/brands">Brands</Link>
             <Link to="/products">Products</Link>
-            <Link to="/contact">Contact</Link>
           </div>
 
-          <div className="col-md-4">
-            <h5>Follow Us</h5>
+          <div className="col-md-3">
+            <h5>SUPPORT</h5>
+            <Link to="/contact">Contact Us</Link>
+            <Link to="/faqs">FAQs</Link>
+            <Link to="/gallery">Gallery</Link>
+          </div>
+
+          <div className="col-md-3">
+            <h5>FOLLOW US</h5>
 
             <div className="social-icons">
-              <a href="https://instagram.com" aria-label="Instagram"><FaInstagram /></a>
-              <a href="https://facebook.com" aria-label="Facebook"><FaFacebook /></a>
-              <a href="https://whatsapp.com" aria-label="WhatsApp"><FaWhatsapp /></a>
+              <FaInstagram />
+              <FaFacebook />
+              <FaPinterest />
             </div>
           </div>
 
@@ -44,9 +51,9 @@ function Footer() {
 
         <hr />
 
-        <div className="text-center py-3">
-          © 2026 THREADORA. All Rights Reserved.
-        </div>
+        <p className="copyright">
+          © 2026 RARE LUXE. All Rights Reserved.
+        </p>
 
       </div>
     </footer>

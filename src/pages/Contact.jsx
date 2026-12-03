@@ -1,59 +1,59 @@
-import React from 'react';
-import { FaEnvelope, FaPhone, FaMapMarkerAlt } from 'react-icons/fa';
+import React, { useState } from "react";
 
 function Contact() {
+  const [submitted, setSubmitted] = useState(false);
 
   const handleSubmit = (e) => {
     e.preventDefault();
-    alert("Thank you for contacting THREADORA!");
+    setSubmitted(true);
     e.target.reset();
   };
 
   return (
-    <section className="contact-section section-padding">
+    <section className="section-padding">
       <div className="container">
 
-        <div className="text-center section-heading">
-          <span className="section-label">GET IN TOUCH</span>
-          <h2>Contact Us</h2>
-          <p>We would love to hear from you.</p>
+        <div className="text-center">
+          <p className="gold-text">WE WOULD LOVE TO HEAR FROM YOU</p>
+          <h1 className="section-title">CONTACT US</h1>
         </div>
 
-        <div className="row mt-5">
+        <div className="row mt-5 g-5">
 
-          <div className="col-md-5 contact-info">
+          <div className="col-md-5">
+            <h3 className="gold-heading">GET IN TOUCH</h3>
 
-            <h3>Let's Talk Fashion.</h3>
+            <p>Have a question? Our team is here to help.</p>
 
-            <p><FaEnvelope /> hello@threadora.com</p>
-            <p><FaPhone /> +91 98765 43210</p>
-            <p><FaMapMarkerAlt /> Ahmedabad, Gujarat, India</p>
-
+            <p><strong>Email:</strong> support@rareluxe.com</p>
+            <p><strong>Phone:</strong> +91 98765 43210</p>
+            <p><strong>Location:</strong> India</p>
           </div>
 
           <div className="col-md-7">
+            <form className="contact-form" onSubmit={handleSubmit}>
 
-            <form onSubmit={handleSubmit} className="contact-form">
+              <input className="form-control" placeholder="Your Name" required />
 
-              <input type="text" className="form-control mb-3"
-                placeholder="Your Name" required />
+              <input type="email" className="form-control" placeholder="Your Email" required />
 
-              <input type="email" className="form-control mb-3"
-                placeholder="Your Email" required />
+              <input className="form-control" placeholder="Subject" required />
 
-              <input type="tel" className="form-control mb-3"
-                placeholder="Phone Number" />
+              <textarea className="form-control" rows="5" placeholder="Your Message" required />
 
-              <textarea className="form-control mb-3"
-                rows="5" placeholder="Your Message" required></textarea>
-
-              <button className="btn btn-dark w-100">
-                Send Message
+              <button className="gold-btn" type="submit">
+                SEND MESSAGE
               </button>
 
-            </form>
+              {submitted && (
+                <p className="gold-text mt-3">
+                  Thank you! Your message has been received in this demo.
+                </p>
+              )}
 
+            </form>
           </div>
+
         </div>
       </div>
     </section>

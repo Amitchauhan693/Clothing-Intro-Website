@@ -1,38 +1,33 @@
-import React from 'react';
+import React from "react";
 
 function Gallery() {
-
   const images = [
+    "photo-1441986300917-64674bd600d8",
     "photo-1483985988355-763728e1935b",
-    "photo-1529139574466-a303027c1d8b",
-    "photo-1515886657613-9f3515b0c78f",
-    "photo-1539109136881-3be0616acf4b",
     "photo-1490481651871-ab68de25d43d",
-    "photo-1509631179647-0177331693ae"
+    "photo-1487222477894-8943e31ef7b2",
+    "photo-1515886657613-9f3515b0c78f",
+    "photo-1529139574466-a303027c1d8b"
   ];
 
   return (
-    <section className="gallery-section section-padding">
-      <div className="container">
+    <section className="section-padding">
+      <div className="container text-center">
+        <p className="gold-text">STYLE INSPIRATION</p>
+        <h1 className="section-title">FASHION GALLERY</h1>
 
-        <div className="text-center section-heading">
-          <span className="section-label">OUR COLLECTION</span>
-          <h2>Fashion Inspiration Gallery</h2>
-          <p>Explore the world of modern fashion.</p>
-        </div>
-
-        <div className="row g-3">
-          {images.map((img, index) => (
-            <div className="col-md-4 col-6" key={index}>
-              <img
-                src={`https://images.unsplash.com/${img}?w=700`}
-                className="img-fluid gallery-img"
-                alt="Fashion Collection"
-              />
+        <div className="row g-4 mt-4">
+          {images.map((image, index) => (
+            <div className="col-md-4 col-sm-6" key={index}>
+              <div className="gallery-image">
+                <img
+                  src={`https://images.unsplash.com/${image}?auto=format&fit=crop&w=800&q=85`}
+                  alt="Fashion Gallery"
+                />
+              </div>
             </div>
           ))}
         </div>
-
       </div>
     </section>
   );
