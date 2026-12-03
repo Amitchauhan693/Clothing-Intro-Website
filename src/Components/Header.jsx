@@ -8,7 +8,7 @@ function Header() {
       <div className="container">
 
         <Link className="navbar-brand brand-logo" to="/">
-          THREADORA<span>.</span>
+          RARE LUXE<span>.</span>
         </Link>
 
         <button

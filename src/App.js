@@ -4,12 +4,12 @@ import { BrowserRouter, Routes, Route } from 'react-router-dom';
 import Header from './Components/Header';
 import Footer from './Components/Footer';
 
-import Home from './Pages/Home';
-import About from './Pages/About';
-import Products from './Pages/Products';
-import Gallery from './Pages/Gallery';
-import FAQs from './Pages/FAQs';
-import Contact from './Pages/Contact';
+import Home from './pages/Home';
+import About from './pages/About';
+import Products from './pages/Products';
+import Gallery from './pages/Gallery';
+import FAQs from './pages/FAQs';
+import Contact from './pages/Contact';
 
 import CTA from './Sections/CTA';
 
