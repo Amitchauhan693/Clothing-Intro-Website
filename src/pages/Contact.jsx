@@ -27,7 +27,7 @@ function Contact() {
 
             <p><strong>Email:</strong> support@rareluxe.com</p>
             <p><strong>Phone:</strong> +91 98765 43210</p>
-            <p><strong>Location:</strong> India</p>
+            <p><strong>Location:</strong> Vadodara Gujarat India</p>
           </div>
 
           <div className="col-md-7">
@@ -44,7 +44,7 @@ function Contact() {
               <input 
                 type="email" 
                 className="form-control" 
-                placeholder="name@example.com" 
+                placeholder="Name@example.com" 
                 pattern="[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.com$"
                 title="Email format 'name@example.com' hona chahiye aur end mein .com hona zaroori hai"
                 required 
