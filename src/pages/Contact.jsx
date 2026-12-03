@@ -44,7 +44,7 @@ function Contact() {
               <input 
                 type="email" 
                 className="form-control" 
-                placeholder="Your Email (e.g. name@example.com)" 
+                placeholder="name@example.com" 
                 pattern="[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.com$"
                 title="Email format 'name@example.com' hona chahiye aur end mein .com hona zaroori hai"
                 required 
@@ -54,7 +54,7 @@ function Contact() {
               <input 
                 type="tel" 
                 className="form-control" 
-                placeholder="Mobile Number (10 digits)" 
+                placeholder="Mobile Number" 
                 pattern="[0-9]{10}"
                 maxLength="10"
                 onInput={(e) => {
