@@ -429,20 +429,22 @@ a {
   display: flex;
   align-items: center;
   flex-wrap: wrap;
-  gap: 18px;
-  font-size: 22px;
+  gap: 22px;
+  font-size: 28px;
 }
 
 .social-icons a {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   margin: 0;
   color: var(--gold-light);
+  transition: transform 0.3s ease, color 0.3s ease;
 }
 
 .social-icons a:hover {
   color: var(--gold);
-  transform: translateY(-3px);
+  transform: translateY(-3px) scale(1.12);
 }
 
 .copyright {
@@ -485,5 +487,10 @@ a {
 
   .product-image {
     height: 280px;
+  }
+
+  .social-icons {
+    font-size: 24px;
+    gap: 18px;
   }
 }
