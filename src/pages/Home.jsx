@@ -5,6 +5,16 @@ function Home() {
   return (
     <>
       <section className="hero-section">
+        <video
+          className="hero-video-bg"
+          autoPlay
+          loop
+          muted
+          playsInline
+        >
+          <source src="/women-hero.mp4.mp4" type="video/mp4" />
+        </video>
+
         <div className="hero-overlay"></div>
 
         <div className="container hero-content">
