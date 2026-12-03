@@ -427,9 +427,22 @@ a {
 
 .social-icons {
   display: flex;
-  gap: 20px;
-  color: var(--gold);
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 18px;
   font-size: 22px;
+}
+
+.social-icons a {
+  display: inline-flex;
+  align-items: center;
+  margin: 0;
+  color: var(--gold-light);
+}
+
+.social-icons a:hover {
+  color: var(--gold);
+  transform: translateY(-3px);
 }
 
 .copyright {

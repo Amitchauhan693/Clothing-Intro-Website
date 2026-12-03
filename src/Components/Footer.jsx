@@ -1,14 +1,41 @@
 import React from "react";
 import { Link } from "react-router-dom";
-import { FaInstagram, FaFacebook, FaPinterest } from "react-icons/fa";
+import { FaInstagram, FaFacebook, FaPinterest, FaYoutube } from "react-icons/fa";
+import { FaXTwitter } from "react-icons/fa6";
 
 function Footer() {
+  const socialLinks = [
+    {
+      name: "Instagram",
+      url: "https://www.instagram.com/",
+      icon: <FaInstagram />,
+    },
+    {
+      name: "Facebook",
+      url: "https://www.facebook.com/",
+      icon: <FaFacebook />,
+    },
+    {
+      name: "Pinterest",
+      url: "https://www.pinterest.com/",
+      icon: <FaPinterest />,
+    },
+    {
+      name: "YouTube",
+      url: "https://www.youtube.com/",
+      icon: <FaYoutube />,
+    },
+    {
+      name: "X",
+      url: "https://x.com/",
+      icon: <FaXTwitter />,
+    },
+  ];
+
   return (
     <footer className="luxury-footer">
       <div className="container">
-
         <div className="row g-4">
-
           <div className="col-md-4">
             <img
               src="/rare-luxe-logo.webp"
@@ -41,12 +68,20 @@ function Footer() {
             <h5>FOLLOW US</h5>
 
             <div className="social-icons">
-              <FaInstagram />
-              <FaFacebook />
-              <FaPinterest />
+              {socialLinks.map((item) => (
+                <a
+                  key={item.name}
+                  href={item.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={item.name}
+                  title={item.name}
+                >
+                  {item.icon}
+                </a>
+              ))}
             </div>
           </div>
-
         </div>
 
         <hr />
@@ -54,7 +89,6 @@ function Footer() {
         <p className="copyright">
           © 2026 RARE LUXE. All Rights Reserved.
         </p>
-
       </div>
     </footer>
   );
