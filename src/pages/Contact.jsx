@@ -33,13 +33,50 @@ function Contact() {
           <div className="col-md-7">
             <form className="contact-form" onSubmit={handleSubmit}>
 
-              <input className="form-control" placeholder="Your Name" required />
+              <input 
+                type="text" 
+                className="form-control" 
+                placeholder="Your Name" 
+                required 
+              />
 
-              <input type="email" className="form-control" placeholder="Your Email" required />
+              {/* Email: Sirf name@domain.com format allow karega */}
+              <input 
+                type="email" 
+                className="form-control" 
+                placeholder="Your Email (e.g. name@example.com)" 
+                pattern="[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.com$"
+                title="Email format 'name@example.com' hona chahiye aur end mein .com hona zaroori hai"
+                required 
+              />
 
-              <input className="form-control" placeholder="Subject" required />
+              {/* Mobile Number: Sirf 0-9 aur exact 10 digits */}
+              <input 
+                type="tel" 
+                className="form-control" 
+                placeholder="Mobile Number (10 digits)" 
+                pattern="[0-9]{10}"
+                maxLength="10"
+                onInput={(e) => {
+                  e.target.value = e.target.value.replace(/[^0-9]/g, '');
+                }}
+                title="Sirf 10 digits ka mobile number (0-9) dalein"
+                required 
+              />
 
-              <textarea className="form-control" rows="5" placeholder="Your Message" required />
+              <input 
+                type="text" 
+                className="form-control" 
+                placeholder="Subject" 
+                required 
+              />
+
+              <textarea 
+                className="form-control" 
+                rows="5" 
+                placeholder="Your Message" 
+                required 
+              />
 
               <button className="gold-btn" type="submit">
                 SEND MESSAGE
