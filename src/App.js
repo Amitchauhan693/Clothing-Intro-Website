@@ -39,12 +39,17 @@ function App() {
             </>
           }
         />
-        <Route path="/" element={<Home />} />
+
         <Route path="/about" element={<About />} />
+
         <Route path="/brands" element={<Brands />} />
+
         <Route path="/products" element={<Products />} />
+
         <Route path="/gallery" element={<Gallery />} />
+
         <Route path="/faqs" element={<FAQs />} />
+
         <Route path="/contact" element={<Contact />} />
 
       </Routes>
@@ -52,7 +57,7 @@ function App() {
       <Footer />
 
     </BrowserRouter>
-    );
+  );
 }
 
 export default App;

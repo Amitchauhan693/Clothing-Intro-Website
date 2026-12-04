@@ -11,83 +11,160 @@ function Brands() {
   const openBrand = (brand) => {
     setActiveBrand(brand);
     setActiveCategory("All");
-    window.scrollTo({ top: 0 });
+    window.scrollTo({ top: 0, behavior: "smooth" });
   };
 
-  // ---------- Brand ke andar ka page ----------
+  const closeBrand = () => {
+    setActiveBrand(null);
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  };
+
+  // BRAND COLLECTION
   if (activeBrand) {
     const visible =
       activeCategory === "All"
         ? activeBrand.products
-        : activeBrand.products.filter((p) => p.category === activeCategory);
+        : activeBrand.products.filter(
+            (p) => p.category === activeCategory
+          );
 
     return (
-      <section className="section-padding brands-page">
+      <section className="brands-page collection-page">
         <div className="container">
-          <button type="button" className="brand-back" onClick={() => setActiveBrand(null)}>
-            ← back
+
+          <button className="brand-back" onClick={closeBrand}>
+            ← BACK TO BRANDS
           </button>
 
-          <div className="text-center">
-            <p className="gold-text">COLLECTION</p>
-            <h1 className="section-title">{activeBrand.name}</h1>
-            <p className="section-description">
-              Photo ko swipe karo ya Front, Back, Right, Left button dabao.
-            </p>
+          <div className="text-center collection-heading">
+            <p className="gold-text">EXCLUSIVE COLLECTION</p>
+            <h1>{activeBrand.name}</h1>
+            <p>Discover the latest fashion collection.</p>
           </div>
 
           <div className="category-filter">
-            {["All", ...CATEGORIES].map((c) => (
+            {["All", ...CATEGORIES].map((category) => (
               <button
-                type="button"
-                key={c}
-                className={c === activeCategory ? "chip active" : "chip"}
-                onClick={() => setActiveCategory(c)}
+                key={category}
+                className={
+                  activeCategory === category ? "chip active" : "chip"
+                }
+                onClick={() => setActiveCategory(category)}
               >
-                {c}
+                {category}
               </button>
             ))}
           </div>
 
-          <div className="row g-4 mt-2">
+          <div className="row g-4">
             {visible.map((product) => (
               <div className="col-lg-3 col-md-4 col-sm-6" key={product.id}>
                 <div className="product-card">
                   <ProductViewer product={product} />
+
                   <div className="product-info">
                     <h3>{product.name}</h3>
-                    <Link to="/contact" className="gold-btn product-btn">ENQUIRE</Link>
+                    <Link to="/contact" className="gold-btn">
+                      ENQUIRE →
+                    </Link>
                   </div>
                 </div>
               </div>
             ))}
           </div>
+
         </div>
       </section>
     );
   }
 
-  // ---------- Saare brands ----------
+  // MAIN BRANDS PAGE
   return (
-    <section className="section-padding brands-page">
-      <div className="container text-center">
-        <p className="gold-text">ICONIC FASHION HOUSES</p>
-        <h1 className="section-title">OUR BRANDS</h1>
-        <p className="section-description">
-          Explore a selection of globally recognised fashion labels.
-        </p>
+    <section className="brands-page">
 
-        <div className="row g-4 mt-4">
-          {brands.map((brand) => (
-            <div className="col-md-4" key={brand.slug}>
-              <button type="button" className="brand-card brand-card-btn" onClick={() => openBrand(brand)}>
-                <h3>{brand.name}</h3>
-                <p>{brand.products.length} styles</p>
-                <span>DISCOVER COLLECTION →</span>
-              </button>
-            </div>
-          ))}
+      <div className="brands-bg"></div>
+      <div className="brands-overlay"></div>
+
+      <div className="container brands-container">
+
+        {/* HEADING */}
+
+        <div className="brands-heading">
+
+          <div className="heading-overline">
+            <span></span>
+            ICONIC FASHION HOUSES
+            <span></span>
+          </div>
+
+          <h1>
+            OUR <span>BRANDS</span>
+          </h1>
+
+          <p>
+            Discover the world of timeless luxury fashion.
+          </p>
+
         </div>
+
+        {/* BRAND PHOTOS */}
+
+        <div className="brands-gallery">
+
+          {brands.map((brand, index) => (
+
+            <button
+              type="button"
+              className="brand-image-card"
+              key={brand.slug}
+              onClick={() => openBrand(brand)}
+              aria-label={`Explore ${brand.name}`}
+            >
+
+              <img
+                src={brand.image}
+                alt={brand.name}
+              />
+
+              <div className="brand-glass">
+
+                <span className="brand-index">
+                  0{index + 1}
+                </span>
+
+                <span className="brand-arrow">
+                  ↗
+                </span>
+
+              </div>
+
+            </button>
+
+          ))}
+
+        </div>
+
+        {/* BOTTOM GLASS BAR */}
+
+        <div className="brands-bottom-glass">
+
+          <div className="bottom-label">
+            <span>✧</span>
+            PREMIUM COLLECTION
+          </div>
+
+          <div className="bottom-label">
+            <span>◇</span>
+            TIMELESS STYLE
+          </div>
+
+          <div className="bottom-label">
+            <span>♛</span>
+            RARE LUXE
+          </div>
+
+        </div>
+
       </div>
     </section>
   );

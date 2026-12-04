@@ -1,66 +1,444 @@
-.brands-page { --gold: #c9a24b; }
+/* ===================================
+   RARE LUXE - BRANDS PAGE
+=================================== */
 
-.brand-card-btn {
-  width: 100%;
-  background: transparent;
-  border: 1px solid rgba(201, 162, 75, 0.4);
-  color: inherit;
-  padding: 40px 20px;
-  cursor: pointer;
-  transition: border-color 0.25s, transform 0.25s;
+.brands-page {
+  --gold: #d4b878;
+  --navy: #071629;
+
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+
+  min-height: 100vh;
+  padding: 115px 0 60px;
+
+  color: #f5eddb;
+  background: var(--navy);
 }
-.brand-card-btn:hover,
-.brand-card-btn:focus-visible { border-color: var(--gold); transform: translateY(-4px); outline: none; }
-.brand-card-btn p { margin: 6px 0 14px; opacity: 0.7; }
+
+/* ===================================
+   LUXURY CAR BACKGROUND
+=================================== */
+
+.brands-bg {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+
+  background-image:
+    url(" /brands/luxury-car-bg.jpg");
+
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+
+  transform: scale(1.04);
+}
+
+/* NAVY GLASS OVERLAY */
+
+.brands-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+
+  background:
+    linear-gradient(
+      180deg,
+      rgba(5, 18, 36, 0.78),
+      rgba(5, 18, 36, 0.84)
+    );
+
+  backdrop-filter: blur(3px);
+  -webkit-backdrop-filter: blur(3px);
+}
+
+/* ===================================
+   MAIN CONTAINER
+=================================== */
+
+.brands-container {
+  position: relative;
+  z-index: 2;
+}
+
+/* ===================================
+   HEADING
+=================================== */
+
+.brands-heading {
+  text-align: center;
+  margin-bottom: 48px;
+}
+
+.heading-overline {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 18px;
+
+  color: var(--gold);
+  font-size: 11px;
+  letter-spacing: 5px;
+
+  margin-bottom: 12px;
+}
+
+.heading-overline span {
+  width: 45px;
+  height: 1px;
+  background: var(--gold);
+}
+
+.brands-heading h1 {
+  font-family: Georgia, serif;
+
+  font-size: clamp(45px, 6vw, 76px);
+  font-weight: 400;
+  letter-spacing: 3px;
+
+  color: #f4e9ce;
+  margin: 0 0 12px;
+}
+
+.brands-heading h1 span {
+  color: var(--gold);
+}
+
+.brands-heading p {
+  font-size: 15px;
+  color: #d0d6df;
+  letter-spacing: 0.5px;
+}
+
+/* ===================================
+   BRAND PHOTO GRID
+=================================== */
+
+.brands-gallery {
+  display: grid;
+
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+
+  gap: 20px;
+}
+
+/* IMAGE FRAME */
+
+.brand-image-card {
+  position: relative;
+
+  height: 440px;
+  width: 100%;
+
+  padding: 0;
+  overflow: hidden;
+
+  cursor: pointer;
+
+  background: rgba(255,255,255,0.04);
+
+  border: 1px solid rgba(212,184,120,0.45);
+  border-radius: 18px;
+
+  box-shadow:
+    0 15px 35px rgba(0,0,0,0.35),
+    inset 0 0 20px rgba(255,255,255,0.04);
+
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+
+  transition: 0.6s ease;
+}
+
+/* FULL IMAGE */
+
+.brand-image-card img {
+  display: block;
+
+  width: 100%;
+  height: 100%;
+
+  object-fit: contain;
+  object-position: center;
+
+  transition: transform 0.8s ease;
+}
+
+/* LIQUID GLASS FRAME */
+
+.brand-image-card::before {
+  content: "";
+
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+
+  border: 1px solid rgba(255,255,255,0.18);
+  border-radius: inherit;
+
+  background: linear-gradient(
+    135deg,
+    rgba(255,255,255,0.13),
+    transparent 35%,
+    rgba(255,255,255,0.03)
+  );
+
+  pointer-events: none;
+}
+
+/* GLASS BOTTOM PANEL */
+
+.brand-glass {
+  position: absolute;
+
+  bottom: 13px;
+  left: 13px;
+  right: 13px;
+
+  z-index: 2;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  padding: 12px 17px;
+
+  background: rgba(7,22,41,0.48);
+
+  border: 1px solid rgba(255,255,255,0.3);
+  border-radius: 12px;
+
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+
+  opacity: 0;
+  transform: translateY(12px);
+
+  transition: 0.4s ease;
+}
+
+.brand-index {
+  font-family: Georgia, serif;
+  color: var(--gold);
+  font-size: 18px;
+}
+
+.brand-arrow {
+  color: white;
+  font-size: 23px;
+}
+
+/* HOVER */
+
+.brand-image-card:hover {
+  transform: translateY(-7px);
+
+  border-color: var(--gold);
+
+  box-shadow:
+    0 25px 50px rgba(0,0,0,0.5),
+    0 0 20px rgba(212,184,120,0.18);
+}
+
+.brand-image-card:hover img {
+  transform: scale(1.06);
+}
+
+.brand-image-card:hover .brand-glass {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ===================================
+   BOTTOM LIQUID GLASS BAR
+=================================== */
+
+.brands-bottom-glass {
+  margin-top: 35px;
+
+  min-height: 75px;
+
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+
+  gap: 20px;
+  padding: 15px;
+
+  background: rgba(255,255,255,0.075);
+
+  border: 1px solid rgba(255,255,255,0.22);
+  border-radius: 18px;
+
+  backdrop-filter: blur(25px);
+  -webkit-backdrop-filter: blur(25px);
+
+  box-shadow:
+    0 15px 35px rgba(0,0,0,0.2),
+    inset 0 1px 1px rgba(255,255,255,0.15);
+}
+
+.bottom-label {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+
+  font-size: 10px;
+  letter-spacing: 2px;
+  color: #e6dfd1;
+}
+
+.bottom-label span {
+  color: var(--gold);
+  font-size: 25px;
+}
+
+/* ===================================
+   COLLECTION PAGE
+=================================== */
+
+.collection-page {
+  padding-top: 100px;
+}
 
 .brand-back {
-  background: none; border: 0; color: var(--gold);
-  cursor: pointer; margin-bottom: 20px; font-size: 1rem;
+  color: var(--gold);
+  background: rgba(255,255,255,0.08);
+
+  border: 1px solid rgba(212,184,120,0.4);
+  border-radius: 30px;
+
+  padding: 10px 22px;
+  margin-bottom: 35px;
+
+  cursor: pointer;
 }
 
-.category-filter { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin: 24px 0; }
+.brand-back:hover {
+  background: var(--gold);
+  color: #071629;
+}
+
+.collection-heading {
+  margin-bottom: 35px;
+}
+
+.collection-heading h1 {
+  color: #f4e9ce;
+  font-family: Georgia, serif;
+  font-size: 45px;
+}
+
+.gold-text {
+  color: var(--gold);
+  letter-spacing: 4px;
+}
+
+.category-filter {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  margin: 30px 0;
+}
+
 .chip {
-  background: transparent; color: inherit; cursor: pointer;
-  border: 1px solid rgba(201, 162, 75, 0.45);
-  padding: 6px 14px; border-radius: 20px; font-size: 0.85rem;
-}
-.chip.active, .chip:hover { background: var(--gold); color: #111; }
+  background: rgba(255,255,255,0.06);
+  color: white;
 
-.product-card { background: #141414; border: 1px solid rgba(255,255,255,0.08); height: 100%; }
-.product-info { padding: 14px; text-align: center; }
-.product-info h3 { font-size: 0.95rem; margin-bottom: 12px; }
-.product-btn { display: inline-block; padding: 8px 20px; font-size: 0.8rem; }
+  border: 1px solid rgba(212,184,120,0.4);
+  border-radius: 25px;
 
-/* Viewer */
-.pv-stage {
-  position: relative; aspect-ratio: 4 / 5; overflow: hidden;
-  background: #1a1a1a; touch-action: pan-y; cursor: grab; user-select: none;
-}
-.pv-stage:active { cursor: grabbing; }
-.pv-stage:focus-visible { outline: 2px solid var(--gold); outline-offset: -2px; }
-.pv-stage img { width: 100%; height: 100%; object-fit: cover; display: block; animation: pvFade 0.25s ease; }
-@keyframes pvFade { from { opacity: 0.4; } to { opacity: 1; } }
-
-.pv-arrow {
-  position: absolute; top: 50%; transform: translateY(-50%);
-  width: 34px; height: 34px; border-radius: 50%; border: 0;
-  background: rgba(0,0,0,0.55); color: #fff; font-size: 22px; line-height: 1; cursor: pointer;
-}
-.pv-prev { left: 8px; } .pv-next { right: 8px; }
-.pv-arrow:hover { background: var(--gold); color: #111; }
-.pv-label {
-  position: absolute; left: 8px; bottom: 8px; padding: 3px 10px;
-  background: rgba(0,0,0,0.65); color: var(--gold); font-size: 0.75rem;
+  padding: 8px 17px;
+  cursor: pointer;
 }
 
-.pv-tabs { display: grid; grid-template-columns: repeat(4, 1fr); }
-.pv-tab {
-  background: #0d0d0d; color: #aaa; border: 0; border-top: 1px solid rgba(255,255,255,0.08);
-  padding: 8px 0; font-size: 0.75rem; cursor: pointer;
+.chip.active,
+.chip:hover {
+  background: var(--gold);
+  color: #071629;
 }
-.pv-tab.active { color: var(--gold); box-shadow: inset 0 -2px 0 var(--gold); }
 
-@media (prefers-reduced-motion: reduce) {
-  .pv-stage img { animation: none; }
-  .brand-card-btn { transition: none; }
+.product-card {
+  background: rgba(255,255,255,0.06);
+  border: 1px solid rgba(212,184,120,0.25);
+  border-radius: 12px;
+  overflow: hidden;
+  height: 100%;
+}
+
+.product-info {
+  padding: 16px;
+  text-align: center;
+}
+
+.product-info h3 {
+  color: #f4e9ce;
+  font-size: 14px;
+  margin-bottom: 14px;
+}
+
+/* ===================================
+   RESPONSIVE
+=================================== */
+
+@media (max-width: 1100px) {
+
+  .brands-gallery {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .brand-image-card {
+    height: 390px;
+  }
+
+}
+
+@media (max-width: 768px) {
+
+  .brands-gallery {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 14px;
+  }
+
+  .brand-image-card {
+    height: 350px;
+  }
+
+  .brands-heading h1 {
+    font-size: 45px;
+  }
+
+  .brands-bottom-glass {
+    flex-wrap: wrap;
+  }
+
+}
+
+@media (max-width: 480px) {
+
+  .brands-gallery {
+    grid-template-columns: 1fr;
+  }
+
+  .brand-image-card {
+    height: 440px;
+  }
+
+  .brands-heading h1 {
+    font-size: 38px;
+  }
+
+  .heading-overline {
+    letter-spacing: 3px;
+    font-size: 9px;
+  }
+
+  .brand-glass {
+    opacity: 1;
+    transform: none;
+  }
+
 }

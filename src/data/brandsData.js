@@ -1,4 +1,4 @@
-// Har brand ke apne kapde. Naya kapda add karna ho to CATEGORIES me naam likh do.
+// Product views
 export const VIEWS = [
   { key: "front", label: "Front" },
   { key: "back", label: "Back" },
@@ -6,9 +6,13 @@ export const VIEWS = [
   { key: "left", label: "Left" },
 ];
 
+
+// Slug function
 export const slugify = (s) =>
   s.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "");
 
+
+// Product categories
 export const CATEGORIES = [
   "Shirt",
   "T-Shirt",
@@ -24,33 +28,74 @@ export const CATEGORIES = [
   "Shorts",
 ];
 
-const BRAND_NAMES = [
-  "U.S. POLO ASSN.",
-  "RALPH LAUREN",
-  "LOUIS PHILIPPE",
-  "GUCCI",
-  "ZARA",
-  "TOMMY HILFIGER",
+
+// All brands with their fashion images
+const BRAND_DATA = [
+  {
+    name: "U.S. POLO ASSN.",
+    image: "/brands/u-s-polo-assn.png.png",
+  },
+  {
+    name: "RALPH LAUREN",
+    image: "/brands/ralph-lauren.png.png",
+  },
+  {
+    name: "LOUIS PHILIPPE",
+    image: "/brands/louis-philippe.png.png",
+  },
+  {
+    name: "GUCCI",
+    image: "/brands/gucci.png.png",
+  },
+  {
+    name: "ZARA",
+    image: "/brands/zara.png.png",
+  },
+  {
+    name: "RARE LUXE",
+    image: "/brands/rare-luxe.png.png",
+  },
 ];
 
-export const brands = BRAND_NAMES.map((name) => {
-  const brandSlug = slugify(name);
+
+// Generate brands and products
+export const brands = BRAND_DATA.map((brand) => {
+
+  const brandSlug = slugify(brand.name);
+
   return {
-    name,
+    name: brand.name,
     slug: brandSlug,
+
+    // Brand fashion model image
+    image: brand.image,
+
+    // Brand products
     products: CATEGORIES.map((category) => {
+
       const catSlug = slugify(category);
+
       return {
         id: `${brandSlug}-${catSlug}`,
-        brand: name,
+
+        brand: brand.name,
+
         category,
-        name: `${name} ${category}`,
-        // Photos yahan rakho: public/products/<brand>/<kapda>/front.jpg, back.jpg, right.jpg, left.jpg
+
+        name: `${brand.name} ${category}`,
+
+        // Product images
         images: VIEWS.reduce((acc, v) => {
-          acc[v.key] = `/products/${brandSlug}/${catSlug}/${v.key}.jpg`;
+
+          acc[v.key] =
+            `/products/${brandSlug}/${catSlug}/${v.key}.jpg`;
+
           return acc;
+
         }, {}),
       };
+
     }),
   };
+
 });
