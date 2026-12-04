@@ -1,81 +1,89 @@
-import React, { useState } from "react";
-import { Link, useLocation } from "react-router-dom";
-import { FaBars, FaTimes } from "react-icons/fa";
+import React, { useState } from 'react';
+import { Link, useLocation } from 'react-router-dom';
+import './Header.css';
 
 function Header() {
   const [menuOpen, setMenuOpen] = useState(false);
   const location = useLocation();
 
-  const isHome = location.pathname === "/";
-
-  const menuItems = [
-    ["Home", "/"],
-    ["About", "/about"],
-    ["Brands", "/brands"],
-    ["Collections", "/products"],
-    ["Gallery", "/gallery"],
-    ["FAQs", "/faqs"],
-    ["Contact", "/contact"]
-  ];
+  const isHome = location.pathname === '/';
 
   return (
     <>
-      <nav className={`navbar luxury-navbar ${isHome ? "home-navbar" : ""}`}>
-        <div className="container">
+      <header className={`luxury-header ${isHome ? 'header-home' : ''}`}>
 
-          <Link className="navbar-brand brand-logo" to="/">
-            <img src="/rare-luxe-logo.webp" alt="RARE LUXE" />
-          </Link>
-
+        {/* Left Side */}
+        <div className="header-left">
           <button
-            className="menu-button"
+            className="header-item menu-btn"
             onClick={() => setMenuOpen(true)}
           >
-            <FaBars />
-            <span>MENU</span>
+            <span className="menu-icon">☰</span>
+            <span>Menu</span>
           </button>
 
+          <button className="header-item search-btn">
+            <span className="search-icon">⌕</span>
+            <span>Search</span>
+          </button>
         </div>
-      </nav>
 
-      {menuOpen && (
-        <div
-          className="menu-overlay"
+        {/* Center Logo */}
+        <Link to="/" className="header-logo">
+          RARE LUXE
+        </Link>
+
+        {/* Right Side */}
+        <div className="header-right">
+          <Link to="/contact" className="header-item contact-link">
+            Contact Us
+          </Link>
+
+          <Link to="/wishlist" className="header-item header-icon">
+            ♡
+          </Link>
+
+          <Link to="/profile" className="header-item header-icon">
+            ♙
+          </Link>
+        </div>
+      </header>
+
+      {/* Sidebar */}
+      <div
+        className={`sidebar-overlay ${menuOpen ? 'active' : ''}`}
+        onClick={() => setMenuOpen(false)}
+      ></div>
+
+      <div className={`luxury-sidebar ${menuOpen ? 'sidebar-open' : ''}`}>
+        <button
+          className="sidebar-close"
           onClick={() => setMenuOpen(false)}
-        ></div>
-      )}
+        >
+          ✕
+        </button>
 
-      <div className={`luxury-sidebar ${menuOpen ? "active" : ""}`}>
+        <h2>RARE LUXE</h2>
 
-        <div className="sidebar-header">
-
-          <h3>RARE LUXE</h3>
-
-          <button onClick={() => setMenuOpen(false)}>
-            <FaTimes />
-          </button>
-
-        </div>
-
-        <div className="sidebar-links">
-
-          {menuItems.map((item, index) => (
+        <nav>
+          {[
+            ['Home', '/'],
+            ['About', '/about'],
+            ['Brands', '/brands'],
+            ['Collections', '/products'],
+            ['Gallery', '/gallery'],
+            ['FAQs', '/faqs'],
+            ['Contact', '/contact']
+          ].map(([name, path]) => (
             <Link
-              key={index}
-              to={item[1]}
+              key={name}
+              to={path}
               onClick={() => setMenuOpen(false)}
             >
-              <span>0{index + 1}</span>
-              {item[0]}
+              {name}
             </Link>
           ))}
-
-        </div>
-
-        <div className="sidebar-footer">
-          LUXURY IS FOREVER.
-        </div>
-
+        </nav>
       </div>
     </>
   );
