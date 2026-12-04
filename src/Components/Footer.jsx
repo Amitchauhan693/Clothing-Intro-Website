@@ -44,6 +44,7 @@ function Footer() {
             />
 
             <p>
+            
               Luxury is not just what you wear.
               It is how you express yourself.
             </p>
