@@ -8,15 +8,27 @@ function Header() {
 
   const isHome = location.pathname === '/';
 
+  const menuItems = [
+    ['Home', '/'],
+    ['About', '/about'],
+    ['Brands', '/brands'],
+    ['Collections', '/products'],
+    ['Gallery', '/gallery'],
+    ['FAQs', '/faqs'],
+    ['Contact', '/contact']
+  ];
+
   return (
     <>
       <header className={`luxury-header ${isHome ? 'header-home' : ''}`}>
 
         {/* Left Side */}
         <div className="header-left">
+
           <button
             className="header-item menu-btn"
             onClick={() => setMenuOpen(true)}
+            aria-label="Open menu"
           >
             <span className="menu-icon">☰</span>
             <span>Menu</span>
@@ -26,6 +38,7 @@ function Header() {
             <span className="search-icon">⌕</span>
             <span>Search</span>
           </button>
+
         </div>
 
         {/* Center Logo */}
@@ -35,6 +48,7 @@ function Header() {
 
         {/* Right Side */}
         <div className="header-right">
+
           <Link to="/contact" className="header-item contact-link">
             Contact Us
           </Link>
@@ -46,19 +60,24 @@ function Header() {
           <Link to="/profile" className="header-item header-icon">
             ♙
           </Link>
+
         </div>
+
       </header>
 
-      {/* Sidebar */}
+      {/* Sidebar Overlay */}
       <div
         className={`sidebar-overlay ${menuOpen ? 'active' : ''}`}
         onClick={() => setMenuOpen(false)}
       ></div>
 
+      {/* Sidebar */}
       <div className={`luxury-sidebar ${menuOpen ? 'sidebar-open' : ''}`}>
+
         <button
           className="sidebar-close"
           onClick={() => setMenuOpen(false)}
+          aria-label="Close menu"
         >
           ✕
         </button>
@@ -66,15 +85,7 @@ function Header() {
         <h2>RARE LUXE</h2>
 
         <nav>
-          {[
-            ['Home', '/'],
-            ['About', '/about'],
-            ['Brands', '/brands'],
-            ['Collections', '/products'],
-            ['Gallery', '/gallery'],
-            ['FAQs', '/faqs'],
-            ['Contact', '/contact']
-          ].map(([name, path]) => (
+          {menuItems.map(([name, path]) => (
             <Link
               key={name}
               to={path}
@@ -84,6 +95,7 @@ function Header() {
             </Link>
           ))}
         </nav>
+
       </div>
     </>
   );
