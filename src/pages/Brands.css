@@ -1,0 +1,66 @@
+.brands-page { --gold: #c9a24b; }
+
+.brand-card-btn {
+  width: 100%;
+  background: transparent;
+  border: 1px solid rgba(201, 162, 75, 0.4);
+  color: inherit;
+  padding: 40px 20px;
+  cursor: pointer;
+  transition: border-color 0.25s, transform 0.25s;
+}
+.brand-card-btn:hover,
+.brand-card-btn:focus-visible { border-color: var(--gold); transform: translateY(-4px); outline: none; }
+.brand-card-btn p { margin: 6px 0 14px; opacity: 0.7; }
+
+.brand-back {
+  background: none; border: 0; color: var(--gold);
+  cursor: pointer; margin-bottom: 20px; font-size: 1rem;
+}
+
+.category-filter { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin: 24px 0; }
+.chip {
+  background: transparent; color: inherit; cursor: pointer;
+  border: 1px solid rgba(201, 162, 75, 0.45);
+  padding: 6px 14px; border-radius: 20px; font-size: 0.85rem;
+}
+.chip.active, .chip:hover { background: var(--gold); color: #111; }
+
+.product-card { background: #141414; border: 1px solid rgba(255,255,255,0.08); height: 100%; }
+.product-info { padding: 14px; text-align: center; }
+.product-info h3 { font-size: 0.95rem; margin-bottom: 12px; }
+.product-btn { display: inline-block; padding: 8px 20px; font-size: 0.8rem; }
+
+/* Viewer */
+.pv-stage {
+  position: relative; aspect-ratio: 4 / 5; overflow: hidden;
+  background: #1a1a1a; touch-action: pan-y; cursor: grab; user-select: none;
+}
+.pv-stage:active { cursor: grabbing; }
+.pv-stage:focus-visible { outline: 2px solid var(--gold); outline-offset: -2px; }
+.pv-stage img { width: 100%; height: 100%; object-fit: cover; display: block; animation: pvFade 0.25s ease; }
+@keyframes pvFade { from { opacity: 0.4; } to { opacity: 1; } }
+
+.pv-arrow {
+  position: absolute; top: 50%; transform: translateY(-50%);
+  width: 34px; height: 34px; border-radius: 50%; border: 0;
+  background: rgba(0,0,0,0.55); color: #fff; font-size: 22px; line-height: 1; cursor: pointer;
+}
+.pv-prev { left: 8px; } .pv-next { right: 8px; }
+.pv-arrow:hover { background: var(--gold); color: #111; }
+.pv-label {
+  position: absolute; left: 8px; bottom: 8px; padding: 3px 10px;
+  background: rgba(0,0,0,0.65); color: var(--gold); font-size: 0.75rem;
+}
+
+.pv-tabs { display: grid; grid-template-columns: repeat(4, 1fr); }
+.pv-tab {
+  background: #0d0d0d; color: #aaa; border: 0; border-top: 1px solid rgba(255,255,255,0.08);
+  padding: 8px 0; font-size: 0.75rem; cursor: pointer;
+}
+.pv-tab.active { color: var(--gold); box-shadow: inset 0 -2px 0 var(--gold); }
+
+@media (prefers-reduced-motion: reduce) {
+  .pv-stage img { animation: none; }
+  .brand-card-btn { transition: none; }
+}
