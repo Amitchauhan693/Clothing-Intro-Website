@@ -19,7 +19,7 @@ function Brands() {
     window.scrollTo({ top: 0, behavior: "smooth" });
   };
 
-  // BRAND COLLECTION
+  // BRAND COLLECTION PAGE
   if (activeBrand) {
     const visible =
       activeCategory === "All"
@@ -36,7 +36,7 @@ function Brands() {
             ← BACK TO BRANDS
           </button>
 
-          <div className="text-center collection-heading">
+          <div className="collection-heading">
             <p className="gold-text">EXCLUSIVE COLLECTION</p>
             <h1>{activeBrand.name}</h1>
             <p>Discover the latest fashion collection.</p>
@@ -85,7 +85,7 @@ function Brands() {
       <div className="brands-bg"></div>
       <div className="brands-overlay"></div>
 
-      <div className="container brands-container">
+      <div className="brands-container">
 
         {/* HEADING */}
 
@@ -107,7 +107,7 @@ function Brands() {
 
         </div>
 
-        {/* BRAND PHOTOS */}
+        {/* BRAND GALLERY */}
 
         <div className="brands-gallery">
 
@@ -124,12 +124,17 @@ function Brands() {
               <img
                 src={brand.image}
                 alt={brand.name}
+                loading="lazy"
               />
 
               <div className="brand-glass">
 
                 <span className="brand-index">
                   0{index + 1}
+                </span>
+
+                <span className="brand-name">
+                  {brand.name}
                 </span>
 
                 <span className="brand-arrow">
@@ -166,6 +171,7 @@ function Brands() {
         </div>
 
       </div>
+
     </section>
   );
 }
