@@ -1,10 +1,12 @@
-/* ===================================
-   RARE LUXE - BRANDS PAGE
-=================================== */
+/* =====================================
+   RARE LUXE - LUXURY BRANDS PAGE
+   DARK NAVY + GOLD THEME
+===================================== */
 
 .brands-page {
   --gold: #d4b878;
-  --navy: #071629;
+  --gold-light: #f5e2ae;
+  --navy: #061629;
 
   position: relative;
   isolation: isolate;
@@ -17,34 +19,45 @@
   background: var(--navy);
 }
 
-/* ===================================
+/* =====================================
    LUXURY CAR BACKGROUND
-   (image JSX se aati hai: Brands.jsx me style={{ backgroundImage }})
-=================================== */
+===================================== */
 
 .brands-bg {
   position: absolute;
   inset: 0;
   z-index: -2;
 
+  background-image: url("../assets/brands-car-background.png");
   background-size: cover;
   background-position: center;
   background-repeat: no-repeat;
 
-  transform: scale(1.04);
+  transform: scale(1.02);
 }
 
-/* NAVY GLASS OVERLAY */
+/* DARK BLUE OVERLAY */
 
 .brands-overlay {
   position: absolute;
   inset: 0;
   z-index: -1;
 
-  background: linear-gradient(180deg, rgba(5, 18, 36, 0.78), rgba(5, 18, 36, 0.84));
+  background:
+    linear-gradient(
+      90deg,
+      rgba(3, 15, 31, 0.55),
+      rgba(3, 15, 31, 0.25),
+      rgba(3, 15, 31, 0.55)
+    ),
+    linear-gradient(
+      180deg,
+      rgba(4, 17, 34, 0.70),
+      rgba(4, 17, 34, 0.82)
+    );
 
-  backdrop-filter: blur(3px);
-  -webkit-backdrop-filter: blur(3px);
+  backdrop-filter: blur(2px);
+  -webkit-backdrop-filter: blur(2px);
 }
 
 /* MAIN CONTAINER */
@@ -54,9 +67,9 @@
   z-index: 2;
 }
 
-/* ===================================
+/* =====================================
    HEADING
-=================================== */
+===================================== */
 
 .brands-heading {
   text-align: center;
@@ -70,6 +83,7 @@
   gap: 18px;
 
   color: var(--gold);
+
   font-size: 11px;
   letter-spacing: 5px;
 
@@ -90,6 +104,7 @@
   letter-spacing: 3px;
 
   color: #f4e9ce;
+
   margin: 0 0 12px;
 }
 
@@ -103,13 +118,15 @@
   letter-spacing: 0.5px;
 }
 
-/* ===================================
-   BRAND PHOTO GRID
-=================================== */
+/* =====================================
+   BRAND GALLERY
+===================================== */
 
 .brands-gallery {
   display: grid;
+
   grid-template-columns: repeat(3, minmax(0, 1fr));
+
   gap: 22px;
 }
 
@@ -120,27 +137,28 @@
   align-items: center;
   justify-content: center;
 
-  aspect-ratio: 16 / 10; /* sab card ek barabar rectangle */
+  aspect-ratio: 16 / 10;
   width: 100%;
 
   padding: 0;
   overflow: hidden;
+
   cursor: pointer;
   color: inherit;
 
-  background: rgba(255, 255, 255, 0.04);
+  background: rgba(255, 255, 255, 0.05);
 
   border: 1px solid rgba(212, 184, 120, 0.45);
-  border-radius: 10px;
+  border-radius: 12px;
 
   box-shadow:
     0 15px 35px rgba(0, 0, 0, 0.35),
-    inset 0 0 20px rgba(255, 255, 255, 0.04);
+    inset 0 0 20px rgba(255, 255, 255, 0.08);
 
   backdrop-filter: blur(18px);
   -webkit-backdrop-filter: blur(18px);
 
-  transition: 0.6s ease;
+  transition: all 0.6s ease;
 }
 
 .brand-image-card img {
@@ -149,23 +167,13 @@
   width: 100%;
   height: 100%;
 
-  object-fit: cover; /* photo poora rectangle bharegi */
-  object-position: center 25%; /* chehra frame me rahe */
+  object-fit: cover;
+  object-position: center 25%;
 
   transition: transform 0.8s ease;
 }
 
-/* logo/photo na mile to naam */
-.brand-fallback {
-  padding: 20px;
-  text-align: center;
-  font-family: Georgia, serif;
-  font-size: 22px;
-  letter-spacing: 2px;
-  color: var(--gold);
-}
-
-/* LIQUID GLASS FRAME */
+/* GLASS REFLECTION */
 
 .brand-image-card::before {
   content: "";
@@ -174,20 +182,53 @@
   inset: 0;
   z-index: 1;
 
-  border: 1px solid rgba(255, 255, 255, 0.18);
+  border: 1px solid rgba(255, 255, 255, 0.20);
   border-radius: inherit;
 
   background: linear-gradient(
     135deg,
-    rgba(255, 255, 255, 0.13),
+    rgba(255, 255, 255, 0.18),
     transparent 35%,
-    rgba(255, 255, 255, 0.03)
+    rgba(212, 184, 120, 0.06)
   );
 
   pointer-events: none;
 }
 
-/* GLASS BOTTOM PANEL */
+/* GOLD LIGHT EFFECT */
+
+.brand-image-card::after {
+  content: "";
+
+  position: absolute;
+
+  top: -100%;
+  left: -100%;
+
+  width: 60%;
+  height: 300%;
+
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.13),
+    transparent
+  );
+
+  transform: rotate(35deg);
+
+  transition: 0.8s ease;
+
+  pointer-events: none;
+}
+
+.brand-image-card:hover::after {
+  left: 150%;
+}
+
+/* =====================================
+   GLASS BOTTOM PANEL
+===================================== */
 
 .brand-glass {
   position: absolute;
@@ -204,13 +245,13 @@
 
   padding: 12px 17px;
 
-  background: rgba(7, 22, 41, 0.48);
+  background: rgba(5, 20, 39, 0.55);
 
-  border: 1px solid rgba(255, 255, 255, 0.3);
+  border: 1px solid rgba(212, 184, 120, 0.45);
   border-radius: 12px;
 
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
+  backdrop-filter: blur(22px);
+  -webkit-backdrop-filter: blur(22px);
 
   opacity: 0;
   transform: translateY(12px);
@@ -220,6 +261,7 @@
 
 .brand-index {
   font-family: Georgia, serif;
+
   color: var(--gold);
   font-size: 18px;
 }
@@ -229,21 +271,25 @@
   font-size: 23px;
 }
 
-/* HOVER */
+/* =====================================
+   HOVER EFFECT
+===================================== */
 
 .brand-image-card:hover,
 .brand-image-card:focus-visible {
   transform: translateY(-7px);
-  border-color: var(--gold);
+
+  border-color: var(--gold-light);
+
   outline: none;
 
   box-shadow:
     0 25px 50px rgba(0, 0, 0, 0.5),
-    0 0 20px rgba(212, 184, 120, 0.18);
+    0 0 25px rgba(212, 184, 120, 0.25);
 }
 
 .brand-image-card:hover img {
-  transform: scale(1.06);
+  transform: scale(1.07);
 }
 
 .brand-image-card:hover .brand-glass,
@@ -252,9 +298,9 @@
   transform: translateY(0);
 }
 
-/* ===================================
+/* =====================================
    BOTTOM LIQUID GLASS BAR
-=================================== */
+===================================== */
 
 .brands-bottom-glass {
   margin-top: 35px;
@@ -267,26 +313,28 @@
   gap: 20px;
   padding: 15px;
 
-  background: rgba(255, 255, 255, 0.075);
+  background: rgba(5, 21, 40, 0.55);
 
-  border: 1px solid rgba(255, 255, 255, 0.22);
+  border: 1px solid rgba(212, 184, 120, 0.35);
   border-radius: 18px;
 
-  backdrop-filter: blur(25px);
-  -webkit-backdrop-filter: blur(25px);
+  backdrop-filter: blur(28px);
+  -webkit-backdrop-filter: blur(28px);
 
   box-shadow:
-    0 15px 35px rgba(0, 0, 0, 0.2),
+    0 15px 35px rgba(0, 0, 0, 0.3),
     inset 0 1px 1px rgba(255, 255, 255, 0.15);
 }
 
 .bottom-label {
   display: flex;
   align-items: center;
+
   gap: 12px;
 
   font-size: 10px;
   letter-spacing: 2px;
+
   color: #e6dfd1;
 }
 
@@ -295,16 +343,25 @@
   font-size: 25px;
 }
 
-/* ===================================
+/* =====================================
    COLLECTION PAGE
-=================================== */
+===================================== */
 
 .collection-page {
   padding-top: 100px;
+
+  background:
+    linear-gradient(
+      135deg,
+      #061629,
+      #0b2038,
+      #061629
+    );
 }
 
 .brand-back {
   color: var(--gold);
+
   background: rgba(255, 255, 255, 0.08);
 
   border: 1px solid rgba(212, 184, 120, 0.4);
@@ -314,6 +371,8 @@
   margin-bottom: 35px;
 
   cursor: pointer;
+
+  transition: 0.3s ease;
 }
 
 .brand-back:hover {
@@ -327,6 +386,7 @@
 
 .collection-heading h1 {
   color: #f4e9ce;
+
   font-family: Georgia, serif;
   font-size: 45px;
 }
@@ -339,20 +399,25 @@
 .category-filter {
   display: flex;
   flex-wrap: wrap;
+
   justify-content: center;
+
   gap: 10px;
   margin: 30px 0;
 }
 
 .chip {
   background: rgba(255, 255, 255, 0.06);
+
   color: white;
 
   border: 1px solid rgba(212, 184, 120, 0.4);
   border-radius: 25px;
 
   padding: 8px 17px;
+
   cursor: pointer;
+  transition: 0.3s ease;
 }
 
 .chip.active,
@@ -361,12 +426,31 @@
   color: #071629;
 }
 
+/* =====================================
+   PRODUCT CARDS
+===================================== */
+
 .product-card {
   background: rgba(255, 255, 255, 0.06);
-  border: 1px solid rgba(212, 184, 120, 0.25);
+
+  border: 1px solid rgba(212, 184, 120, 0.30);
+
   border-radius: 12px;
   overflow: hidden;
+
   height: 100%;
+
+  backdrop-filter: blur(15px);
+
+  transition: 0.4s ease;
+}
+
+.product-card:hover {
+  transform: translateY(-5px);
+
+  border-color: var(--gold);
+
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.3);
 }
 
 .product-info {
@@ -380,104 +464,236 @@
   margin-bottom: 14px;
 }
 
-.product-btn {
+/* ENQUIRE BUTTON */
+
+.gold-btn {
   display: inline-block;
-  padding: 8px 20px;
-  font-size: 0.8rem;
+
+  padding: 9px 22px;
+
+  color: #071629;
+  background: var(--gold);
+
+  border: 1px solid var(--gold);
+  border-radius: 25px;
+
+  text-decoration: none;
+
+  font-size: 11px;
+  letter-spacing: 1px;
+  font-weight: 600;
+
+  transition: 0.3s ease;
 }
 
-/* ===================================
-   KAPDE KA SWIPE VIEWER (Front/Back/Right/Left)
-=================================== */
+.gold-btn:hover {
+  color: var(--gold);
+  background: transparent;
+
+  box-shadow: 0 0 15px rgba(212, 184, 120, 0.2);
+}
+
+/* =====================================
+   PRODUCT SWIPE VIEWER
+===================================== */
 
 .pv-stage {
   position: relative;
+
   aspect-ratio: 4 / 5;
+
   overflow: hidden;
-  background: #1a1a1a;
+
+  background: #101e30;
+
   touch-action: pan-y;
   cursor: grab;
+
   user-select: none;
 }
 
-.pv-stage:active { cursor: grabbing; }
-.pv-stage:focus-visible { outline: 2px solid var(--gold); outline-offset: -2px; }
+.pv-stage:active {
+  cursor: grabbing;
+}
+
+.pv-stage:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: -2px;
+}
 
 .pv-stage img {
   width: 100%;
   height: 100%;
+
   object-fit: cover;
+
   display: block;
+
   animation: pvFade 0.25s ease;
 }
 
-@keyframes pvFade { from { opacity: 0.4; } to { opacity: 1; } }
+@keyframes pvFade {
+  from {
+    opacity: 0.4;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
 
 .pv-arrow {
   position: absolute;
+
   top: 50%;
   transform: translateY(-50%);
+
   width: 34px;
   height: 34px;
+
   border-radius: 50%;
   border: 0;
+
   background: rgba(0, 0, 0, 0.55);
+
   color: #fff;
   font-size: 22px;
+
   line-height: 1;
+
   cursor: pointer;
 }
 
-.pv-prev { left: 8px; }
-.pv-next { right: 8px; }
-.pv-arrow:hover { background: var(--gold); color: #111; }
+.pv-prev {
+  left: 8px;
+}
+
+.pv-next {
+  right: 8px;
+}
+
+.pv-arrow:hover {
+  background: var(--gold);
+  color: #111;
+}
 
 .pv-label {
   position: absolute;
+
   left: 8px;
   bottom: 8px;
+
   padding: 3px 10px;
+
   background: rgba(0, 0, 0, 0.65);
+
   color: var(--gold);
+
   font-size: 0.75rem;
 }
 
-.pv-tabs { display: grid; grid-template-columns: repeat(4, 1fr); }
+.pv-tabs {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+}
 
 .pv-tab {
-  background: #0d0d0d;
+  background: #0d1b2c;
+
   color: #aaa;
+
   border: 0;
   border-top: 1px solid rgba(255, 255, 255, 0.08);
+
   padding: 8px 0;
+
   font-size: 0.75rem;
+
   cursor: pointer;
 }
 
-.pv-tab.active { color: var(--gold); box-shadow: inset 0 -2px 0 var(--gold); }
+.pv-tab.active {
+  color: var(--gold);
 
-/* ===================================
-   RESPONSIVE
-=================================== */
+  box-shadow: inset 0 -2px 0 var(--gold);
+}
+
+/* =====================================
+   RESPONSIVE DESIGN
+===================================== */
 
 @media (max-width: 1100px) {
-  .brands-gallery { grid-template-columns: repeat(2, 1fr); }
+
+  .brands-gallery {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
 }
 
 @media (max-width: 768px) {
-  .brands-gallery { grid-template-columns: repeat(2, 1fr); gap: 14px; }
-  .brands-heading h1 { font-size: 45px; }
-  .brands-bottom-glass { flex-wrap: wrap; }
+
+  .brands-page {
+    padding-top: 100px;
+  }
+
+  .brands-gallery {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 14px;
+  }
+
+  .brands-heading h1 {
+    font-size: 45px;
+  }
+
+  .brands-bottom-glass {
+    flex-wrap: wrap;
+  }
+
+  .brands-bg {
+    background-position: 65% center;
+  }
+
 }
 
 @media (max-width: 480px) {
-  .brands-gallery { grid-template-columns: 1fr; }
-  .brands-heading h1 { font-size: 38px; }
-  .heading-overline { letter-spacing: 3px; font-size: 9px; }
-  .brand-glass { opacity: 1; transform: none; }
+
+  .brands-gallery {
+    grid-template-columns: 1fr;
+  }
+
+  .brands-heading h1 {
+    font-size: 38px;
+  }
+
+  .heading-overline {
+    letter-spacing: 3px;
+    font-size: 9px;
+  }
+
+  .brand-glass {
+    opacity: 1;
+    transform: none;
+  }
+
+  .brands-bottom-glass {
+    flex-direction: column;
+    gap: 15px;
+  }
+
 }
 
+/* REDUCED MOTION */
+
 @media (prefers-reduced-motion: reduce) {
-  .pv-stage img { animation: none; }
-  .brand-image-card, .brand-image-card img, .brand-glass { transition: none; }
+
+  .pv-stage img {
+    animation: none;
+  }
+
+  .brand-image-card,
+  .brand-image-card img,
+  .brand-glass {
+    transition: none;
+  }
+
 }

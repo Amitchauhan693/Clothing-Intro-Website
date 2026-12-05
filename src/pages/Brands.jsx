@@ -64,6 +64,7 @@ function Brands() {
 
                   <div className="product-info">
                     <h3>{product.name}</h3>
+
                     <Link to="/contact" className="gold-btn">
                       ENQUIRE →
                     </Link>
@@ -82,13 +83,13 @@ function Brands() {
   return (
     <section className="brands-page">
 
+      {/* LUXURY CAR BACKGROUND */}
       <div className="brands-bg"></div>
       <div className="brands-overlay"></div>
 
       <div className="container brands-container">
 
         {/* HEADING */}
-
         <div className="brands-heading">
 
           <div className="heading-overline">
@@ -108,7 +109,6 @@ function Brands() {
         </div>
 
         {/* BRAND PHOTOS */}
-
         <div className="brands-gallery">
 
           {brands.map((brand, index) => (
@@ -145,7 +145,6 @@ function Brands() {
         </div>
 
         {/* BOTTOM GLASS BAR */}
-
         <div className="brands-bottom-glass">
 
           <div className="bottom-label">
