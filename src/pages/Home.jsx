@@ -16,7 +16,7 @@ function Home() {
           muted
           playsInline
         >
-          <source src="/peaky-hero1.mp4.mp4" type="video/mp4" />
+          <source src="/women-hero.mp4.mp4" type="video/mp4" />
         </video>
 
         <div className="hero-overlay"></div>
