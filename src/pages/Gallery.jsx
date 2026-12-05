@@ -1,34 +1,78 @@
 import React from "react";
+import "./Gallery.css";
 
 function Gallery() {
   const images = [
-    "photo-1441986300917-64674bd600d8",
-    "photo-1483985988355-763728e1935b",
-    "photo-1490481651871-ab68de25d43d",
-    "photo-1487222477894-8943e31ef7b2",
-    "photo-1515886657613-9f3515b0c78f",
-    "photo-1529139574466-a303027c1d8b"
+    {
+      title: "THE ATELIER",
+      image: "/images/atelier.jpg",
+      className: "atelier"
+    },
+    {
+      title: "EXPLORE STORY ↗",
+      image: "/images/explore-story.jpg",
+      className: "story"
+    },
+    {
+      title: "THE DETAILS",
+      image: "/images/details-clothing.jpg",
+      className: "clothing"
+    },
+    {
+      title: "MODERN ICONS",
+      image: "/images/modern-icons.jpg",
+      className: "modern"
+    },
+    {
+      title: "TIMELESS TAILORING",
+      image: "/images/timeless-tailoring.jpg",
+      className: "tailoring"
+    },
+    {
+      title: "THE DETAILS",
+      image: "/images/luxury-details.jpg",
+      className: "luxury"
+    }
   ];
 
   return (
-    <section className="section-padding">
-      <div className="container text-center">
-        <p className="gold-text">STYLE INSPIRATION</p>
-        <h1 className="section-title">FASHION GALLERY</h1>
+    <section className="gallery-page">
 
-        <div className="row g-4 mt-4">
-          {images.map((image, index) => (
-            <div className="col-md-4 col-sm-6" key={index}>
-              <div className="gallery-image">
-                <img
-                  src={`https://images.unsplash.com/${image}?auto=format&fit=crop&w=800&q=85`}
-                  alt="Fashion Gallery"
-                />
-              </div>
-            </div>
-          ))}
+      <div className="gallery-heading">
+
+        <div className="gallery-top-line">
+          <span></span>
+          A WORLD OF RARE LUXE
+          <span></span>
         </div>
+
+        <h1>THE STYLE JOURNAL</h1>
+
+        <p>A curated view of timeless style.</p>
+
+        <div className="heading-line"></div>
+
       </div>
+
+      <div className="luxury-gallery">
+
+        {images.map((item, index) => (
+          <div
+            className={`gallery-card ${item.className}`}
+            key={index}
+          >
+
+            <img src={item.image} alt={item.title} />
+
+            <div className="gallery-overlay">
+              <h3>{item.title}</h3>
+            </div>
+
+          </div>
+        ))}
+
+      </div>
+
     </section>
   );
 }
