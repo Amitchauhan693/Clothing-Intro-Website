@@ -60,10 +60,10 @@ function App() {
             <>
               <Home />
               <CTA />
-              <About />
+              <Gallery />
               <Brands />
               <Products />
-              <Gallery />
+              <About />
               <FAQs />
               <Contact />
             </>

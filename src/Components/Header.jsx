@@ -10,10 +10,10 @@ function Header() {
 
   const menuItems = [
     ['Home', '/'],
-    ['About', '/about'],
+    ['Gallery', '/gallery'],
     ['Brands', '/brands'],
     ['Collections', '/products'],
-    ['Gallery', '/gallery'],
+    ['About', '/about'],
     ['FAQs', '/faqs'],
     ['Contact', '/contact']
   ];
