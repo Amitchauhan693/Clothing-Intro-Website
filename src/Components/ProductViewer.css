@@ -1,0 +1,78 @@
+/* LV-style product card: photo, upar-right wishlist, neeche dots, uske neeche info card */
+
+.luxe-viewer-card { display: flex; flex-direction: column; background: transparent; }
+
+.luxe-viewer-stage {
+  position: relative; aspect-ratio: 4 / 5; overflow: hidden;
+  background: var(--tile, #f3f0ea);
+  touch-action: pan-y; cursor: grab; user-select: none;
+}
+.luxe-viewer-stage:active { cursor: grabbing; }
+.luxe-viewer-stage:focus-visible { outline: 2px solid var(--ink, #111); outline-offset: -2px; }
+
+.luxe-viewer-stage img {
+  display: block; width: 100%; height: 100%; object-fit: cover; pointer-events: none;
+  animation: luxeFade .3s ease;
+}
+@keyframes luxeFade { from { opacity: .45; } to { opacity: 1; } }
+
+.luxe-viewer-gradient {
+  position: absolute; left: 0; right: 0; bottom: 0; height: 28%; pointer-events: none;
+  background: linear-gradient(transparent, rgba(0, 0, 0, .12));
+}
+
+/* glass circle buttons */
+.luxe-wishlist-top-right, .luxe-arrow {
+  position: absolute; z-index: 3; display: grid; place-items: center; line-height: 1; cursor: pointer;
+  color: var(--ink, #111); border-radius: 50%;
+  background: linear-gradient(135deg, rgba(255, 255, 255, .85), rgba(255, 255, 255, .5));
+  border: 1px solid rgba(255, 255, 255, .8);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .9), 0 6px 20px rgba(0, 0, 0, .14);
+  -webkit-backdrop-filter: blur(14px) saturate(180%); backdrop-filter: blur(14px) saturate(180%);
+  transition: background .25s, color .25s, opacity .25s, transform .25s;
+}
+.luxe-wishlist-top-right { top: 10px; right: 10px; width: 38px; height: 38px; font-size: 18px; }
+.luxe-wishlist-top-right:hover { transform: scale(1.08); }
+.luxe-wishlist-top-right.active { color: #b3261e; }
+
+.luxe-arrow { top: 50%; transform: translateY(-50%); width: 34px; height: 34px; font-size: 22px; opacity: 0; }
+.luxe-arrow-prev { left: 10px; }
+.luxe-arrow-next { right: 10px; }
+.luxe-viewer-stage:hover .luxe-arrow,
+.luxe-viewer-stage:focus-within .luxe-arrow { opacity: 1; }
+.luxe-arrow:hover { background: var(--ink, #111); color: #fff; }
+@media (hover: none) { .luxe-arrow { display: none; } } /* phone par swipe hi kaafi */
+
+/* chhote dots (text buttons ki jagah) */
+.luxe-dots { position: absolute; left: 0; right: 0; bottom: 12px; z-index: 3; display: flex; justify-content: center; gap: 8px; }
+.luxe-dot {
+  position: relative; width: 7px; height: 7px; padding: 0; border: 0; border-radius: 999px; cursor: pointer;
+  background: rgba(17, 17, 17, .3); transition: width .3s, background .3s;
+}
+.luxe-dot::after { content: ""; position: absolute; inset: -9px -4px; } /* ungli ke liye bada hit area */
+.luxe-dot.is-active { width: 22px; background: var(--ink, #111); }
+.luxe-dot:focus-visible { outline: 2px solid var(--ink, #111); outline-offset: 3px; }
+
+/* niche ka info card */
+.luxe-viewer-info {
+  padding: 14px 16px 16px; text-align: left;
+  background: linear-gradient(135deg, rgba(255, 255, 255, .85), rgba(255, 255, 255, .5));
+  border: 1px solid var(--line, #e6e1d8); border-top: 0;
+  -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
+}
+.luxe-info-brand { margin: 0 0 4px; font-size: 10px; font-weight: 500; letter-spacing: .26em; text-transform: uppercase; color: var(--mute, #6f6a62); }
+.luxe-info-name { margin: 0 0 4px; font-size: 15px; font-weight: 400; color: var(--ink, #111); letter-spacing: .02em; }
+.luxe-info-price { margin: 0 0 10px; font-size: 13px; color: var(--mute, #6f6a62); }
+
+@media (prefers-reduced-motion: reduce) {
+  .luxe-viewer-stage img { animation: none; }
+  .luxe-dot, .luxe-wishlist-top-right, .luxe-arrow { transition: none; }
+}
+
+/* "Enquire" link (agar luxe-glass.css na ho to bhi sahi dikhe) */
+.luxe-viewer-info .lv-link {
+  display: inline-block; color: var(--ink, #111); font-size: 12px; font-weight: 500;
+  letter-spacing: .18em; text-transform: uppercase; text-decoration: none;
+  border-bottom: 1px solid var(--ink, #111); padding-bottom: 3px; transition: opacity .25s;
+}
+.luxe-viewer-info .lv-link:hover { opacity: .55; }

@@ -9,11 +9,10 @@
   grid-template-columns: 1fr auto 1fr;
   align-items: center;
 
- position: sticky;
- top: 0;
- left: 0;
- width: 100%;
- z-index: 1000;
+  position: sticky;
+  top: 0;
+  left: 0;
+  z-index: 1000;
 
   background: #fff;
   color: #071426;
@@ -64,6 +63,7 @@
 }
 
 .header-item {
+  position: relative;
   display: flex;
   align-items: center;
   gap: 9px;
@@ -98,6 +98,28 @@
 
 .header-icon {
   font-size: 25px;
+}
+
+/* WISHLIST COUNT BADGE */
+
+.header-badge {
+  position: absolute;
+  top: -6px;
+  right: -9px;
+
+  min-width: 17px;
+  height: 17px;
+  padding: 0 5px;
+
+  border-radius: 999px;
+  background: #d4af37;
+  color: #111;
+
+  font-family: 'Poppins', sans-serif;
+  font-size: 10px;
+  font-weight: 600;
+  line-height: 17px;
+  text-align: center;
 }
 
 /* CENTER LOGO */
@@ -173,7 +195,8 @@
   transition: 0.3s;
 }
 
-.luxury-sidebar nav a:hover {
+.luxury-sidebar nav a:hover,
+.luxury-sidebar nav a.active {
   color: #d4af62;
   padding-left: 10px;
 }
@@ -319,6 +342,15 @@
 
   .header-icon {
     font-size: 20px;
+  }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+  .luxury-sidebar,
+  .sidebar-overlay {
+    transition: none;
   }
 
 }
