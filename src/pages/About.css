@@ -1,131 +1,111 @@
 .about-section {
   background-image:
-    linear-gradient(rgba(10, 10, 10, 0.72), rgba(10, 10, 10, 0.72)),
+    linear-gradient(rgba(10, 10, 10, 0.76), rgba(10, 10, 10, 0.76)),
     url("https://images.unsplash.com/photo-1441986300917-64674bd600d8");
   background-size: cover;
   background-position: center;
   background-repeat: no-repeat;
   color: #ffffff;
+  padding: 4.5rem 0;
 }
 
-/* Left side bada photo box */
+/* Left side balanced width & height photo box */
 .about-photo-box {
-  border-radius: 16px;
-  overflow: hidden;
+  width: 100%;
   height: 460px;
-  box-shadow: 0 14px 34px rgba(0, 0, 0, 0.5);
+  border-radius: 18px;
+  overflow: hidden;
+  border: 1.5px solid rgba(255, 255, 255, 0.24);
+  box-shadow: 0 16px 38px rgba(0, 0, 0, 0.52);
 }
 
 .about-photo-box .about-image {
   width: 100%;
   height: 100%;
   object-fit: cover;
+  object-position: center;
   display: block;
 }
 
-/* Liquid Glass for OUR STORY + ABOUT RARE LUXE */
-.liquid-glass-story {
-  position: relative;
-  overflow: hidden;
-  background: linear-gradient(
-    135deg,
-    rgba(255, 255, 255, 0.16) 0%,
-    rgba(255, 255, 255, 0.05) 50%,
-    rgba(212, 175, 55, 0.08) 100%
-  );
-  backdrop-filter: blur(18px) saturate(165%);
-  -webkit-backdrop-filter: blur(18px) saturate(165%);
-  border: 1px solid rgba(255, 255, 255, 0.24);
-  border-top-color: rgba(255, 255, 255, 0.42);
-  border-radius: 20px;
-  padding: 2.25rem;
-  box-shadow:
-    0 16px 40px rgba(0, 0, 0, 0.45),
-    inset 0 1px 1px rgba(255, 255, 255, 0.35),
-    inset 0 -1px 1px rgba(255, 255, 255, 0.08);
-  transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+/* Clean OUR STORY text */
+.about-story-plain {
+  padding: 0.5rem 0.25rem;
 }
 
-.liquid-glass-story::before {
-  content: "";
-  position: absolute;
-  top: -45%;
-  left: -20%;
-  width: 140%;
-  height: 90%;
-  background: radial-gradient(
-    ellipse at top,
-    rgba(255, 255, 255, 0.22) 0%,
-    rgba(255, 255, 255, 0) 70%
-  );
-  pointer-events: none;
+.story-badge {
+  display: inline-block;
+  padding: 0.3rem 0.8rem;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  letter-spacing: 1.4px;
+  font-weight: 600;
+  border: 1px solid rgba(212, 175, 55, 0.55);
+  background: rgba(212, 175, 55, 0.14);
 }
 
-/* Liquid Glass for Our Mission & Our Vision Cards */
-.liquid-glass-card {
-  position: relative;
-  overflow: hidden;
-  background: linear-gradient(
-    145deg,
-    rgba(255, 255, 255, 0.14) 0%,
-    rgba(255, 255, 255, 0.04) 55%,
-    rgba(212, 175, 55, 0.09) 100%
-  );
-  backdrop-filter: blur(16px) saturate(160%);
-  -webkit-backdrop-filter: blur(16px) saturate(160%);
-  border: 1px solid rgba(255, 255, 255, 0.2);
-  border-top-color: rgba(255, 255, 255, 0.38);
-  border-radius: 18px;
-  padding: 1.75rem;
+.about-heading {
+  font-size: clamp(1.55rem, 2.2vw, 2.05rem);
+  font-weight: 700;
+  letter-spacing: 0.6px;
+}
+
+.about-story-plain p,
+.mv-plain p {
+  color: rgba(255, 255, 255, 0.92);
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.55);
+}
+
+/* Clean Mission & Vision (Card removed) */
+.mv-plain {
+  padding: 0.5rem 0.25rem;
   height: 100%;
-  box-shadow:
-    0 14px 32px rgba(0, 0, 0, 0.4),
-    inset 0 1px 1px rgba(255, 255, 255, 0.28);
-  transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
 }
 
-.liquid-glass-card::before {
-  content: "";
+.mv-divider {
+  width: 48px;
+  height: 3px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #d4af37, rgba(212, 175, 55, 0.2));
+  margin-bottom: 0.85rem;
+}
+
+.mv-points {
+  list-style: none;
+  padding-left: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+
+.mv-points li {
+  position: relative;
+  padding-left: 1.15rem;
+  font-size: 0.94rem;
+  color: rgba(255, 255, 255, 0.92);
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.5);
+}
+
+.mv-points li::before {
+  content: "•";
   position: absolute;
-  top: -40%;
-  left: -15%;
-  width: 130%;
-  height: 85%;
-  background: radial-gradient(
-    ellipse at top,
-    rgba(255, 255, 255, 0.18) 0%,
-    rgba(255, 255, 255, 0) 70%
-  );
-  pointer-events: none;
-}
-
-.liquid-glass-card:hover,
-.liquid-glass-story:hover {
-  transform: translateY(-4px);
-  border-color: rgba(212, 175, 55, 0.55);
-  box-shadow:
-    0 20px 44px rgba(0, 0, 0, 0.52),
-    inset 0 1px 2px rgba(255, 255, 255, 0.42);
+  left: 0;
+  top: 0;
+  color: #d4af37;
+  font-weight: bold;
 }
 
 @media (max-width: 991px) {
   .about-photo-box {
-    height: 380px;
+    height: 360px;
   }
 }
 
 @media (max-width: 576px) {
+  .about-section {
+    padding: 3rem 0;
+  }
+
   .about-photo-box {
-    height: 330px;
-  }
-
-  .liquid-glass-story {
-    padding: 1.5rem;
-    border-radius: 16px;
-  }
-
-  .liquid-glass-card {
-    padding: 1.4rem;
-    border-radius: 16px;
+    height: 290px;
   }
 }

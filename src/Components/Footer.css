@@ -1,0 +1,179 @@
+.luxury-footer {
+  position: relative;
+  background-image:
+    linear-gradient(
+      180deg,
+      rgba(12, 10, 7, 0.78) 0%,
+      rgba(18, 14, 8, 0.88) 100%
+    ),
+    url("https://www.havelockone.com/hs-fs/hubfs/Gallery/Projects/Retail/UAE/Dolce%20and%20Gabbana/16_9/DSC04059.webp?width=1920&height=1080&name=DSC04059.webp");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  padding: 1.5rem 0 1.25rem;
+  color: #ffffff;
+}
+
+/* Zyada chauri width */
+.footer-wide-wrapper {
+  max-width: 1520px;
+  padding-left: 2rem;
+  padding-right: 2rem;
+}
+
+/* Gold-accented dark luxury surface */
+.footer-surface {
+  background: linear-gradient(
+    145deg,
+    rgba(22, 18, 12, 0.84),
+    rgba(13, 11, 8, 0.9)
+  );
+  border: 1px solid rgba(212, 175, 55, 0.42);
+  border-radius: 14px;
+  padding: 1.35rem 2.2rem;
+  box-shadow:
+    0 12px 28px rgba(0, 0, 0, 0.5),
+    0 0 20px rgba(212, 175, 55, 0.08);
+}
+
+/* Left Side: Centered Logo, Tagline & Compact Details */
+.footer-brand-center {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.footer-logo {
+  max-height: 58px;
+  max-width: 220px;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  display: block;
+  filter: drop-shadow(0 3px 10px rgba(212, 175, 55, 0.2));
+  transition: transform 0.25s ease;
+}
+
+.footer-logo:hover {
+  transform: scale(1.03);
+}
+
+.footer-tagline {
+  font-size: 0.96rem;
+  line-height: 1.45;
+  color: rgba(255, 250, 238, 0.95);
+  max-width: 440px;
+}
+
+.footer-more-details {
+  max-width: 480px;
+  padding-top: 0.45rem;
+  border-top: 1px solid rgba(212, 175, 55, 0.25);
+  font-size: 0.86rem;
+  line-height: 1.4;
+  color: rgba(255, 255, 255, 0.84);
+}
+
+.footer-meta-list {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.4rem;
+  margin-top: 0.3rem;
+  font-size: 0.84rem;
+  color: #e5c158;
+}
+
+/* Right Side Headings, Links & Social Icons */
+.footer-heading {
+  font-size: 0.9rem;
+  letter-spacing: 1.6px;
+  font-weight: 700;
+  color: #d4af37;
+  margin-bottom: 0.65rem;
+}
+
+.footer-links {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.footer-links a {
+  color: rgba(255, 255, 255, 0.9);
+  text-decoration: none;
+  font-size: 0.96rem;
+  line-height: 1.35;
+  width: fit-content;
+  transition: color 0.25s ease, transform 0.25s ease;
+}
+
+.footer-links a:hover {
+  color: #f5d061;
+  transform: translateX(4px);
+}
+
+.social-icons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+}
+
+.footer-social-btn {
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #f5e6b3;
+  font-size: 1.05rem;
+  text-decoration: none;
+  background-color: rgba(34, 27, 15, 0.85);
+  border: 1px solid rgba(212, 175, 55, 0.35);
+  transition: transform 0.25s ease, background-color 0.25s ease, border-color 0.25s ease, color 0.25s ease;
+}
+
+.footer-social-btn:hover {
+  transform: translateY(-3px);
+  color: #141008;
+  background-color: #d4af37;
+  border-color: #f5d061;
+}
+
+.footer-divider {
+  border: 0;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(212, 175, 55, 0.45),
+    transparent
+  );
+  margin: 1rem 0 0.75rem;
+}
+
+.copyright {
+  text-align: center;
+  font-size: 0.86rem;
+  color: rgba(255, 248, 225, 0.78);
+  letter-spacing: 0.5px;
+}
+
+@media (max-width: 576px) {
+  .footer-wide-wrapper {
+    padding-left: 1rem;
+    padding-right: 1rem;
+  }
+
+  .footer-surface {
+    padding: 1.15rem 1.25rem;
+    border-radius: 12px;
+  }
+
+  .footer-logo {
+    max-height: 48px;
+    max-width: 185px;
+  }
+}
