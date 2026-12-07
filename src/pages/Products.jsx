@@ -54,7 +54,7 @@ const PRODUCTS = BRANDS.flatMap(([brand, factor]) =>
   })
 );
 
-/* ---------------- PAGE: PRODUCT VIEWER ---------------- */
+/* ---------------- PAGE: PRODUCT ---------------- */
 
 function Products() {
   const [brand, setBrand] = useState("All");
@@ -72,13 +72,18 @@ function Products() {
   }, [brand, category, search]);
 
   return (
-    <section className="section-padding">
+    <section
+      className="section-padding products-bg"
+      style={{
+        backgroundImage: `linear-gradient(rgba(15, 10, 8, 0.25), rgba(15, 10, 8, 0.35)), url("${process.env.PUBLIC_URL}/rl-bg.png")`,
+      }}
+    >
       <div className="container">
 
-        {/* Is page par ab "OUR COLLECTION" nahi, "PRODUCT VIEWER" dikhega */}
+        {/* Is page par ab "OUR COLLECTION" nahi, "PRODUCT" dikhega */}
         <div className="text-center">
           <p className="gold-text">SWIPE TO EXPLORE</p>
-          <h1 className="section-title">PRODUCT VIEWER</h1>
+          <h1 className="section-title">PRODUCT</h1>
         </div>
 
         <input

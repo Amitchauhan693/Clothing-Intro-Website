@@ -493,12 +493,7 @@ a {
     font-size: 24px;
     gap: 18px;
   }
-} 
-
-
-
-
-
+}
 
 /* ==============================
    LUXURY MENU BUTTON
@@ -521,7 +516,6 @@ a {
   font-size: 21px;
 }
 
-
 /* TRANSPARENT HOMEPAGE HEADER */
 
 .home-navbar {
@@ -534,7 +528,6 @@ a {
   border-bottom: 1px solid rgba(212,175,98,0.35);
 }
 
-
 /* SIDEBAR OVERLAY */
 
 .menu-overlay {
@@ -543,7 +536,6 @@ a {
   background: rgba(0,0,0,0.75);
   z-index: 2000;
 }
-
 
 /* SIDEBAR */
 
@@ -621,14 +613,12 @@ a {
   letter-spacing: 3px;
 }
 
-
 /* FULL SCREEN HOMEPAGE */
 
 .hero-section {
   min-height: 100vh;
   height: 100vh;
 }
-
 
 /* VINTAGE TRAIN SECTION */
 
@@ -706,11 +696,9 @@ a {
   }
 }
 
-
 /* MOBILE RESPONSIVE */
 
 @media(max-width:768px) {
-
   .luxury-sidebar {
     width: 320px;
   }
@@ -743,5 +731,17 @@ a {
       left: 110%;
     }
   }
+}
 
+/* ==============================
+   PRODUCTS BACKGROUND (LIGHT)
+============================== */
+
+.products-bg {
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+  filter: brightness(1.12);
+  min-height: 100vh;
 }
