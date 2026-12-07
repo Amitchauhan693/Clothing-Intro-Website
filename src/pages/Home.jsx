@@ -1,5 +1,53 @@
 import React from "react";
 import { Link } from "react-router-dom";
+import ProductViewer from "../Components/ProductViewer";
+
+// Photos: public/products/<brand>/<kapda>/front.jpg, back.jpg, left.jpg, right.jpg
+// Photo na ho to ProductViewer apna placeholder dikhata hai.
+const makeImages = (brand, item) => {
+  const base = `/products/${brand}/${item}`;
+  return {
+    front: `${base}/front.jpg`,
+    back: `${base}/back.jpg`,
+    left: `${base}/left.jpg`,
+    right: `${base}/right.jpg`,
+  };
+};
+
+const FEATURED = [
+  {
+    id: "gucci-jacket",
+    brand: "GUCCI",
+    category: "Jacket",
+    name: "GUCCI Jacket",
+    price: 11900,
+    images: makeImages("gucci", "jacket"),
+  },
+  {
+    id: "ralph-lauren-sweater",
+    brand: "RALPH LAUREN",
+    category: "Sweater",
+    name: "RALPH LAUREN Sweater",
+    price: 4900,
+    images: makeImages("ralph-lauren", "sweater"),
+  },
+  {
+    id: "louis-philippe-blazer",
+    brand: "LOUIS PHILIPPE",
+    category: "Blazer",
+    name: "LOUIS PHILIPPE Blazer",
+    price: 7200,
+    images: makeImages("louis-philippe", "blazer"),
+  },
+  {
+    id: "zara-denim-jacket",
+    brand: "ZARA",
+    category: "Denim Jacket",
+    name: "ZARA Denim Jacket",
+    price: 3800,
+    images: makeImages("zara", "denim-jacket"),
+  },
+];
 
 function Home() {
   return (
@@ -106,52 +154,31 @@ function Home() {
       </section>
 
 
-      {/* CATEGORIES */}
+      {/* FEATURED PIECES (product viewer) */}
 
-      <section className="section-padding category-section">
+      <section className="section-padding">
 
         <div className="container">
 
-          <p className="gold-text text-center">
-            OUR COLLECTIONS
-          </p>
-
-          <h2 className="section-title text-center">
-            Shop By Category
-          </h2>
+          <div className="text-center">
+            <p className="gold-text">HANDPICKED FOR YOU</p>
+            <h2 className="section-title">Featured Pieces</h2>
+          </div>
 
           <div className="row g-4 mt-3">
 
-            {[
-              ["Jackets", "https://images.unsplash.com/photo-1551028719-00167b16eac5"],
-              ["T-Shirts", "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab"],
-              ["Shirts", "https://images.unsplash.com/photo-1598033129183-c4f50c736f10"],
-              ["Denim Jeans", "https://images.unsplash.com/photo-1542272604-787c3835535d"],
-              ["Trousers", "https://images.unsplash.com/photo-1473966968600-fa801b869a1a"],
-              ["Sweatshirts", "https://images.unsplash.com/photo-1556821840-3a63f95609a7"]
-
-            ].map((item, index) => (
-
-              <div className="col-md-4" key={index}>
-
-                <Link to="/products" className="category-card">
-
-                  <img src={item[1]} alt={item[0]} />
-
-                  <div className="category-overlay">
-
-                    <h3>{item[0]}</h3>
-
-                    <span>EXPLORE NOW →</span>
-
-                  </div>
-
-                </Link>
-
+            {FEATURED.map((product) => (
+              <div className="col-lg-3 col-md-6 col-sm-6" key={product.id}>
+                <ProductViewer product={product} />
               </div>
-
             ))}
 
+          </div>
+
+          <div className="text-center mt-5">
+            <Link to="/products" className="gold-btn">
+              VIEW ALL PRODUCTS
+            </Link>
           </div>
 
         </div>

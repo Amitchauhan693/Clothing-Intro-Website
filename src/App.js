@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from "react";
-import { BrowserRouter, Routes, Route, useLocation } from "react-router-dom";
+import { BrowserRouter, Routes, Route, Link, useLocation } from "react-router-dom";
 
 import Header from "./Components/Header";
 import Footer from "./Components/Footer";
@@ -47,6 +47,21 @@ function ScrollToTop() {
   return null;
 }
 
+// Galat link par blank page ki jagah ye dikhega
+function NotFound() {
+  return (
+    <section className="section-padding text-center">
+      <div className="container">
+        <p className="gold-text">ERROR 404</p>
+        <h1 className="section-title">PAGE NOT FOUND</h1>
+        <Link to="/" className="gold-btn mt-3">
+          BACK TO HOME
+        </Link>
+      </div>
+    </section>
+  );
+}
+
 function App() {
   return (
     <BrowserRouter>
@@ -62,7 +77,6 @@ function App() {
               <CTA />
               <Gallery />
               <Brands />
-              <Products />
               <About />
               <FAQs />
               <Contact />
@@ -75,6 +89,7 @@ function App() {
         <Route path="/gallery" element={<Gallery />} />
         <Route path="/faqs" element={<FAQs />} />
         <Route path="/contact" element={<Contact />} />
+        <Route path="*" element={<NotFound />} />
       </Routes>
 
       <Footer />

@@ -174,7 +174,7 @@ function ProductViewer({ product = {} }) {
         {typeof product.price === "number" && (
           <p className="luxe-info-price">₹{product.price.toLocaleString("en-IN")}</p>
         )}
-        <Link to="/contact" className="lv-link">Contact Us</Link>
+        <Link to="/contact" className="lv-link">Enquire</Link>
       </div>
     </article>
   );
