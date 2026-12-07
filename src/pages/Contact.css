@@ -1,0 +1,455 @@
+
+/* ===== RARE LUXE CONTACT PAGE ===== */
+
+.rare-contact {
+  --gold: #dfb968;
+  --light-gold: #f5d795;
+  --navy: #061426;
+
+  width: 94%;
+  max-width: 1400px;
+  min-height: 720px;
+  margin: 12px auto;
+
+  display: grid;
+  grid-template-columns: 42% 58%;
+
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+
+  color: white;
+  background-color: var(--navy);
+
+  /* FULL BACKGROUND IMAGE */
+  background-image:
+    linear-gradient(
+      90deg,
+      rgba(3, 12, 25, 0.08) 0%,
+      rgba(3, 12, 25, 0.12) 42%,
+      rgba(3, 12, 25, 0.35) 100%
+    ),
+    url("../assets/rare-luxe-contact-model.png");
+
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+
+  border: 1px solid rgba(223, 185, 104, 0.25);
+  border-radius: 20px;
+
+  box-shadow: 0 15px 50px rgba(0,0,0,0.35);
+}
+
+/* REMOVE SEPARATE IMAGE BACKGROUND */
+
+.contact-image-panel {
+  min-height: 720px;
+
+  position: relative;
+  display: flex;
+  align-items: center;
+
+  padding: 40px;
+
+  background: transparent;
+}
+
+/* REMOVE OLD IMAGE OVERLAY */
+
+.contact-image-overlay {
+  display: none;
+}
+
+/* LEFT CONTENT */
+
+.contact-info-content {
+  position: relative;
+  z-index: 2;
+
+  width: 100%;
+  max-width: 440px;
+
+  margin-top: 100px;
+  margin-left: 5%;
+
+  animation: contactFadeUp 1s ease;
+}
+
+.contact-info-content h2 {
+  font-family: "Cinzel", serif;
+  font-size: 42px;
+  color: var(--light-gold);
+  margin-bottom: 10px;
+}
+
+.contact-intro {
+  font-size: 15px;
+  color: white;
+  margin-bottom: 30px;
+}
+
+/* CONTACT DETAILS */
+
+.contact-detail {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  margin-bottom: 18px;
+}
+
+.contact-icon {
+  width: 46px;
+  height: 46px;
+
+  border: 1px solid var(--gold);
+  border-radius: 50%;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  color: var(--light-gold);
+  font-size: 18px;
+
+  flex-shrink: 0;
+  transition: 0.35s;
+}
+
+.contact-detail:hover .contact-icon {
+  background: var(--gold);
+  color: var(--navy);
+  transform: rotate(360deg);
+}
+
+.contact-detail h4 {
+  color: var(--light-gold);
+  font-size: 15px;
+  margin: 0 0 5px;
+}
+
+.contact-detail p {
+  color: white;
+  font-size: 14px;
+  margin: 0;
+}
+
+/* SOCIAL LINKS */
+
+.contact-social-area {
+  margin-top: 28px;
+  padding-top: 18px;
+  border-top: 1px solid rgba(223,185,104,0.8);
+}
+
+.contact-social-area > p {
+  color: var(--light-gold);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 3px;
+  margin-bottom: 17px;
+}
+
+.contact-social-icons {
+  display: flex;
+  gap: 13px;
+}
+
+.contact-social-icons a {
+  width: 39px;
+  height: 39px;
+
+  border: 1px solid var(--gold);
+  border-radius: 50%;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  color: var(--light-gold);
+  font-size: 16px;
+
+  text-decoration: none;
+  transition: 0.35s;
+}
+
+.contact-social-icons a:hover {
+  background: var(--gold);
+  color: var(--navy);
+  transform: translateY(-5px);
+}
+
+/* RIGHT FORM PANEL */
+
+.contact-form-panel {
+  min-height: 720px;
+
+  padding: 45px 9%;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+
+  position: relative;
+  z-index: 2;
+
+  /* IMPORTANT: NO SEPARATE BACKGROUND */
+  background: transparent;
+
+  animation: contactFadeUp 1s ease;
+}
+
+/* FORM HEADING */
+
+.contact-form-heading {
+  text-align: center;
+  margin-bottom: 38px;
+}
+
+.contact-form-heading > p {
+  color: var(--light-gold);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 4px;
+  margin-bottom: 12px;
+}
+
+.contact-form-heading h1 {
+  font-family: "Cinzel", serif;
+  font-size: clamp(38px, 4vw, 62px);
+  font-weight: 400;
+  color: var(--light-gold);
+  letter-spacing: 2px;
+  margin: 0;
+}
+
+.contact-heading-line {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 15px;
+
+  margin-top: 12px;
+
+  color: var(--gold);
+  font-size: 26px;
+}
+
+.contact-heading-line::before,
+.contact-heading-line::after {
+  content: "";
+  width: 110px;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    var(--gold)
+  );
+}
+
+.contact-heading-line::after {
+  transform: rotate(180deg);
+}
+
+/* INPUT FIELDS */
+
+.rare-contact-form {
+  width: 100%;
+}
+
+.contact-input-box {
+  min-height: 54px;
+
+  display: flex;
+  align-items: center;
+  gap: 20px;
+
+  padding: 0 20px;
+  margin-bottom: 11px;
+
+  border: 1px solid rgba(223,185,104,0.8);
+  border-radius: 11px;
+
+  background: rgba(7,22,41,0.55);
+
+  color: var(--light-gold);
+  transition: 0.3s;
+}
+
+.contact-input-box svg {
+  font-size: 21px;
+  flex-shrink: 0;
+}
+
+.contact-input-box:focus-within {
+  border-color: var(--light-gold);
+  background: rgba(7,22,41,0.85);
+  box-shadow: 0 0 15px rgba(223,185,104,0.15);
+}
+
+.contact-input-box input,
+.contact-input-box textarea {
+  width: 100%;
+  border: none;
+  outline: none;
+
+  background: transparent;
+  color: white;
+
+  font-family: "Poppins", sans-serif;
+  font-size: 14px;
+}
+
+.contact-input-box input::placeholder,
+.contact-input-box textarea::placeholder {
+  color: #d0d2d8;
+  opacity: 1;
+}
+
+/* MESSAGE */
+
+.message-box {
+  min-height: 115px;
+  align-items: flex-start;
+  padding-top: 18px;
+}
+
+.message-box textarea {
+  resize: vertical;
+  min-height: 80px;
+}
+
+/* SEND BUTTON */
+
+.contact-submit-btn {
+  width: 100%;
+  height: 54px;
+
+  margin-top: 8px;
+
+  border: none;
+  border-radius: 50px;
+
+  background: linear-gradient(
+    100deg,
+    #d5ae65,
+    #f4d58e,
+    #cba45b
+  );
+
+  color: #071629;
+
+  font-weight: 700;
+  font-size: 13px;
+  letter-spacing: 1.5px;
+
+  cursor: pointer;
+  transition: 0.35s;
+}
+
+.contact-submit-btn span {
+  font-size: 21px;
+  margin-left: 13px;
+}
+
+.contact-submit-btn:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 22px rgba(223,185,104,0.3);
+}
+
+/* SUCCESS */
+
+.contact-success {
+  text-align: center;
+  color: var(--light-gold);
+  margin-top: 15px;
+}
+
+/* ANIMATION */
+
+@keyframes contactFadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(25px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* TABLET */
+
+@media (max-width: 992px) {
+  .rare-contact {
+    grid-template-columns: 1fr;
+    background-position: 30% center;
+  }
+
+  .contact-image-panel {
+    min-height: 600px;
+  }
+
+  .contact-info-content {
+    margin-top: 100px;
+    margin-left: 0;
+  }
+
+  .contact-form-panel {
+    min-height: auto;
+    padding: 55px 8%;
+  }
+}
+
+/* MOBILE */
+
+@media (max-width: 576px) {
+  .rare-contact {
+    width: calc(100% - 20px);
+    margin: 10px auto;
+    border-radius: 12px;
+  }
+
+  .contact-image-panel {
+    min-height: 570px;
+    padding: 25px 20px;
+  }
+
+  .contact-info-content {
+    margin-top: 100px;
+  }
+
+  .contact-info-content h2 {
+    font-size: 30px;
+  }
+
+  .contact-form-panel {
+    padding: 40px 20px;
+  }
+
+  .contact-form-heading {
+    margin-bottom: 30px;
+  }
+
+  .contact-form-heading h1 {
+    font-size: 36px;
+  }
+
+  .contact-form-heading > p {
+    font-size: 9px;
+    letter-spacing: 2px;
+  }
+
+  .contact-input-box {
+    min-height: 54px;
+    padding: 0 14px;
+    gap: 13px;
+  }
+
+  .message-box {
+    min-height: 115px;
+    padding-top: 17px;
+  }
+}
+
