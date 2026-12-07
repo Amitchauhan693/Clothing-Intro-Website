@@ -1,60 +1,51 @@
+
 import React from "react";
 import { Link } from "react-router-dom";
-import { FaInstagram, FaFacebook, FaPinterest, FaYoutube } from "react-icons/fa";
+import {
+  FaInstagram,
+  FaFacebook,
+  FaPinterest,
+  FaYoutube
+} from "react-icons/fa";
 import { FaXTwitter } from "react-icons/fa6";
 import "./Footer.css";
 
 function Footer() {
-  const socialLinks = [ 
-    {
-      name: "Instagram",
-      url: "https://www.instagram.com/",
-      icon: <FaInstagram />,
-    },
-    {
-      name: "Facebook",
-      url: "https://www.facebook.com/",
-      icon: <FaFacebook />,
-    },
-    {
-      name: "Pinterest",
-      url: "https://www.pinterest.com/",
-      icon: <FaPinterest />,
-    },
-    {
-      name: "YouTube",
-      url: "https://www.youtube.com/",
-      icon: <FaYoutube />,
-    },
-    {
-      name: "X",
-      url: "https://x.com/",
-      icon: <FaXTwitter />,
-    },
+  const socialLinks = [
+    { name: "Instagram", url: "https://www.instagram.com/", icon: <FaInstagram /> },
+    { name: "Facebook", url: "https://www.facebook.com/", icon: <FaFacebook /> },
+    { name: "Pinterest", url: "https://www.pinterest.com/", icon: <FaPinterest /> },
+    { name: "YouTube", url: "https://www.youtube.com/", icon: <FaYoutube /> },
+    { name: "X", url: "https://x.com/", icon: <FaXTwitter /> },
   ];
 
   return (
     <footer className="luxury-footer">
       <div className="container-fluid footer-wide-wrapper">
         <div className="footer-surface">
-          <div className="row g-3 align-items-center">
 
-            {/* Left Side: Centered Logo, Tagline & Compact Details */}
+          <div className="row g-4 align-items-start">
+
+            {/* BRAND SECTION */}
             <div className="col-lg-5 col-md-12">
               <div className="footer-brand-center">
+
                 <img
                   src="/rare-luxe-logo.webp"
-                  className="footer-logo mb-2"
+                  className="footer-logo"
                   alt="Rare Luxe"
                 />
-                <p className="footer-tagline mb-2">
+
+                <p className="footer-tagline">
                   Luxury is not just what you wear. It is how you express yourself.
                 </p>
 
                 <div className="footer-more-details">
-                  <p className="mb-1">
-                    Curating timeless luxury labels, refined everyday pieces, and seasonal drops.
+                  <p>
+                    Curating timeless luxury labels, refined everyday pieces,
+                    and seasonal drops.
                   </p>
+
                   <div className="footer-meta-list">
                     <span>Curated Fashion Edit</span>
                     <span>•</span>
@@ -63,12 +54,14 @@ function Footer() {
                     <span>hello@rareluxe.com</span>
                   </div>
                 </div>
+
               </div>
             </div>
 
-            {/* Right Side: EXPLORE, SUPPORT, FOLLOW US */}
-            <div className="col-lg-2 col-sm-4">
+            {/* EXPLORE */}
+            <div className="col-lg-2 col-sm-4 col-6">
               <h5 className="footer-heading">EXPLORE</h5>
+
               <div className="footer-links">
                 <Link to="/">Home</Link>
                 <Link to="/about">About</Link>
@@ -77,8 +70,10 @@ function Footer() {
               </div>
             </div>
 
-            <div className="col-lg-2 col-sm-4">
+            {/* SUPPORT */}
+            <div className="col-lg-2 col-sm-4 col-6">
               <h5 className="footer-heading">SUPPORT</h5>
+
               <div className="footer-links">
                 <Link to="/contact">Contact Us</Link>
                 <Link to="/faqs">FAQs</Link>
@@ -86,8 +81,10 @@ function Footer() {
               </div>
             </div>
 
-            <div className="col-lg-3 col-sm-4">
+            {/* SOCIAL MEDIA */}
+            <div className="col-lg-3 col-sm-4 col-12">
               <h5 className="footer-heading">FOLLOW US</h5>
+
               <div className="social-icons">
                 {socialLinks.map((item) => (
                   <a
@@ -107,11 +104,12 @@ function Footer() {
 
           </div>
 
-          <hr className="footer-divider" />
+          <div className="footer-divider"></div>
 
-          <p className="copyright mb-0">
+          <p className="copyright">
             © 2026 RARE LUXE. All Rights Reserved.
           </p>
+
         </div>
       </div>
     </footer>
