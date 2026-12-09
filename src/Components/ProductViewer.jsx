@@ -5,9 +5,9 @@ import "./ProductViewer.css";
 
 const ANGLE_VIEWS = [
   { key: "front", label: "Front" },
-  { key: "left", label: "Left" },
-  { key: "right", label: "Right" },
   { key: "back", label: "Back" },
+  { key: "right", label: "Right" },
+  { key: "left", label: "Left" },
 ];
 
 // Wishlist browser me save hoti hai (alag context file ki zaroorat nahi)

@@ -1,0 +1,42 @@
+PRODUCT IMAGE FOLDER GUIDE
+
+Your Brand Collection pages now show 8 products for each of the 6 brands.
+Each product expects these exact four image filenames:
+
+  front.jpg
+  back.jpg
+  right.jpg
+  left.jpg
+
+Put the four images in the matching product folder under:
+  public/products/<brand-slug>/<product-slug>/
+
+Brand slugs:
+  u-s-polo-assn
+  ralph-lauren
+  louis-philippe
+  gucci
+  zara
+  rare-luxe
+
+Product slugs:
+  shirt
+  t-shirt
+  polo-t-shirt
+  jacket
+  denim-jacket
+  sweatshirt
+  hoodie
+  denim-jeans
+
+Example:
+  public/products/u-s-polo-assn/shirt/front.jpg
+  public/products/u-s-polo-assn/shirt/back.jpg
+  public/products/u-s-polo-assn/shirt/right.jpg
+  public/products/u-s-polo-assn/shirt/left.jpg
+
+IMPORTANT:
+- Keep the filenames exactly as shown (lowercase .jpg).
+- Do not rename the folders unless you also update src/data/brandsData.js.
+- Missing images show the existing placeholder automatically.
+- The product viewer order is Front, Back, Right, Left.

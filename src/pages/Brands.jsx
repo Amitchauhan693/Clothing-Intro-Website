@@ -23,23 +23,11 @@ function Brands() {
   // BRAND COLLECTION
   if (activeBrand) {
 
-    // Categories to hide from ALL brands
-    const hiddenCategories = [
-      "Trousers",
-      "Blazer",
-      "Sweater",
-      "Shorts"
-    ];
-
-    // Show only 8 products in every brand
-    const brandProducts = activeBrand.products.filter(
-      (product) => !hiddenCategories.includes(product.category)
-    );
+    // Each brand has exactly 8 products, defined in brandsData.js.
+    const brandProducts = activeBrand.products;
 
     // Show only available categories
-    const availableCategories = [
-      ...new Set(brandProducts.map((product) => product.category))
-    ];
+    const availableCategories = brandProducts.map((product) => product.category);
 
     // Category filter
     const visible =

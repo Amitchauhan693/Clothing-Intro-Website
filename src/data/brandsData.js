@@ -22,10 +22,6 @@ export const CATEGORIES = [
   "Sweatshirt",
   "Hoodie",
   "Denim Jeans",
-  "Trousers",
-  "Blazer",
-  "Sweater",
-  "Shorts",
 ];
 
 
