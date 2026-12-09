@@ -1,6 +1,7 @@
+
 import React, { useState } from "react";
 import { Link } from "react-router-dom";
-import { brands, CATEGORIES } from "../data/brandsData";
+import { brands } from "../data/brandsData";
 import ProductViewer from "../Components/ProductViewer";
 import "./Brands.css";
 
@@ -21,11 +22,31 @@ function Brands() {
 
   // BRAND COLLECTION
   if (activeBrand) {
+
+    // Categories to hide from ALL brands
+    const hiddenCategories = [
+      "Trousers",
+      "Blazer",
+      "Sweater",
+      "Shorts"
+    ];
+
+    // Show only 8 products in every brand
+    const brandProducts = activeBrand.products.filter(
+      (product) => !hiddenCategories.includes(product.category)
+    );
+
+    // Show only available categories
+    const availableCategories = [
+      ...new Set(brandProducts.map((product) => product.category))
+    ];
+
+    // Category filter
     const visible =
       activeCategory === "All"
-        ? activeBrand.products
-        : activeBrand.products.filter(
-            (p) => p.category === activeCategory
+        ? brandProducts
+        : brandProducts.filter(
+            (product) => product.category === activeCategory
           );
 
     return (
@@ -42,8 +63,9 @@ function Brands() {
             <p>Discover the latest fashion collection.</p>
           </div>
 
+          {/* CATEGORY FILTER */}
           <div className="category-filter">
-            {["All", ...CATEGORIES].map((category) => (
+            {["All", ...availableCategories].map((category) => (
               <button
                 key={category}
                 className={
@@ -56,10 +78,15 @@ function Brands() {
             ))}
           </div>
 
+          {/* PRODUCT CARDS */}
           <div className="row g-4">
             {visible.map((product) => (
-              <div className="col-lg-3 col-md-4 col-sm-6" key={product.id}>
+              <div
+                className="col-lg-3 col-md-4 col-sm-6"
+                key={product.id}
+              >
                 <div className="product-card">
+
                   <ProductViewer product={product} />
 
                   <div className="product-info">
@@ -69,6 +96,7 @@ function Brands() {
                       ENQUIRE →
                     </Link>
                   </div>
+
                 </div>
               </div>
             ))}
@@ -169,4 +197,4 @@ function Brands() {
   );
 }
 
-export default Brands;
+export default Brands; 

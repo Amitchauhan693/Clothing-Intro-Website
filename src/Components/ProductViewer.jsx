@@ -2,14 +2,13 @@ import React, { useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import "./ProductViewer.css";
 
-// Order: Front, Back, Left, Right (labels ab dikhte nahi, sirf dots + swipe)
+
 const ANGLE_VIEWS = [
   { key: "front", label: "Front" },
-  { key: "back", label: "Back" },
   { key: "left", label: "Left" },
   { key: "right", label: "Right" },
+  { key: "back", label: "Back" },
 ];
-
 
 // Wishlist browser me save hoti hai (alag context file ki zaroorat nahi)
 const WL_KEY = "rareluxe_wishlist";
