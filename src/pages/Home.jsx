@@ -1,7 +1,7 @@
-
 import React from "react";
 import { Link } from "react-router-dom";
 import ProductViewer from "../Components/ProductViewer";
+import "./Home.css";
 
 // Product images
 const makeImages = (brand, item) => {
@@ -50,28 +50,40 @@ const FEATURED = [
   },
 ];
 
+const JOURNEY_IMAGES = [
+  {
+    src: "/images/luxury-train-entrance.jpg",
+    alt: "A model standing at the entrance of a vintage luxury train",
+    title: "THE GRAND ARRIVAL",
+    subtitle: "An entrance made for timeless style",
+  },
+  {
+    src: "/images/luxury-train-journey.jpg",
+    alt: "Fashion editorial inside a luxurious vintage train",
+    title: "THE JOURNEY",
+    subtitle: "Elegance in every moment",
+  },
+  {
+    src: "/images/luxury-train-interior.jpg",
+    alt: "Elegant blue evening dress inside a luxury train carriage",
+    title: "THE EXPERIENCE",
+    subtitle: "A world beyond the ordinary",
+  },
+];
+
 function Home() {
   return (
     <>
-      {/* HERO SECTION */}
-
+      {/* HERO SECTION - stays at the top of the homepage */}
       <section className="hero-section">
-        <video
-          className="hero-video-bg"
-          autoPlay
-          loop
-          muted
-          playsInline
-        >
+        <video className="hero-video-bg" autoPlay loop muted playsInline>
           <source src="/women-hero.mp4.mp4" type="video/mp4" />
         </video>
 
         <div className="hero-overlay"></div>
 
         <div className="container hero-content">
-          <p className="gold-text">
-            WELCOME TO RARE LUXE
-          </p>
+          <p className="gold-text">WELCOME TO RARE LUXE</p>
 
           <h1>
             STYLE IS <span>TIMELESS.</span>
@@ -91,69 +103,64 @@ function Home() {
       </section>
 
       {/* INTRODUCTION */}
-
-      <section className="section-padding text-center">
+      <section className="luxury-intro section-padding text-center">
         <div className="container">
           <p className="gold-text">DISCOVER RARE LUXE</p>
 
-          <h2 className="section-title">
-            Luxury Beyond Fashion
-          </h2>
+          <h2 className="section-title">Luxury Beyond Fashion</h2>
 
           <p className="section-description">
-            RARE LUXE brings together timeless designs, premium
-            fashion and iconic brands to redefine your style.
+            RARE LUXE brings together timeless designs, premium fashion
+            and iconic brands to redefine your style.
           </p>
         </div>
       </section>
 
-      {/* VINTAGE TRAIN SECTION */}
+      {/* THREE EDITORIAL PHOTOS - placed where the old train section was */}
+      <section className="journey-section">
+        <div className="container">
+          <div className="journey-heading text-center">
+            <p className="gold-text">THE JOURNEY OF ELEGANCE</p>
+            <h2>RARE LUXE</h2>
+            <p className="journey-tagline">
+              A JOURNEY THROUGH TIMELESS LUXURY
+            </p>
+            <span className="journey-divider"></span>
+          </div>
 
-      <section className="train-section">
-        <div className="train-overlay"></div>
+          <div className="journey-gallery">
+            {JOURNEY_IMAGES.map((photo, index) => (
+              <article className={`journey-card journey-card-${index + 1}`} key={photo.src}>
+                <img src={photo.src} alt={photo.alt} loading="lazy" />
+                <div className="journey-card-shade"></div>
+                <div className="journey-card-caption">
+                  <span>{photo.title}</span>
+                  <p>{photo.subtitle}</p>
+                </div>
+              </article>
+            ))}
+          </div>
 
-        <div className="train-heading">
-          <p className="gold-text">
-            THE JOURNEY OF ELEGANCE
-          </p>
-
-          <h2>RARE LUXE</h2>
-
-          <p>
-            A JOURNEY THROUGH TIMELESS LUXURY
+          <p className="journey-footer">
+            RARE LUXE <span>—</span> BEYOND THE ORDINARY
           </p>
         </div>
-
-        <div className="train-track"></div>
-
-        <video
-          className="moving-train"
-          autoPlay
-          muted
-          loop
-          playsInline
-        >
-          <source src="/train.mp4" type="video/mp4" />
-        </video>
       </section>
 
       {/* FEATURED PRODUCTS */}
-
-      <section className="section-padding">
+      <section className="featured-section section-padding">
         <div className="container">
-          <div className="text-center">
+          <div className="text-center featured-heading">
             <p className="gold-text">HANDPICKED FOR YOU</p>
-            <h2 className="section-title">
-              Featured Pieces
-            </h2>
+            <h2 className="section-title">Featured Pieces</h2>
+            <p className="section-description">
+              Discover exceptional pieces selected from iconic fashion collections.
+            </p>
           </div>
 
           <div className="row g-4 mt-3">
             {FEATURED.map((product) => (
-              <div
-                className="col-lg-3 col-md-6 col-sm-6"
-                key={product.id}
-              >
+              <div className="col-lg-3 col-md-6 col-sm-6" key={product.id}>
                 <ProductViewer product={product} />
               </div>
             ))}
@@ -166,7 +173,6 @@ function Home() {
           </div>
         </div>
       </section>
-
     </>
   );
 }
