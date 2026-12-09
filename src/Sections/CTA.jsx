@@ -1,18 +1,21 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
+import './CTA.css';
 
 function CTA() {
   return (
     <section className="cta-section">
-      <div className="container text-center">
+      <div className="container text-center cta-card">
 
-        <span>YOUR STYLE, YOUR STORY</span>
+        <span className="cta-label">YOUR STYLE, YOUR STORY</span>
 
-        <h2>Upgrade Your Wardrobe Today.</h2>
+        <h2 className="cta-title">Upgrade Your Wardrobe Today.</h2>
 
-        <p>Discover the latest collection and redefine your fashion.</p>
+        <p className="cta-text">
+          Discover the latest collection and redefine your fashion.
+        </p>
 
-        <Link to="/products" className="btn btn-light">
+        <Link to="/products" className="cta-btn">
           Shop Collection →
         </Link>
 

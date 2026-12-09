@@ -1,4 +1,3 @@
-
 import React from "react";
 import { Link } from "react-router-dom";
 import {
@@ -10,6 +9,11 @@ import {
 import { FaXTwitter } from "react-icons/fa6";
 import "./Footer.css";
 
+// Background image: public/rl-bg.png  (na mile to public/brands/rl-bg.png)
+// CSS me nahi, yahan se lagti hai, isliye "Can't resolve" error nahi aata.
+const PUB = process.env.PUBLIC_URL || "";
+const FOOTER_BG = `url(${PUB}/rl-bg.png), url(${PUB}/brands/rl-bg.png)`;
+
 function Footer() {
   const socialLinks = [
     { name: "Instagram", url: "https://www.instagram.com/", icon: <FaInstagram /> },
@@ -20,8 +24,41 @@ function Footer() {
   ];
 
   return (
-    <footer className="luxury-footer">
-      <div className="container-fluid footer-wide-wrapper">
+    <footer
+      className="luxury-footer"
+      style={{ position: "relative", overflow: "hidden", isolation: "isolate" }}
+    >
+
+      {/* BACKGROUND IMAGE */}
+      <div
+        aria-hidden="true"
+        style={{
+          position: "absolute",
+          inset: 0,
+          zIndex: -2,
+          backgroundImage: FOOTER_BG,
+          backgroundSize: "cover",
+          backgroundPosition: "center",
+          backgroundRepeat: "no-repeat",
+        }}
+      />
+
+      {/* DARK OVERLAY (text saaf padhne ke liye; halka karna ho to 0.55/0.7 kam karo) */}
+      <div
+        aria-hidden="true"
+        style={{
+          position: "absolute",
+          inset: 0,
+          zIndex: -1,
+          background:
+            "linear-gradient(180deg, rgba(5, 14, 26, 0.55), rgba(5, 14, 26, 0.7))",
+        }}
+      />
+
+      <div
+        className="container-fluid footer-wide-wrapper"
+        style={{ position: "relative", zIndex: 1 }}
+      >
         <div className="footer-surface">
 
           <div className="row g-4 align-items-start">

@@ -745,3 +745,179 @@ a {
   filter: brightness(1.12);
   min-height: 100vh;
 }
+
+/* ==============================
+   REMOVE GOLDEN BORDERS
+============================== */
+
+.luxury-navbar,
+.home-navbar,
+.hero-section,
+.promo-section,
+.brand-card,
+.search-box,
+.filter-buttons button,
+.wishlist-btn,
+.contact-form .form-control,
+.luxury-footer,
+.luxury-sidebar,
+.sidebar-header,
+.sidebar-links a,
+.faq-item {
+  border: none !important;
+  border-top: none !important;
+  border-bottom: none !important;
+  border-left: none !important;
+  border-right: none !important;
+}
+
+/* Remove hover golden border */
+
+.brand-card:hover {
+  border: none !important;
+  border-color: transparent !important;
+}
+
+/* ==================================
+   RARE LUXE - UNIFIED COLOR THEME
+================================== */
+
+:root {
+  --navy: #071426;
+  --navy-light: #10243d;
+  --gold: #d4af62;
+  --gold-light: #f1d99b;
+  --white: #ffffff;
+  --cream: #f5f1e9;
+}
+
+/* Main Background */
+
+body,
+html {
+  background: var(--navy) !important;
+  color: var(--white);
+}
+
+/* All Main Sections */
+
+.hero-section,
+.section-padding,
+.category-section,
+.train-section,
+.promo-section,
+.products-bg {
+  background-color: var(--navy);
+}
+
+/* Navbar */
+
+.luxury-navbar,
+.home-navbar {
+  background: var(--navy) !important;
+}
+
+/* Cards */
+
+.category-card,
+.product-card,
+.brand-card,
+.faq-item,
+.search-box {
+  background-color: var(--navy-light);
+}
+
+/* Sidebar */
+
+.luxury-sidebar {
+  background: var(--navy);
+}
+
+/* Footer */
+
+.luxury-footer {
+  background: var(--navy);
+}
+
+/* Headings */
+
+h1, h2, h3, h4, h5,
+.section-title,
+.brand-card h3,
+.train-heading h2 {
+  color: var(--gold-light);
+}
+
+/* Gold Text */
+
+.gold-text,
+.gold-heading,
+.nav-icons,
+.sidebar-header h3 {
+  color: var(--gold);
+}
+
+/* Paragraphs */
+
+p,
+.section-description,
+.hero-description {
+  color: var(--cream);
+}
+
+/* Buttons */
+
+.gold-btn {
+  background: var(--gold);
+  color: var(--navy);
+  border: none;
+}
+
+.gold-btn:hover {
+  background: var(--gold-light);
+  color: var(--navy);
+}
+
+/* Remove All Golden Borders */
+
+* {
+  outline-color: transparent;
+}
+
+.luxury-navbar,
+.home-navbar,
+.luxury-footer,
+.luxury-sidebar,
+.brand-card,
+.search-box,
+.wishlist-btn,
+.faq-item,
+.contact-form .form-control,
+.sidebar-header,
+.sidebar-links a {
+  border: none !important;
+}
+
+/* Input Fields */
+
+.contact-form .form-control {
+  background: var(--navy-light);
+  color: var(--white);
+}
+
+/* Product Information */
+
+.product-info {
+  background: var(--navy-light);
+  color: var(--white);
+}
+
+/* Links */
+
+a {
+  color: var(--gold-light);
+}
+
+a:hover {
+  color: var(--gold);
+}
