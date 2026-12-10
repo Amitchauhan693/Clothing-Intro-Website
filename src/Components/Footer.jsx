@@ -1,129 +1,228 @@
 import React from "react";
 import { Link } from "react-router-dom";
+
 import {
   FaInstagram,
   FaFacebook,
   FaPinterest,
-  FaYoutube
+  FaYoutube,
+  FaHome,
+  FaInfoCircle,
+  FaTags,
+  FaThLarge,
+  FaHeadset,
+  FaQuestionCircle,
+  FaImages,
+  FaRegClock,
+  FaEnvelope,
+  FaGem
 } from "react-icons/fa";
+
 import { FaXTwitter } from "react-icons/fa6";
+
 import "./Footer.css";
 
-// Background image: public/rl-bg.png  (na mile to public/brands/rl-bg.png)
-// CSS me nahi, yahan se lagti hai, isliye "Can't resolve" error nahi aata.
 const PUB = process.env.PUBLIC_URL || "";
-const FOOTER_BG = `url(${PUB}/rl-bg.png), url(${PUB}/brands/rl-bg.png)`;
 
 function Footer() {
+
   const socialLinks = [
-    { name: "Instagram", url: "https://www.instagram.com/", icon: <FaInstagram /> },
-    { name: "Facebook", url: "https://www.facebook.com/", icon: <FaFacebook /> },
-    { name: "Pinterest", url: "https://www.pinterest.com/", icon: <FaPinterest /> },
-    { name: "YouTube", url: "https://www.youtube.com/", icon: <FaYoutube /> },
-    { name: "X", url: "https://x.com/", icon: <FaXTwitter /> },
+    {
+      name: "Instagram",
+      url: "https://www.instagram.com/",
+      icon: <FaInstagram />
+    },
+    {
+      name: "Facebook",
+      url: "https://www.facebook.com/",
+      icon: <FaFacebook />
+    },
+    {
+      name: "Pinterest",
+      url: "https://www.pinterest.com/",
+      icon: <FaPinterest />
+    },
+    {
+      name: "YouTube",
+      url: "https://www.youtube.com/",
+      icon: <FaYoutube />
+    },
+    {
+      name: "X",
+      url: "https://x.com/",
+      icon: <FaXTwitter />
+    }
   ];
 
   return (
-    <footer
-      className="luxury-footer"
-      style={{ position: "relative", overflow: "hidden", isolation: "isolate" }}
-    >
 
-      {/* BACKGROUND IMAGE */}
-      <div
-        aria-hidden="true"
-        style={{
-          position: "absolute",
-          inset: 0,
-          zIndex: -2,
-          backgroundImage: FOOTER_BG,
-          backgroundSize: "cover",
-          backgroundPosition: "center",
-          backgroundRepeat: "no-repeat",
-        }}
-      />
+    <footer className="luxury-footer">
 
-      {/* DARK OVERLAY (text saaf padhne ke liye; halka karna ho to 0.55/0.7 kam karo) */}
-      <div
-        aria-hidden="true"
-        style={{
-          position: "absolute",
-          inset: 0,
-          zIndex: -1,
-          background:
-            "linear-gradient(180deg, rgba(5, 14, 26, 0.55), rgba(5, 14, 26, 0.7))",
-        }}
-      />
+      {/* GOLDEN WAVE DESIGN */}
 
-      <div
-        className="container-fluid footer-wide-wrapper"
-        style={{ position: "relative", zIndex: 1 }}
-      >
+      <div className="footer-wave">
+
+        <svg
+          viewBox="0 0 1440 100"
+          preserveAspectRatio="none"
+          aria-hidden="true"
+        >
+
+          <path
+            d="M0,10
+               C240,80 480,35 650,40
+               Q720,45 790,40
+               C960,35 1200,80 1440,10
+               L1440,100
+               L0,100 Z"
+            fill="#f5efe3"
+          />
+
+          <path
+            d="M0,10
+               C240,80 480,35 650,40
+               Q720,45 790,40
+               C960,35 1200,80 1440,10"
+            fill="none"
+            stroke="#c5a059"
+            strokeWidth="4"
+          />
+
+        </svg>
+
+        {/* CENTER LOGO */}
+
+        <div className="footer-wave-logo">
+
+          <img
+            src={`${PUB}/rare-luxe-logo.webp`}
+            alt="Rare Luxe"
+          />
+
+        </div>
+
+      </div>
+
+      {/* MAIN FOOTER CONTENT */}
+
+      <div className="footer-wide-wrapper">
+
         <div className="footer-surface">
 
-          <div className="row g-4 align-items-start">
+          <div className="footer-grid">
 
             {/* BRAND SECTION */}
-            <div className="col-lg-5 col-md-12">
-              <div className="footer-brand-center">
+
+            <div className="footer-brand-center">
+
+              <div className="footer-brand-logo-box">
 
                 <img
-                  src="/rare-luxe-logo.webp"
+                  src={`${PUB}/rare-luxe-logo.webp`}
                   className="footer-logo"
                   alt="Rare Luxe"
                 />
 
-                <p className="footer-tagline">
-                  Luxury is not just what you wear. It is how you express yourself.
+              </div>
+
+              <h2 className="footer-brand-name">
+                RARE LUXE
+              </h2>
+
+              <p className="footer-tagline">
+                Luxury is not just what you wear.
+                It is how you express yourself.
+              </p>
+
+              <div className="footer-gold-line"></div>
+
+              <div className="footer-more-details">
+
+                <p>
+                  Curating timeless luxury labels,
+                  refined everyday pieces, and
+                  seasonal drops.
                 </p>
 
-                <div className="footer-more-details">
-                  <p>
-                    Curating timeless luxury labels, refined everyday pieces,
-                    and seasonal drops.
-                  </p>
-
-                  <div className="footer-meta-list">
-                    <span>Curated Fashion Edit</span>
-                    <span>•</span>
-                    <span>Mon – Sat, 10 AM – 7 PM</span>
-                    <span>•</span>
-                    <span>hello@rareluxe.com</span>
-                  </div>
-                </div>
-
               </div>
+
             </div>
 
-            {/* EXPLORE */}
-            <div className="col-lg-2 col-sm-4 col-6">
-              <h5 className="footer-heading">EXPLORE</h5>
+            {/* EXPLORE SECTION */}
+
+            <div className="footer-column">
+
+              <h5 className="footer-heading">
+                EXPLORE
+              </h5>
 
               <div className="footer-links">
-                <Link to="/">Home</Link>
-                <Link to="/about">About</Link>
-                <Link to="/brands">Brands</Link>
-                <Link to="/products">Products</Link>
+
+                <Link to="/">
+                  <FaHome />
+                  Home
+                </Link>
+
+                <Link to="/about">
+                  <FaInfoCircle />
+                  About
+                </Link>
+
+                <Link to="/brands">
+                  <FaTags />
+                  Brands
+                </Link>
+
+                <Link to="/products">
+                  <FaThLarge />
+                  Products
+                </Link>
+
               </div>
+
             </div>
 
-            {/* SUPPORT */}
-            <div className="col-lg-2 col-sm-4 col-6">
-              <h5 className="footer-heading">SUPPORT</h5>
+            {/* SUPPORT SECTION */}
+
+            <div className="footer-column">
+
+              <h5 className="footer-heading">
+                SUPPORT
+              </h5>
 
               <div className="footer-links">
-                <Link to="/contact">Contact Us</Link>
-                <Link to="/faqs">FAQs</Link>
-                <Link to="/gallery">Gallery</Link>
+
+                <Link to="/contact">
+                  <FaHeadset />
+                  Contact Us
+                </Link>
+
+                <Link to="/faqs">
+                  <FaQuestionCircle />
+                  FAQs
+                </Link>
+
+                <Link to="/gallery">
+                  <FaImages />
+                  Gallery
+                </Link>
+
               </div>
+
             </div>
 
-            {/* SOCIAL MEDIA */}
-            <div className="col-lg-3 col-sm-4 col-12">
-              <h5 className="footer-heading">FOLLOW US</h5>
+            {/* SOCIAL MEDIA SECTION */}
+
+            <div className="footer-column footer-social-column">
+
+              <h5 className="footer-heading">
+                FOLLOW US
+              </h5>
 
               <div className="social-icons">
+
                 {socialLinks.map((item) => (
+
                   <a
                     key={item.name}
                     href={item.url}
@@ -133,24 +232,93 @@ function Footer() {
                     title={item.name}
                     className="footer-social-btn"
                   >
+
                     {item.icon}
+
                   </a>
+
                 ))}
+
               </div>
+
             </div>
 
           </div>
 
+          {/* GOLDEN DIVIDER */}
+
           <div className="footer-divider"></div>
 
-          <p className="copyright">
-            © 2026 RARE LUXE. All Rights Reserved.
-          </p>
+          {/* BRAND INFORMATION */}
+
+          <div className="footer-benefits">
+
+            <div className="footer-benefit">
+
+              <FaGem className="footer-benefit-icon" />
+
+              <div>
+
+                <h5>Curated Fashion</h5>
+
+                <p>Premium Luxury Collection</p>
+
+              </div>
+
+            </div>
+
+            <div className="footer-benefit">
+
+              <FaRegClock className="footer-benefit-icon" />
+
+              <div>
+
+                <h5>Working Hours</h5>
+
+                <p>Mon – Sat, 10 AM – 7 PM</p>
+
+              </div>
+
+            </div>
+
+            <div className="footer-benefit">
+
+              <FaEnvelope className="footer-benefit-icon" />
+
+              <div>
+
+                <h5>Contact Us</h5>
+
+                <a href="mailto:hello@rareluxe.com">
+                  hello@rareluxe.com
+                </a>
+
+              </div>
+
+            </div>
+
+          </div>
 
         </div>
+
       </div>
+
+      {/* COPYRIGHT SECTION */}
+
+      <div className="footer-copyright-bar">
+
+        <p className="copyright">
+
+          © 2026 RARE LUXE. All Rights Reserved.
+
+        </p>
+
+      </div>
+
     </footer>
+
   );
+
 }
 
 export default Footer;
