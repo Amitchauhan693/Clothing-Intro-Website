@@ -1,22 +1,18 @@
-import React, { useMemo, useState } from "react";
+import React, { useEffect, useMemo, useState } from "react";
+import { useSearchParams } from "react-router-dom";
 import ProductViewer from "../Components/ProductViewer";
 
-/* ---------------- DATA (sab isi file me, koi aur file nahi chahiye) ---------------- */
+/* ---------------- DATA (8 Categories per Brand) ---------------- */
 
-// kapda -> base price (₹). Apne asli rate yahan badlo.
 const BASE_PRICE = {
   "Shirt": 2499,
   "T-Shirt": 1499,
   "Polo T-Shirt": 1799,
   "Jacket": 3999,
   "Denim Jacket": 3499,
-  "Sweatshirt": 2799,
   "Hoodie": 2999,
+  "Sweatshirt": 2799,
   "Denim Jeans": 2999,
-  "Trousers": 2599,
-  "Blazer": 5999,
-  "Sweater": 2899,
-  "Shorts": 1699,
 };
 
 // brand, price multiplier
@@ -57,9 +53,21 @@ const PRODUCTS = BRANDS.flatMap(([brand, factor]) =>
 /* ---------------- PAGE: PRODUCT ---------------- */
 
 function Products() {
+  const [searchParams] = useSearchParams();
+  const urlQuery = searchParams.get("q") || "";
+
   const [brand, setBrand] = useState("All");
   const [category, setCategory] = useState("All");
-  const [search, setSearch] = useState("");
+  const [search, setSearch] = useState(urlQuery);
+
+  // Header Search se aane par automatic filter apply hoga
+  useEffect(() => {
+    setSearch(urlQuery);
+    if (urlQuery) {
+      setBrand("All");
+      setCategory("All");
+    }
+  }, [urlQuery]);
 
   const filtered = useMemo(() => {
     const q = search.trim().toLowerCase();
@@ -80,7 +88,6 @@ function Products() {
     >
       <div className="container">
 
-        {/* Is page par ab "OUR COLLECTION" nahi, "PRODUCT" dikhega */}
         <div className="text-center">
           <p className="gold-text">SWIPE TO EXPLORE</p>
           <h1 className="section-title">PRODUCT</h1>

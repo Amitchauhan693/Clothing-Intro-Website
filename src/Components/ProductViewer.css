@@ -62,11 +62,40 @@
 }
 .luxe-info-brand { margin: 0 0 4px; font-size: 10px; font-weight: 500; letter-spacing: .26em; text-transform: uppercase; color: var(--mute, #6f6a62); }
 .luxe-info-name { margin: 0 0 4px; font-size: 15px; font-weight: 400; color: var(--ink, #111); letter-spacing: .02em; }
-.luxe-info-price { margin: 0 0 10px; font-size: 13px; color: var(--mute, #6f6a62); }
+.luxe-info-price { margin: 0 0 12px; font-size: 13px; color: var(--mute, #6f6a62); }
 
-@media (prefers-reduced-motion: reduce) {
-  .luxe-viewer-stage img { animation: none; }
-  .luxe-dot, .luxe-wishlist-top-right, .luxe-arrow { transition: none; }
+/* Add to Cart + Enquire actions */
+.luxe-viewer-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.luxe-add-cart-btn {
+  padding: 7px 14px;
+  border-radius: 9999px;
+  border: 1px solid #111;
+  background: #111;
+  color: #fff;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: all .25s ease;
+}
+
+.luxe-add-cart-btn:hover {
+  background: #071629;
+  border-color: #d9b66e;
+  color: #e7c779;
+}
+
+.luxe-add-cart-btn.added {
+  background: #d9b66e;
+  border-color: #d9b66e;
+  color: #071629;
 }
 
 /* "Enquire" link (agar luxe-glass.css na ho to bhi sahi dikhe) */
@@ -76,3 +105,8 @@
   border-bottom: 1px solid var(--ink, #111); padding-bottom: 3px; transition: opacity .25s;
 }
 .luxe-viewer-info .lv-link:hover { opacity: .55; }
+
+@media (prefers-reduced-motion: reduce) {
+  .luxe-viewer-stage img { animation: none; }
+  .luxe-dot, .luxe-wishlist-top-right, .luxe-arrow, .luxe-add-cart-btn { transition: none; }
+}

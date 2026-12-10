@@ -1,7 +1,6 @@
-import React, { useRef, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import "./ProductViewer.css";
-
 
 const ANGLE_VIEWS = [
   { key: "front", label: "Front" },
@@ -10,7 +9,7 @@ const ANGLE_VIEWS = [
   { key: "left", label: "Left" },
 ];
 
-// Wishlist browser me save hoti hai (alag context file ki zaroorat nahi)
+// Wishlist localStorage
 const WL_KEY = "rareluxe_wishlist";
 const readWishlist = () => {
   try {
@@ -22,12 +21,30 @@ const readWishlist = () => {
 const writeWishlist = (ids) => {
   try {
     localStorage.setItem(WL_KEY, JSON.stringify(ids));
+    window.dispatchEvent(new Event("rareluxe-wishlist"));
   } catch {
-    /* storage band ho to bhi chalega */
+    /* ignore */
   }
 };
 
-// Photo na mile to halka LV-style placeholder dikhega
+// Cart localStorage
+const CART_KEY = "rareluxe_cart";
+const readCart = () => {
+  try {
+    return JSON.parse(localStorage.getItem(CART_KEY) || "[]");
+  } catch {
+    return [];
+  }
+};
+const writeCart = (items) => {
+  try {
+    localStorage.setItem(CART_KEY, JSON.stringify(items));
+    window.dispatchEvent(new Event("rareluxe-cart"));
+  } catch {
+    /* ignore */
+  }
+};
+
 const placeholder = (name, angle) =>
   "data:image/svg+xml;utf8," +
   encodeURIComponent(
@@ -39,9 +56,9 @@ const placeholder = (name, angle) =>
     </svg>`
   );
 
-// Ek poora card: photo + wishlist (upar right) + dots + niche info card
 function ProductViewer({ product = {} }) {
   const [index, setIndex] = useState(0);
+  const [addedFeedback, setAddedFeedback] = useState(false);
   const startX = useRef(null);
   const total = ANGLE_VIEWS.length;
 
@@ -49,12 +66,53 @@ function ProductViewer({ product = {} }) {
   const itemId = product.id || productName;
   const [liked, setLiked] = useState(() => readWishlist().includes(itemId));
 
+  useEffect(() => {
+    const syncLike = () => setLiked(readWishlist().includes(itemId));
+    syncLike();
+    window.addEventListener("rareluxe-wishlist", syncLike);
+    window.addEventListener("storage", syncLike);
+    return () => {
+      window.removeEventListener("rareluxe-wishlist", syncLike);
+      window.removeEventListener("storage", syncLike);
+    };
+  }, [itemId]);
+
   const toggleLike = (e) => {
     e.stopPropagation();
     const ids = readWishlist();
     const next = ids.includes(itemId) ? ids.filter((x) => x !== itemId) : [...ids, itemId];
     writeWishlist(next);
     setLiked(next.includes(itemId));
+  };
+
+  const handleAddToCart = (e) => {
+    e.stopPropagation();
+    const cart = readCart();
+    const existing = cart.find((item) => item.id === itemId);
+    let nextCart;
+
+    if (existing) {
+      nextCart = cart.map((item) =>
+        item.id === itemId ? { ...item, qty: item.qty + 1 } : item
+      );
+    } else {
+      nextCart = [
+        ...cart,
+        {
+          id: itemId,
+          brand: product.brand || "RARE LUXE",
+          category: product.category || productName,
+          name: productName,
+          price: typeof product.price === "number" ? product.price : 2999,
+          image: product.images?.front || product.image || "",
+          qty: 1,
+        },
+      ];
+    }
+
+    writeCart(nextCart);
+    setAddedFeedback(true);
+    setTimeout(() => setAddedFeedback(false), 1200);
   };
 
   const go = (step) => setIndex((prev) => (prev + step + total) % total);
@@ -123,7 +181,7 @@ function ProductViewer({ product = {} }) {
           {liked ? "♥" : "♡"}
         </button>
 
-        {/* Arrows (sirf mouse wale device par dikhte hain) */}
+        {/* Arrows */}
         <button
           type="button"
           className="luxe-arrow luxe-arrow-prev"
@@ -145,7 +203,7 @@ function ProductViewer({ product = {} }) {
           ›
         </button>
 
-        {/* Front/Back/Left/Right ke text buttons hata diye: ab sirf chhote dots */}
+        {/* Dots */}
         <div
           className="luxe-dots"
           role="group"
@@ -173,7 +231,17 @@ function ProductViewer({ product = {} }) {
         {typeof product.price === "number" && (
           <p className="luxe-info-price">₹{product.price.toLocaleString("en-IN")}</p>
         )}
-        <Link to="/contact" className="lv-link">Enquire</Link>
+
+        <div className="luxe-viewer-actions">
+          <button
+            type="button"
+            className={`luxe-add-cart-btn ${addedFeedback ? "added" : ""}`}
+            onClick={handleAddToCart}
+          >
+            {addedFeedback ? "Added ✓" : "Add to Cart"}
+          </button>
+          <Link to="/contact" className="lv-link">Enquire</Link>
+        </div>
       </div>
     </article>
   );

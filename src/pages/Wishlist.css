@@ -1,0 +1,193 @@
+/* ================= RARE LUXE WISHLIST PAGE (NAVY & GOLD) ================= */
+
+.lv-wishlist-page {
+  background:
+    radial-gradient(ellipse at 50% 25%, rgba(28, 56, 88, 0.55), transparent 65%),
+    linear-gradient(135deg, #061426, #0b1d33, #061426);
+  color: #f4e9ce;
+  font-family: "Poppins", sans-serif;
+  min-height: 68vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  border-top: 1px solid rgba(217, 182, 110, 0.25);
+}
+
+/* EMPTY WISHLIST STATE */
+
+.lv-wishlist-empty {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 95px 20px 105px;
+}
+
+.lv-wishlist-empty h1 {
+  font-family: "Cinzel", Georgia, serif;
+  font-size: clamp(24px, 2.8vw, 34px);
+  font-weight: 400;
+  letter-spacing: 1px;
+  color: #f4e9ce;
+  margin: 0 0 16px;
+}
+
+.lv-wishlist-sub {
+  font-size: 14px;
+  line-height: 1.8;
+  color: #c7ced8;
+  margin: 0 0 30px;
+}
+
+.lv-wishlist-inspiration {
+  color: #e7c779;
+  text-decoration: none;
+  transition: opacity 0.2s;
+}
+
+.lv-wishlist-inspiration:hover {
+  opacity: 0.8;
+  text-decoration: underline;
+}
+
+.lv-wishlist-signin-btn {
+  min-width: 132px;
+  height: 46px;
+  padding: 0 34px;
+  border-radius: 9999px;
+  border: none;
+  background: linear-gradient(100deg, #d5ae65, #f4d58e, #cba45b);
+  color: #071629;
+  font-family: "Poppins", sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  cursor: pointer;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.lv-wishlist-signin-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 22px rgba(223, 185, 104, 0.3);
+}
+
+/* FILLED WISHLIST STATE */
+
+.lv-wishlist-filled {
+  padding: 55px 15px 75px;
+}
+
+.lv-wishlist-topbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  padding-bottom: 24px;
+  margin-bottom: 32px;
+  border-bottom: 1px solid rgba(217, 182, 110, 0.3);
+}
+
+.lv-wishlist-topbar h1 {
+  font-family: "Cinzel", Georgia, serif;
+  font-size: 28px;
+  font-weight: 400;
+  letter-spacing: 1px;
+  margin: 0 0 6px;
+  color: #e7c779;
+}
+
+.lv-wishlist-topbar p {
+  font-size: 13px;
+  color: #c7ced8;
+  margin: 0;
+}
+
+.lv-wishlist-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.lv-wishlist-explore-btn,
+.lv-wishlist-clear-btn {
+  height: 40px;
+  padding: 0 22px;
+  border-radius: 9999px;
+  font-size: 12px;
+  font-family: "Poppins", sans-serif;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.lv-wishlist-explore-btn {
+  background: linear-gradient(100deg, #d5ae65, #f4d58e, #cba45b);
+  color: #071629;
+  font-weight: 700;
+  border: none;
+}
+
+.lv-wishlist-explore-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 18px rgba(223, 185, 104, 0.25);
+}
+
+.lv-wishlist-clear-btn {
+  background: rgba(255, 255, 255, 0.05);
+  color: #f4e9ce;
+  border: 1px solid rgba(217, 182, 110, 0.6);
+}
+
+.lv-wishlist-clear-btn:hover {
+  background: #d9b66e;
+  color: #071629;
+  border-color: #d9b66e;
+}
+
+/* BOTTOM BREADCRUMB (RARE LUXE - MyRL) */
+
+.lv-wishlist-breadcrumb {
+  border-top: 1px solid rgba(217, 182, 110, 0.25);
+  background: rgba(3, 11, 22, 0.65);
+  padding: 20px 0;
+}
+
+.lv-wishlist-crumb-inner {
+  padding-left: 3%;
+  padding-right: 3%;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  color: #f4e9ce;
+}
+
+.lv-crumb-brand {
+  color: #e7c779;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.lv-crumb-sep {
+  color: #d4af62;
+}
+
+.lv-crumb-current {
+  color: #c7ced8;
+}
+
+@media (max-width: 576px) {
+  .lv-wishlist-empty {
+    padding: 75px 18px 85px;
+  }
+
+  .lv-wishlist-filled {
+    padding: 36px 14px 55px;
+  }
+}
