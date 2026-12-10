@@ -5,7 +5,6 @@ import {
   Route,
   useLocation,
 } from "react-router-dom";
-import "./App.css";
 
 import Header from "./Components/Header";
 import Footer from "./Components/Footer";
@@ -19,7 +18,9 @@ import FAQs from "./Pages/FAQs";
 import Contact from "./Pages/Contact";
 import Wishlist from "./Pages/Wishlist";
 
-// Page change hone par automatically top par scroll kare
+// Sabhi CSS ke baad load ho taaki Android/iOS responsive rules apply hon
+import "./App.css";
+
 function ScrollToTop() {
   const { pathname } = useLocation();
 

@@ -119,6 +119,7 @@ function Header() {
   const [loginOpen, setLoginOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
   const [cartOpen, setCartOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
   const [searchQuery, setSearchQuery] = useState('');
   const [isSignUp, setIsSignUp] = useState(false);
   const [showPassword, setShowPassword] = useState(false);
@@ -140,6 +141,14 @@ function Header() {
     ['FAQs', '/faqs'],
     ['Contact', '/contact'],
   ];
+
+  // Scroll effect
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 20);
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, [location.pathname]);
 
   // Page badalte hi sab band
   useEffect(() => {
@@ -309,7 +318,11 @@ function Header() {
 
   return (
     <>
-      <header className={`luxury-header ${isHome ? 'header-home' : ''}`}>
+      <header
+        className={`luxury-header ${isHome ? 'header-home' : ''} ${
+          scrolled ? 'header-scrolled' : ''
+        } ${searchOpen ? 'header-search-open' : ''}`}
+      >
 
         {/* Left Side */}
         <div className="header-left">
@@ -335,7 +348,7 @@ function Header() {
               setMenuOpen(false);
               setLoginOpen(false);
               setCartOpen(false);
-              setSearchOpen(true);
+              setSearchOpen((prev) => !prev);
             }}
             aria-label="Search"
           >
@@ -431,13 +444,12 @@ function Header() {
         </nav>
       </div>
 
-      {/* ================= RARE LUXE FULL-SCREEN SEARCH OVERLAY ================= */}
+      {/* ================= RARE LUXE SEARCH OVERLAY (HEADER KE NEECHE) ================= */}
       <div
         className={`lv-search-overlay ${searchOpen ? 'open' : ''}`}
         aria-hidden={!searchOpen}
       >
         <div className="lv-search-top">
-          <span className="lv-search-brand">RARE LUXE</span>
           <button
             type="button"
             className="lv-search-close"
