@@ -9,16 +9,15 @@ import {
 import Header from "./Components/Header";
 import Footer from "./Components/Footer";
 
-import Home from "./Pages/Home";
-import Gallery from "./Pages/Gallery";
-import Brands from "./Pages/Brands";
-import Products from "./Pages/Products";
-import About from "./Pages/About";
-import FAQs from "./Pages/FAQs";
-import Contact from "./Pages/Contact";
-import Wishlist from "./Pages/Wishlist";
+import Home from "./pages/Home";
+import Gallery from "./pages/Gallery";
+import Brands from "./pages/Brands";
+import Products from "./pages/Products";
+import About from "./pages/About";
+import FAQs from "./pages/FAQs";
+import Contact from "./pages/Contact";
+import Wishlist from "./pages/Wishlist";
 
-// Sabhi CSS ke baad load ho taaki Android/iOS responsive rules apply hon
 import "./App.css";
 
 function ScrollToTop() {
