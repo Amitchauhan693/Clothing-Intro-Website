@@ -7,44 +7,67 @@
   --luxury-white: #f5f2eb;
 }
 
-/* HERO */
+/* ========================================
+   FULL SCREEN HERO SECTION
+======================================== */
+
 .hero-section {
-  min-height: 90vh;
   position: relative;
+  width: 100%;
+  height: 100vh;
+  min-height: 100vh;
   display: flex;
   align-items: center;
+  margin: 0;
+  padding: 0;
   overflow: hidden;
-  background: var(--luxury-dark);
+  isolation: isolate;
+  background: var(--luxury-black);
 }
 
-.hero-video-bg {
+/* BACKGROUND VIDEO */
+
+.hero-section .hero-video-bg {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  object-fit: cover;
+  object-position: center center;
+  display: block;
+  z-index: 0;
+}
+
+/* VIDEO SHADOW OVERLAY */
+
+.hero-section .hero-overlay {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
-  object-fit: cover;
-  object-position: center;
-  z-index: 0;
-}
 
-.hero-overlay {
-  position: absolute;
-  inset: 0;
   background: linear-gradient(
     90deg,
-    rgba(3, 10, 23, 0.90),
-    rgba(3, 10, 23, 0.48),
-    rgba(3, 10, 23, 0.22)
+    rgba(3, 10, 23, 0.80) 0%,
+    rgba(3, 10, 23, 0.40) 50%,
+    rgba(3, 10, 23, 0.15) 100%
   );
+
   z-index: 1;
+  pointer-events: none;
 }
 
-.hero-content {
+/* HERO CONTENT */
+
+.hero-section .hero-content {
   position: relative;
   z-index: 2;
   color: white;
-  padding-top: 100px;
-  padding-bottom: 100px;
+  padding-top: 80px;
+  padding-bottom: 80px;
   animation: heroAppear 1.2s ease both;
 }
 
@@ -76,11 +99,16 @@
   margin-bottom: 35px;
 }
 
+/* ========================================
+   GOLD BUTTON
+======================================== */
+
 .gold-btn {
   display: inline-block;
   padding: 14px 30px;
   background: var(--luxury-gold);
   color: #071426;
+  border: 1px solid var(--luxury-gold);
   text-decoration: none;
   font-size: 12px;
   font-weight: 800;
@@ -92,11 +120,27 @@
 .gold-btn:hover {
   background: white;
   color: #071426;
+  border-color: white;
   transform: translateY(-3px);
   box-shadow: 0 8px 25px rgba(231, 199, 121, 0.25);
 }
 
-/* SHARED SECTIONS */
+.hero-section .gold-btn {
+  background: #e7c779;
+  color: #071426;
+  border: 1px solid #e7c779;
+}
+
+.hero-section .gold-btn:hover {
+  background: #ffffff;
+  color: #071426;
+  border-color: #ffffff;
+}
+
+/* ========================================
+   SHARED SECTIONS
+======================================== */
+
 .section-padding {
   padding: 90px 0;
 }
@@ -104,7 +148,11 @@
 .luxury-intro,
 .featured-section {
   color: white;
-  background: radial-gradient(ellipse at center, #10233b, #071426 72%);
+  background: radial-gradient(
+    ellipse at center,
+    #10233b,
+    #071426 72%
+  );
 }
 
 .section-title {
@@ -122,14 +170,22 @@
   line-height: 1.9;
 }
 
-/* LUXURY JOURNEY PHOTO SECTION: replaces old train/video section */
+/* ========================================
+   LUXURY JOURNEY PHOTO SECTION
+======================================== */
+
 .journey-section {
   position: relative;
   overflow: hidden;
   padding: 82px 0 55px;
   color: white;
+
   background:
-    radial-gradient(ellipse at 50% 30%, rgba(29, 48, 69, 0.72), transparent 60%),
+    radial-gradient(
+      ellipse at 50% 30%,
+      rgba(29, 48, 69, 0.72),
+      transparent 60%
+    ),
     #030b16;
 }
 
@@ -161,6 +217,8 @@
   margin: 25px auto 0;
   background: var(--luxury-gold);
 }
+
+/* JOURNEY GALLERY */
 
 .journey-gallery {
   display: grid;
@@ -218,13 +276,23 @@
   filter: brightness(1.06);
 }
 
+/* JOURNEY CARD SHADOW */
+
 .journey-card-shade {
   position: absolute;
   inset: 35% 0 0;
   z-index: 1;
-  background: linear-gradient(180deg, transparent, rgba(2, 8, 17, 0.88));
+
+  background: linear-gradient(
+    180deg,
+    transparent,
+    rgba(2, 8, 17, 0.88)
+  );
+
   pointer-events: none;
 }
+
+/* JOURNEY CARD TEXT */
 
 .journey-card-caption {
   position: absolute;
@@ -263,23 +331,52 @@
   padding: 0 7px;
 }
 
-/* FEATURED PRODUCTS */
+/* ========================================
+   FEATURED PRODUCTS
+======================================== */
+
 .featured-heading {
   margin-bottom: 42px;
 }
 
-/* Animations */
+/* ========================================
+   ANIMATIONS
+======================================== */
+
 @keyframes heroAppear {
-  from { opacity: 0; transform: translateY(28px); }
-  to { opacity: 1; transform: translateY(0); }
+  from {
+    opacity: 0;
+    transform: translateY(28px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 @keyframes journeyCardIn {
-  to { opacity: 1; transform: translateY(0); }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
-/* RESPONSIVE */
+/* ========================================
+   TABLET RESPONSIVE
+======================================== */
+
 @media (max-width: 991px) {
+
+  .hero-section {
+    height: 100svh;
+    min-height: 100svh;
+  }
+
+  .hero-section .hero-content h1 {
+    font-size: clamp(35px, 6vw, 60px);
+  }
+
   .journey-gallery {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
@@ -294,18 +391,56 @@
   }
 }
 
+/* ========================================
+   MOBILE RESPONSIVE
+======================================== */
+
 @media (max-width: 600px) {
+
   .hero-section {
-    min-height: 720px;
+    width: 100%;
+    height: auto;
+    min-height: 100vh;
+    min-height: 100svh;
+    overflow: hidden;
   }
 
-  .hero-content {
+  .hero-section .hero-video-bg {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center center;
+  }
+
+  .hero-section .hero-overlay {
+    background: rgba(3, 10, 23, 0.50);
+  }
+
+  .hero-section .hero-content {
     text-align: center;
+    padding: 100px 20px 60px;
+  }
+
+  .hero-section .hero-content h1 {
+    font-size: clamp(30px, 7vw, 42px);
+    line-height: 1.25;
+  }
+
+  .hero-section .gold-text {
+    font-size: 10px;
+    letter-spacing: 3px;
   }
 
   .hero-description {
+    font-size: 15px;
     margin-left: auto;
     margin-right: auto;
+    line-height: 1.8;
+  }
+
+  .gold-btn {
+    padding: 13px 24px;
+    font-size: 11px;
   }
 
   .section-padding {
@@ -351,7 +486,12 @@
   }
 }
 
+/* ========================================
+   REDUCED MOTION
+======================================== */
+
 @media (prefers-reduced-motion: reduce) {
+
   .hero-content,
   .journey-card {
     animation: none;
