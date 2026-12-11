@@ -69,6 +69,7 @@
   padding-top: 80px;
   padding-bottom: 80px;
   animation: heroAppear 1.2s ease both;
+  text-shadow: 0 2px 18px rgba(3, 11, 22, 0.55);
 }
 
 .gold-text {
@@ -80,7 +81,7 @@
 }
 
 .hero-content h1 {
-  font-family: Georgia, serif;
+  font-family: "Cinzel", Georgia, serif;
   font-size: clamp(40px, 6vw, 76px);
   line-height: 1.15;
   color: white;
@@ -104,18 +105,36 @@
 ======================================== */
 
 .gold-btn {
+  position: relative;
+  overflow: hidden;
   display: inline-block;
   padding: 14px 30px;
-  background: var(--luxury-gold);
+  background: linear-gradient(100deg, #d5ae65, #f4d58e, #cba45b);
   color: #071426;
   border: 1px solid var(--luxury-gold);
   text-decoration: none;
+  font-family: "Poppins", sans-serif;
   font-size: 12px;
-  font-weight: 800;
+  font-weight: 700;
   letter-spacing: 1.5px;
   border-radius: 30px;
-  transition: 0.35s ease;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.45), 0 8px 22px rgba(217, 182, 110, 0.18);
+  transition: transform 0.35s ease, box-shadow 0.35s ease, background 0.35s ease, color 0.35s ease;
 }
+/* Glass sheen sweep on hover */
+.gold-btn::after {
+  content: "";
+  position: absolute;
+  top: -60%;
+  left: -80%;
+  width: 45%;
+  height: 220%;
+  background: linear-gradient(100deg, transparent, rgba(255, 255, 255, 0.55), transparent);
+  transform: rotate(18deg);
+  transition: left 0.6s ease;
+  pointer-events: none;
+}
+.gold-btn:hover::after { left: 130%; }
 
 .gold-btn:hover {
   background: white;
@@ -156,7 +175,7 @@
 }
 
 .section-title {
-  font-family: Georgia, serif;
+  font-family: "Cinzel", Georgia, serif;
   color: var(--luxury-gold);
   font-size: clamp(32px, 5vw, 55px);
   margin-bottom: 22px;
@@ -196,7 +215,7 @@
 .journey-heading h2 {
   margin: 0 0 14px;
   color: var(--luxury-gold);
-  font-family: Georgia, serif;
+  font-family: "Cinzel", Georgia, serif;
   font-size: clamp(48px, 7vw, 82px);
   font-weight: 400;
   letter-spacing: 9px;
@@ -313,7 +332,7 @@
 .journey-card-caption p {
   margin: 8px 0 0;
   color: #fff;
-  font-family: Georgia, serif;
+  font-family: "Cinzel", Georgia, serif;
   font-size: 17px;
 }
 

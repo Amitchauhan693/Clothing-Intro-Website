@@ -15,12 +15,27 @@ import { FaXTwitter } from "react-icons/fa6";
 import "./Contact.css";
 
 function Contact() {
-  const [submitted, setSubmitted] = useState(false);
+  const [notice, setNotice] = useState(null);
 
+  // This site has no mail server/backend, so the form must NOT claim a
+  // message was received. Instead it composes a real email in the
+  // visitor's own mail app (mailto:) — nothing is sent until they press
+  // send there. The address below is the site's published contact email.
   const handleSubmit = (e) => {
     e.preventDefault();
-    setSubmitted(true);
-    e.target.reset();
+    const data = new FormData(e.target);
+    const name = data.get("name") || "";
+    const email = data.get("email") || "";
+    const phone = data.get("phone") || "";
+    const subject = data.get("subject") || "RARE LUXE enquiry";
+    const message = data.get("message") || "";
+    const href =
+      `mailto:support@rareluxe.com` +
+      `?subject=${encodeURIComponent(`[RARE LUXE] ${subject}`)}` +
+      `&body=${encodeURIComponent(
+        `Name: ${name}\nEmail: ${email}\nPhone: ${phone}\n\n${message}`
+      )}`;
+    setNotice(href);
   };
 
   const socialLinks = [
@@ -82,7 +97,7 @@ function Contact() {
 
               <div>
                 <h4>Email</h4>
-                <p>support@rareluxe.com</p>
+                <p><a href="mailto:support@rareluxe.com">support@rareluxe.com</a></p>
               </div>
 
             </div>
@@ -97,7 +112,7 @@ function Contact() {
 
               <div>
                 <h4>Phone</h4>
-                <p>+91 98765 43210</p>
+                <p><a href="tel:+919876543210">+91 98765 43210</a></p>
               </div>
 
             </div>
@@ -178,6 +193,8 @@ function Contact() {
 
             <input
               type="text"
+              name="name"
+              autoComplete="name"
               placeholder="Your Name"
               aria-label="Your Name"
               required
@@ -193,10 +210,12 @@ function Contact() {
 
             <input
               type="email"
+              name="email"
+              autoComplete="email"
               placeholder="Name@example.com"
               aria-label="Email"
-              pattern="[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.com$"
-              title="Please enter a valid .com email address"
+              pattern="[^@\s]+@[^@\s]+\.[^@\s]+"
+              title="Please enter a valid email address"
               required
             />
 
@@ -210,9 +229,13 @@ function Contact() {
 
             <input
               type="tel"
-              placeholder="Mobile Number"
+              name="phone"
+              autoComplete="tel"
+              inputMode="tel"
+              placeholder="Mobile Number (10 digits)"
               aria-label="Mobile Number"
               pattern="[0-9]{10}"
+              title="Please enter a 10-digit mobile number"
               maxLength="10"
               onInput={(e) => {
                 e.target.value = e.target.value.replace(
@@ -233,6 +256,7 @@ function Contact() {
 
             <input
               type="text"
+              name="subject"
               placeholder="Subject"
               aria-label="Subject"
               required
@@ -247,6 +271,7 @@ function Contact() {
             <FaCommentDots />
 
             <textarea
+              name="message"
               rows="4"
               placeholder="Your Message"
               aria-label="Your Message"
@@ -264,9 +289,12 @@ function Contact() {
             SEND MESSAGE <span>→</span>
           </button>
 
-          {submitted && (
-            <p className="contact-success" role="status">
-              Thank you! Your message has been received.
+          {notice && (
+            <p className="contact-notice rl-notice" role="status" aria-live="polite">
+              This form doesn’t send from the website itself — it opens your
+              email app with your message ready. Press send there to deliver
+              it to <a href={notice}>support@rareluxe.com</a>, or just write to
+              us directly at that address.
             </p>
           )}
 

@@ -29,7 +29,7 @@
   border-bottom: 1px solid rgba(217, 182, 110, 0.25);
 }
 
-/* Main content */
+/* Main content — liquid-glass card */
 
 .cta-card {
   position: relative;
@@ -37,23 +37,28 @@
   max-width: 900px;
   margin: 0 auto;
 
-  padding: 0;
+  padding: 38px 30px 34px;
 
   text-align: center;
 
-  background: transparent;
-  border: none;
-  border-radius: 0;
-  box-shadow: none;
+  background: linear-gradient(135deg, rgba(25, 48, 74, 0.66), rgba(6, 20, 38, 0.82));
+  border: 1px solid rgba(217, 182, 110, 0.4);
+  border-radius: 22px;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16), 0 18px 45px rgba(0, 0, 0, 0.35);
 
-  backdrop-filter: none;
-  -webkit-backdrop-filter: none;
+  -webkit-backdrop-filter: blur(20px) saturate(150%);
+  backdrop-filter: blur(20px) saturate(150%);
 }
 
-/* Remove glass effect */
-
 .cta-card::before {
-  display: none;
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 12%;
+  width: 76%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(247, 232, 189, 0.9), transparent);
+  pointer-events: none;
 }
 
 .cta-card > * {
@@ -85,7 +90,7 @@
   content: "";
 
   display: block;
-  width: 225px;
+  width: min(225px, 28vw);
   height: 1px;
 
   background: rgba(217, 182, 110, 0.75);
@@ -124,10 +129,10 @@
 
   color: #e2cfa4;
 
-  font-family: Georgia, serif;
-  font-size: 19px;
-  font-style: italic;
-  line-height: 1.6;
+  font-family: 'Poppins', sans-serif;
+  font-weight: 300;
+  font-size: 16px;
+  line-height: 1.7;
 }
 
 /* Small golden bottom line */
@@ -166,7 +171,7 @@
   text-decoration: none;
 
   border: 1px solid var(--cta-cream);
-  border-radius: 0;
+  border-radius: 999px;
 
   transition: all 0.3s ease;
 }

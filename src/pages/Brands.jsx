@@ -1,8 +1,8 @@
 
 import React, { useState } from "react";
-import { Link } from "react-router-dom";
 import { brands } from "../data/brandsData";
 import ProductViewer from "../Components/ProductViewer";
+import Reveal from "../Components/Reveal";
 import "./Brands.css";
 
 function Brands() {
@@ -41,7 +41,7 @@ function Brands() {
       <section className="brands-page collection-page">
         <div className="container">
 
-          <button className="brand-back" onClick={closeBrand}>
+          <button type="button" className="brand-back" onClick={closeBrand}>
             ← BACK TO BRANDS
           </button>
 
@@ -52,10 +52,16 @@ function Brands() {
           </div>
 
           {/* CATEGORY FILTER */}
-          <div className="category-filter">
+          <div
+            className="category-filter"
+            role="group"
+            aria-label="Filter by category"
+          >
             {["All", ...availableCategories].map((category) => (
               <button
+                type="button"
                 key={category}
+                aria-pressed={activeCategory === category}
                 className={
                   activeCategory === category ? "chip active" : "chip"
                 }
@@ -66,26 +72,17 @@ function Brands() {
             ))}
           </div>
 
-          {/* PRODUCT CARDS */}
+          {/* PRODUCT CARDS — ProductViewer already renders name, price,
+              Add to Cart and Enquire, so no duplicate info block here. */}
           <div className="row g-4">
-            {visible.map((product) => (
+            {visible.map((product, i) => (
               <div
                 className="col-lg-3 col-md-4 col-sm-6"
                 key={product.id}
               >
-                <div className="product-card">
-
+                <Reveal delay={Math.min(i, 8) * 60} className="product-card">
                   <ProductViewer product={product} />
-
-                  <div className="product-info">
-                    <h3>{product.name}</h3>
-
-                    <Link to="/contact" className="gold-btn">
-                      ENQUIRE →
-                    </Link>
-                  </div>
-
-                </div>
+                </Reveal>
               </div>
             ))}
           </div>
@@ -131,18 +128,23 @@ function Brands() {
 
             <button
               type="button"
-              className="brand-image-card"
+              className="brand-image-card brand-enter"
               key={brand.slug}
+              style={{ animationDelay: `${index * 90}ms` }}
               onClick={() => openBrand(brand)}
               aria-label={`Explore ${brand.name}`}
             >
 
               <img
                 src={brand.image}
-                alt={brand.name}
+                alt={`${brand.name} collection`}
+                width="1400"
+                height="875"
+                loading="lazy"
+                decoding="async"
               />
 
-              <div className="brand-glass">
+              <div className="brand-glass" aria-hidden="true">
 
                 <span className="brand-index">
                   0{index + 1}

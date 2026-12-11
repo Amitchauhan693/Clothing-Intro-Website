@@ -1,102 +1,10 @@
 import React, { useEffect, useMemo, useState } from "react";
 import { Link } from "react-router-dom";
 import ProductViewer from "../Components/ProductViewer";
+import Reveal from "../Components/Reveal";
+import { getProductById } from "../data/productsData";
+import { readWishlist, writeWishlist } from "../utils/store";
 import "./Wishlist.css";
-
-const WL_KEY = "rareluxe_wishlist";
-
-const readWishlist = () => {
-  try {
-    return JSON.parse(localStorage.getItem(WL_KEY) || "[]");
-  } catch {
-    return [];
-  }
-};
-
-const writeWishlist = (ids) => {
-  try {
-    localStorage.setItem(WL_KEY, JSON.stringify(ids));
-    window.dispatchEvent(new Event("rareluxe-wishlist"));
-  } catch {
-    /* ignore */
-  }
-};
-
-// Products.jsx ke same 8 categories
-const BASE_PRICE = {
-  Shirt: 2499,
-  "T-Shirt": 1499,
-  "Polo T-Shirt": 1799,
-  Jacket: 3999,
-  "Denim Jacket": 3499,
-  Hoodie: 2999,
-  Sweatshirt: 2799,
-  "Denim Jeans": 2999,
-};
-
-const BRANDS = [
-  ["U.S. POLO ASSN.", 1],
-  ["RALPH LAUREN", 1.7],
-  ["LOUIS PHILIPPE", 1.2],
-  ["GUCCI", 3],
-  ["ZARA", 1.1],
-  ["TOMMY HILFIGER", 1.4],
-];
-
-const slugify = (s) =>
-  s.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "");
-
-// Home.jsx ke extra featured items (taaki wahan se like karne par bhi sahi card dikhe)
-const EXTRA_FEATURED = [
-  {
-    id: "ralph-lauren-sweater",
-    brand: "RALPH LAUREN",
-    category: "Sweater",
-    name: "RALPH LAUREN Sweater",
-    price: 4900,
-    images: {
-      front: "/products/ralph-lauren/sweater/front.jpg",
-      back: "/products/ralph-lauren/sweater/back.jpg",
-      left: "/products/ralph-lauren/sweater/left.jpg",
-      right: "/products/ralph-lauren/sweater/right.jpg",
-    },
-  },
-  {
-    id: "louis-philippe-blazer",
-    brand: "LOUIS PHILIPPE",
-    category: "Blazer",
-    name: "LOUIS PHILIPPE Blazer",
-    price: 7200,
-    images: {
-      front: "/products/louis-philippe/blazer/front.jpg",
-      back: "/products/louis-philippe/blazer/back.jpg",
-      left: "/products/louis-philippe/blazer/left.jpg",
-      right: "/products/louis-philippe/blazer/right.jpg",
-    },
-  },
-];
-
-const ALL_PRODUCTS = [
-  ...BRANDS.flatMap(([brand, factor]) =>
-    Object.keys(BASE_PRICE).map((category) => {
-      const base = `/products/${slugify(brand)}/${slugify(category)}`;
-      return {
-        id: `${slugify(brand)}-${slugify(category)}`,
-        brand,
-        category,
-        name: `${brand} ${category}`,
-        price: Math.round((BASE_PRICE[category] * factor) / 100) * 100,
-        images: {
-          front: `${base}/front.jpg`,
-          back: `${base}/back.jpg`,
-          left: `${base}/left.jpg`,
-          right: `${base}/right.jpg`,
-        },
-      };
-    })
-  ),
-  ...EXTRA_FEATURED,
-];
 
 function Wishlist() {
   const [wishlistIds, setWishlistIds] = useState(readWishlist);
@@ -111,18 +19,22 @@ function Wishlist() {
     };
   }, []);
 
-  const savedProducts = useMemo(() => {
-    return wishlistIds.map((id) => {
-      const found = ALL_PRODUCTS.find((p) => p.id === id);
-      if (found) return found;
-      return {
-        id,
-        brand: "RARE LUXE",
-        category: String(id).replace(/-/g, " ").toUpperCase(),
-        name: String(id).replace(/-/g, " ").toUpperCase(),
-      };
-    });
-  }, [wishlistIds]);
+  const savedProducts = useMemo(
+    () =>
+      wishlistIds.map((id) => {
+        const found = getProductById(id);
+        if (found) return found;
+        // Legacy/unknown id (e.g. from the old broken featured cards):
+        // keep the card renderable instead of dropping the user's save.
+        return {
+          id,
+          brand: "RARE LUXE",
+          category: String(id).replace(/-/g, " ").toUpperCase(),
+          name: String(id).replace(/-/g, " ").toUpperCase(),
+        };
+      }),
+    [wishlistIds]
+  );
 
   const openLoginDrawer = () => {
     window.dispatchEvent(new Event("rareluxe-open-login"));
@@ -137,22 +49,25 @@ function Wishlist() {
     <section className="lv-wishlist-page">
       {savedProducts.length === 0 ? (
         <div className="lv-wishlist-empty">
-          <h1>Your wishlist is empty!</h1>
-          <p className="lv-wishlist-sub">
-            Add your favorite items and share them.
-            <br />
-            <Link to="/products" className="lv-wishlist-inspiration">
-              Need inspiration?
-            </Link>
-          </p>
+          <Reveal className="lv-wishlist-empty-card rl-glass">
+            <span className="lv-wishlist-empty-icon" aria-hidden="true">♡</span>
+            <h1>Your wishlist is empty!</h1>
+            <p className="lv-wishlist-sub">
+              Add your favorite items and share them.
+              <br />
+              <Link to="/products" className="lv-wishlist-inspiration">
+                Need inspiration?
+              </Link>
+            </p>
 
-          <button
-            type="button"
-            className="lv-wishlist-signin-btn"
-            onClick={openLoginDrawer}
-          >
-            Sign In
-          </button>
+            <button
+              type="button"
+              className="lv-wishlist-signin-btn"
+              onClick={openLoginDrawer}
+            >
+              Sign In
+            </button>
+          </Reveal>
         </div>
       ) : (
         <div className="container lv-wishlist-filled">
@@ -176,9 +91,11 @@ function Wishlist() {
           </div>
 
           <div className="row g-4">
-            {savedProducts.map((product) => (
+            {savedProducts.map((product, i) => (
               <div className="col-lg-3 col-md-4 col-sm-6" key={product.id}>
-                <ProductViewer product={product} />
+                <Reveal delay={Math.min(i, 8) * 60}>
+                  <ProductViewer product={product} />
+                </Reveal>
               </div>
             ))}
           </div>
@@ -186,13 +103,16 @@ function Wishlist() {
       )}
 
       <div className="lv-wishlist-breadcrumb">
-        <div className="container-fluid lv-wishlist-crumb-inner">
+        <nav
+          className="container-fluid lv-wishlist-crumb-inner"
+          aria-label="Breadcrumb"
+        >
           <Link to="/" className="lv-crumb-brand">
             RARE LUXE
           </Link>
-          <span className="lv-crumb-sep">-</span>
-          <span className="lv-crumb-current">MyRL</span>
-        </div>
+          <span className="lv-crumb-sep" aria-hidden="true">-</span>
+          <span className="lv-crumb-current" aria-current="page">MyRL</span>
+        </nav>
       </div>
     </section>
   );

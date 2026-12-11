@@ -25,6 +25,22 @@
   padding: 95px 20px 105px;
 }
 
+/* Glass empty-state card */
+.lv-wishlist-empty-card {
+  padding: 44px 34px 40px;
+  max-width: 560px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.lv-wishlist-empty-icon {
+  font-size: 44px;
+  line-height: 1;
+  color: var(--rl-gold-bright, #e7c779);
+  margin-bottom: 16px;
+  text-shadow: 0 0 24px rgba(217, 182, 110, 0.4);
+}
+
 .lv-wishlist-empty h1 {
   font-family: "Cinzel", Georgia, serif;
   font-size: clamp(24px, 2.8vw, 34px);
@@ -85,9 +101,14 @@
   align-items: flex-end;
   justify-content: space-between;
   gap: 16px;
-  padding-bottom: 24px;
+  padding: 20px 22px 24px;
   margin-bottom: 32px;
-  border-bottom: 1px solid rgba(217, 182, 110, 0.3);
+  border-radius: 16px;
+  background: linear-gradient(135deg, rgba(16, 36, 60, 0.62), rgba(6, 20, 38, 0.8));
+  border: 1px solid rgba(217, 182, 110, 0.3);
+  -webkit-backdrop-filter: blur(16px) saturate(150%);
+  backdrop-filter: blur(16px) saturate(150%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1);
 }
 
 .lv-wishlist-topbar h1 {
@@ -155,7 +176,9 @@
 .lv-wishlist-breadcrumb {
   border-top: 1px solid rgba(217, 182, 110, 0.25);
   background: rgba(3, 11, 22, 0.65);
-  padding: 20px 0;
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+  padding: 14px 0;
 }
 
 .lv-wishlist-crumb-inner {

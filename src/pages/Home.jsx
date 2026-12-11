@@ -1,86 +1,77 @@
-import React from "react";
+import React, { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import ProductViewer from "../Components/ProductViewer";
+import Reveal from "../Components/Reveal";
+import CTA from "../Sections/CTA";
+import { FEATURED_PRODUCTS } from "../data/productsData";
 import "./Home.css";
-
-// Product images
-const makeImages = (brand, item) => {
-  const base = `/products/${brand}/${item}`;
-
-  return {
-    front: `${base}/front.jpg`,
-    back: `${base}/back.jpg`,
-    left: `${base}/left.jpg`,
-    right: `${base}/right.jpg`,
-  };
-};
-
-const FEATURED = [
-  {
-    id: "gucci-jacket",
-    brand: "GUCCI",
-    category: "Jacket",
-    name: "GUCCI Jacket",
-    price: 11900,
-    images: makeImages("gucci", "jacket"),
-  },
-  {
-    id: "ralph-lauren-sweater",
-    brand: "RALPH LAUREN",
-    category: "Sweater",
-    name: "RALPH LAUREN Sweater",
-    price: 4900,
-    images: makeImages("ralph-lauren", "sweater"),
-  },
-  {
-    id: "louis-philippe-blazer",
-    brand: "LOUIS PHILIPPE",
-    category: "Blazer",
-    name: "LOUIS PHILIPPE Blazer",
-    price: 7200,
-    images: makeImages("louis-philippe", "blazer"),
-  },
-  {
-    id: "zara-denim-jacket",
-    brand: "ZARA",
-    category: "Denim Jacket",
-    name: "ZARA Denim Jacket",
-    price: 3800,
-    images: makeImages("zara", "denim-jacket"),
-  },
-];
 
 const JOURNEY_IMAGES = [
   {
     src: "/images/luxury-train-entrance.jpg",
-    alt: "A model standing at the entrance of a vintage luxury train",
+    alt: "Model at the entrance of a vintage luxury train",
+    width: 750,
+    height: 527,
     title: "THE GRAND ARRIVAL",
     subtitle: "An entrance made for timeless style",
   },
   {
     src: "/images/luxury-train-journey.jpg",
-    alt: "Fashion editorial inside a luxurious vintage train",
+    alt: "Fashion editorial inside a luxurious vintage train carriage",
+    width: 722,
+    height: 541,
     title: "THE JOURNEY",
     subtitle: "Elegance in every moment",
   },
   {
     src: "/images/luxury-train-interior.jpg",
-    alt: "Elegant blue evening dress inside a luxury train carriage",
+    alt: "Evening dress inside a luxury train carriage",
+    width: 706,
+    height: 867,
     title: "THE EXPERIENCE",
     subtitle: "A world beyond the ordinary",
   },
 ];
 
 function Home() {
+  // Respect prefers-reduced-motion: never autoplay the hero video for
+  // users who asked the OS/browser to minimize movement. The poster
+  // (a local editorial still) shows instead of a blank/black frame.
+  const prefersReducedMotion = () =>
+    typeof window !== "undefined" &&
+    typeof window.matchMedia === "function" &&
+    window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  const [reduceMotion, setReduceMotion] = useState(prefersReducedMotion);
+
+  useEffect(() => {
+    if (typeof window.matchMedia !== "function") return undefined;
+    const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const onChange = (e) => setReduceMotion(e.matches);
+    mq.addEventListener?.("change", onChange);
+    return () => mq.removeEventListener?.("change", onChange);
+  }, []);
+
   return (
     <>
-      {/* HERO SECTION - stays at the top of the homepage */}
+      {/* HERO SECTION */}
       <section className="hero-section">
-        <video className="hero-video-bg" autoPlay loop muted playsInline>
-          <source src="/women-hero.mp4.mp4" type="video/mp4" />
+        <video
+          className="hero-video-bg"
+          autoPlay={!reduceMotion}
+          loop
+          muted
+          playsInline
+          preload={reduceMotion ? "none" : "auto"}
+          poster="/images/luxury-train-entrance.jpg"
+          aria-hidden="true"
+          tabIndex={-1}
+        >
+          {/* Re-encoded: 4K/99 MB original -> 1080p/5.6 MB, faststart */}
+          <source src="/women-hero.mp4" type="video/mp4" />
         </video>
 
-        <div className="hero-overlay"></div>
+        <div className="hero-overlay" aria-hidden="true"></div>
 
         <div className="container hero-content">
           <p className="gold-text">WELCOME TO RARE LUXE</p>
@@ -104,7 +95,7 @@ function Home() {
 
       {/* INTRODUCTION */}
       <section className="luxury-intro section-padding text-center">
-        <div className="container">
+        <Reveal className="container">
           <p className="gold-text">DISCOVER RARE LUXE</p>
 
           <h2 className="section-title">Luxury Beyond Fashion</h2>
@@ -113,26 +104,33 @@ function Home() {
             RARE LUXE brings together timeless designs, premium fashion
             and iconic brands to redefine your style.
           </p>
-        </div>
+        </Reveal>
       </section>
 
-      {/* THREE EDITORIAL PHOTOS - placed where the old train section was */}
+      {/* THREE EDITORIAL PHOTOS */}
       <section className="journey-section">
         <div className="container">
-          <div className="journey-heading text-center">
+          <Reveal className="journey-heading text-center">
             <p className="gold-text">THE JOURNEY OF ELEGANCE</p>
             <h2>RARE LUXE</h2>
             <p className="journey-tagline">
               A JOURNEY THROUGH TIMELESS LUXURY
             </p>
             <span className="journey-divider"></span>
-          </div>
+          </Reveal>
 
           <div className="journey-gallery">
             {JOURNEY_IMAGES.map((photo, index) => (
               <article className={`journey-card journey-card-${index + 1}`} key={photo.src}>
-                <img src={photo.src} alt={photo.alt} loading="lazy" />
-                <div className="journey-card-shade"></div>
+                <img
+                  src={photo.src}
+                  alt={photo.alt}
+                  width={photo.width}
+                  height={photo.height}
+                  loading="lazy"
+                  decoding="async"
+                />
+                <div className="journey-card-shade" aria-hidden="true"></div>
                 <div className="journey-card-caption">
                   <span>{photo.title}</span>
                   <p>{photo.subtitle}</p>
@@ -150,18 +148,20 @@ function Home() {
       {/* FEATURED PRODUCTS */}
       <section className="featured-section section-padding">
         <div className="container">
-          <div className="text-center featured-heading">
+          <Reveal className="text-center featured-heading">
             <p className="gold-text">HANDPICKED FOR YOU</p>
             <h2 className="section-title">Featured Pieces</h2>
             <p className="section-description">
               Discover exceptional pieces selected from iconic fashion collections.
             </p>
-          </div>
+          </Reveal>
 
           <div className="row g-4 mt-3">
-            {FEATURED.map((product) => (
+            {FEATURED_PRODUCTS.map((product, i) => (
               <div className="col-lg-3 col-md-6 col-sm-6" key={product.id}>
-                <ProductViewer product={product} />
+                <Reveal delay={i * 90}>
+                  <ProductViewer product={product} />
+                </Reveal>
               </div>
             ))}
           </div>
@@ -173,6 +173,8 @@ function Home() {
           </div>
         </div>
       </section>
+
+      <CTA />
     </>
   );
 }

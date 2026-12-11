@@ -1,5 +1,6 @@
-import React, { useEffect, useRef, useState } from "react";
+import React, { memo, useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
+import { readWishlist, writeWishlist, readCart, writeCart, toggleId } from "../utils/store";
 import "./ProductViewer.css";
 
 const ANGLE_VIEWS = [
@@ -8,42 +9,6 @@ const ANGLE_VIEWS = [
   { key: "right", label: "Right" },
   { key: "left", label: "Left" },
 ];
-
-// Wishlist localStorage
-const WL_KEY = "rareluxe_wishlist";
-const readWishlist = () => {
-  try {
-    return JSON.parse(localStorage.getItem(WL_KEY) || "[]");
-  } catch {
-    return [];
-  }
-};
-const writeWishlist = (ids) => {
-  try {
-    localStorage.setItem(WL_KEY, JSON.stringify(ids));
-    window.dispatchEvent(new Event("rareluxe-wishlist"));
-  } catch {
-    /* ignore */
-  }
-};
-
-// Cart localStorage
-const CART_KEY = "rareluxe_cart";
-const readCart = () => {
-  try {
-    return JSON.parse(localStorage.getItem(CART_KEY) || "[]");
-  } catch {
-    return [];
-  }
-};
-const writeCart = (items) => {
-  try {
-    localStorage.setItem(CART_KEY, JSON.stringify(items));
-    window.dispatchEvent(new Event("rareluxe-cart"));
-  } catch {
-    /* ignore */
-  }
-};
 
 const placeholder = (name, angle) =>
   "data:image/svg+xml;utf8," +
@@ -56,15 +21,24 @@ const placeholder = (name, angle) =>
     </svg>`
   );
 
-function ProductViewer({ product = {} }) {
+function ProductViewerInner({ product = {} }) {
   const [index, setIndex] = useState(0);
   const [addedFeedback, setAddedFeedback] = useState(false);
   const startX = useRef(null);
+  const feedbackTimer = useRef(null);
   const total = ANGLE_VIEWS.length;
 
   const productName = product.name || product.title || "Couture Item";
   const itemId = product.id || productName;
   const [liked, setLiked] = useState(() => readWishlist().includes(itemId));
+
+  // Reset to the front view whenever a different product is shown
+  // (e.g. wishlist removal swaps cards in the same grid slot).
+  useEffect(() => {
+    setIndex(0);
+  }, [itemId]);
+
+  useEffect(() => () => clearTimeout(feedbackTimer.current), []);
 
   useEffect(() => {
     const syncLike = () => setLiked(readWishlist().includes(itemId));
@@ -79,8 +53,7 @@ function ProductViewer({ product = {} }) {
 
   const toggleLike = (e) => {
     e.stopPropagation();
-    const ids = readWishlist();
-    const next = ids.includes(itemId) ? ids.filter((x) => x !== itemId) : [...ids, itemId];
+    const next = toggleId(readWishlist(), itemId);
     writeWishlist(next);
     setLiked(next.includes(itemId));
   };
@@ -112,7 +85,8 @@ function ProductViewer({ product = {} }) {
 
     writeCart(nextCart);
     setAddedFeedback(true);
-    setTimeout(() => setAddedFeedback(false), 1200);
+    clearTimeout(feedbackTimer.current);
+    feedbackTimer.current = setTimeout(() => setAddedFeedback(false), 1200);
   };
 
   const go = (step) => setIndex((prev) => (prev + step + total) % total);
@@ -159,7 +133,11 @@ function ProductViewer({ product = {} }) {
         <img
           key={current.key}
           src={imageSrc || placeholder(productName, current.label)}
-          alt={`${productName} - ${current.label}`}
+          alt={`${productName} - ${current.label} view`}
+          width="800"
+          height="1000"
+          loading="lazy"
+          decoding="async"
           draggable={false}
           onError={(e) => {
             e.currentTarget.onerror = null;
@@ -247,4 +225,7 @@ function ProductViewer({ product = {} }) {
   );
 }
 
+// memo: product objects come from a module-level constant catalog, so
+// re-renders from filter/search state in parents can skip unchanged cards.
+const ProductViewer = memo(ProductViewerInner);
 export default ProductViewer;

@@ -28,7 +28,8 @@
   inset: 0;
   z-index: -2;
 
-  background-image: url("../assets/brands-car-background.png");
+  /* Compressed from the original 1.6 MB PNG */
+  background-image: url("../assets/brands-car-background.jpg");
   background-size: cover;
   background-position: center;
   background-repeat: no-repeat;
@@ -97,7 +98,7 @@
 }
 
 .brands-heading h1 {
-  font-family: Georgia, serif;
+  font-family: "Cinzel", Georgia, serif;
 
   font-size: clamp(45px, 6vw, 76px);
   font-weight: 400;
@@ -158,7 +159,17 @@
   backdrop-filter: blur(18px);
   -webkit-backdrop-filter: blur(18px);
 
-  transition: all 0.6s ease;
+  transition: transform 0.45s ease, border-color 0.45s ease, box-shadow 0.45s ease;
+}
+
+/* Staggered entrance (delay set inline from Brands.jsx) */
+.brand-enter { animation: rlBrandIn 0.7s cubic-bezier(0.22, 0.9, 0.28, 1) both; }
+@keyframes rlBrandIn {
+  from { opacity: 0; transform: translateY(24px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .brand-enter { animation: none; }
 }
 
 .brand-image-card img {
@@ -260,7 +271,7 @@
 }
 
 .brand-index {
-  font-family: Georgia, serif;
+  font-family: "Cinzel", Georgia, serif;
 
   color: var(--gold);
   font-size: 18px;
@@ -387,7 +398,7 @@
 .collection-heading h1 {
   color: #f4e9ce;
 
-  font-family: Georgia, serif;
+  font-family: "Cinzel", Georgia, serif;
   font-size: 45px;
 }
 
@@ -407,7 +418,7 @@
 }
 
 .chip {
-  background: rgba(255, 255, 255, 0.06);
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0.04));
 
   color: white;
 
@@ -417,8 +428,12 @@
   padding: 8px 17px;
 
   cursor: pointer;
-  transition: 0.3s ease;
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14);
+  transition: background 0.3s ease, color 0.3s ease, transform 0.3s ease;
 }
+.chip:hover { transform: translateY(-1px); }
 
 .chip.active,
 .chip:hover {
@@ -440,9 +455,10 @@
 
   height: 100%;
 
+  -webkit-backdrop-filter: blur(15px);
   backdrop-filter: blur(15px);
 
-  transition: 0.4s ease;
+  transition: transform 0.4s ease, border-color 0.4s ease, box-shadow 0.4s ease;
 }
 
 .product-card:hover {

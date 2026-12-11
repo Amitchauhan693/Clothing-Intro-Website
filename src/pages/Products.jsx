@@ -1,56 +1,8 @@
 import React, { useEffect, useMemo, useState } from "react";
 import { useSearchParams } from "react-router-dom";
 import ProductViewer from "../Components/ProductViewer";
-
-/* ---------------- DATA (8 Categories per Brand) ---------------- */
-
-const BASE_PRICE = {
-  "Shirt": 2499,
-  "T-Shirt": 1499,
-  "Polo T-Shirt": 1799,
-  "Jacket": 3999,
-  "Denim Jacket": 3499,
-  "Hoodie": 2999,
-  "Sweatshirt": 2799,
-  "Denim Jeans": 2999,
-};
-
-// brand, price multiplier
-const BRANDS = [
-  ["U.S. POLO ASSN.", 1],
-  ["RALPH LAUREN", 1.7],
-  ["LOUIS PHILIPPE", 1.2],
-  ["GUCCI", 3],
-  ["ZARA", 1.1],
-  ["TOMMY HILFIGER", 1.4],
-];
-
-const CATEGORIES = Object.keys(BASE_PRICE);
-
-const slugify = (s) =>
-  s.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "");
-
-// Photos: public/products/<brand>/<kapda>/front.jpg, back.jpg, left.jpg, right.jpg
-const PRODUCTS = BRANDS.flatMap(([brand, factor]) =>
-  CATEGORIES.map((category) => {
-    const base = `/products/${slugify(brand)}/${slugify(category)}`;
-    return {
-      id: `${slugify(brand)}-${slugify(category)}`,
-      brand,
-      category,
-      name: `${brand} ${category}`,
-      price: Math.round((BASE_PRICE[category] * factor) / 100) * 100,
-      images: {
-        front: `${base}/front.jpg`,
-        back: `${base}/back.jpg`,
-        left: `${base}/left.jpg`,
-        right: `${base}/right.jpg`,
-      },
-    };
-  })
-);
-
-/* ---------------- PAGE: PRODUCT ---------------- */
+import Reveal from "../Components/Reveal";
+import { PRODUCTS, BRAND_NAMES, CATEGORIES } from "../data/productsData";
 
 function Products() {
   const [searchParams] = useSearchParams();
@@ -60,7 +12,7 @@ function Products() {
   const [category, setCategory] = useState("All");
   const [search, setSearch] = useState(urlQuery);
 
-  // Header Search se aane par automatic filter apply hoga
+  // Header search lands here with ?q= — apply it and reset brand/category.
   useEffect(() => {
     setSearch(urlQuery);
     if (urlQuery) {
@@ -75,23 +27,31 @@ function Products() {
       (p) =>
         (brand === "All" || p.brand === brand) &&
         (category === "All" || p.category === category) &&
-        (!q || p.name.toLowerCase().includes(q))
+        (!q ||
+          p.name.toLowerCase().includes(q) ||
+          p.brand.toLowerCase().includes(q) ||
+          p.category.toLowerCase().includes(q))
     );
   }, [brand, category, search]);
+
+  const clearFilters = () => {
+    setBrand("All");
+    setCategory("All");
+    setSearch("");
+  };
 
   return (
     <section
       className="section-padding products-bg"
       style={{
-        backgroundImage: `linear-gradient(rgba(15, 10, 8, 0.25), rgba(15, 10, 8, 0.35)), url("${process.env.PUBLIC_URL}/rl-bg.png")`,
+        backgroundImage: `linear-gradient(rgba(15, 10, 8, 0.25), rgba(15, 10, 8, 0.35)), url("${process.env.PUBLIC_URL}/rl-bg.jpg")`,
       }}
     >
       <div className="container">
-
-        <div className="text-center">
+        <Reveal className="text-center">
           <p className="gold-text">SWIPE TO EXPLORE</p>
           <h1 className="section-title">PRODUCT</h1>
-        </div>
+        </Reveal>
 
         <input
           type="search"
@@ -102,12 +62,17 @@ function Products() {
           onChange={(e) => setSearch(e.target.value)}
         />
 
-        <div className="filter-buttons">
-          {["All", ...BRANDS.map((b) => b[0])].map((item) => (
+        <div
+          className="filter-buttons"
+          role="group"
+          aria-label="Filter by brand"
+        >
+          {["All", ...BRAND_NAMES].map((item) => (
             <button
               type="button"
               key={item}
               onClick={() => setBrand(item)}
+              aria-pressed={brand === item}
               className={brand === item ? "active-filter" : ""}
             >
               {item === "All" ? "All Brands" : item}
@@ -115,12 +80,17 @@ function Products() {
           ))}
         </div>
 
-        <div className="filter-buttons">
+        <div
+          className="filter-buttons"
+          role="group"
+          aria-label="Filter by category"
+        >
           {["All", ...CATEGORIES].map((item) => (
             <button
               type="button"
               key={item}
               onClick={() => setCategory(item)}
+              aria-pressed={category === item}
               className={category === item ? "active-filter" : ""}
             >
               {item}
@@ -128,19 +98,32 @@ function Products() {
           ))}
         </div>
 
-        {/* Har kapda ProductViewer card me */}
+        <p className="products-count" role="status" aria-live="polite">
+          {filtered.length} piece{filtered.length === 1 ? "" : "s"}
+          {brand !== "All" ? ` · ${brand}` : ""}
+          {category !== "All" ? ` · ${category}` : ""}
+          {search.trim() ? ` · “${search.trim()}”` : ""}
+        </p>
+
         <div className="row g-4 mt-3">
-          {filtered.map((product) => (
+          {filtered.map((product, i) => (
             <div className="col-lg-3 col-md-4 col-sm-6" key={product.id}>
-              <ProductViewer product={product} />
+              <Reveal delay={Math.min(i, 8) * 60}>
+                <ProductViewer product={product} />
+              </Reveal>
             </div>
           ))}
-
-          {filtered.length === 0 && (
-            <p className="text-center mt-5">No products found.</p>
-          )}
         </div>
 
+        {filtered.length === 0 && (
+          <div className="products-empty rl-glass" role="status">
+            <h2>No pieces match your search</h2>
+            <p>Try a brand name like Gucci or Zara, or a category like Jacket.</p>
+            <button type="button" className="gold-btn" onClick={clearFilters}>
+              CLEAR FILTERS
+            </button>
+          </div>
+        )}
       </div>
     </section>
   );

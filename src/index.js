@@ -1,8 +1,9 @@
 import React from 'react';
 import ReactDOM from 'react-dom/client';
 
+// Bootstrap CSS only (grid + utilities). The Bootstrap JS bundle was
+// loaded but never used — all drawers/menus are React-owned.
 import 'bootstrap/dist/css/bootstrap.min.css';
-import 'bootstrap/dist/js/bootstrap.bundle.min.js';
 import "./App.css";
 import App from './App';
 

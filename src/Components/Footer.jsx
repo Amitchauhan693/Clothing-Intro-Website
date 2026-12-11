@@ -96,7 +96,9 @@ function Footer() {
 
           <img
             src={`${PUB}/rare-luxe-logo.webp`}
-            alt="Rare Luxe"
+            alt=""
+            width="256"
+            height="256"
           />
 
         </div>
@@ -120,7 +122,11 @@ function Footer() {
                 <img
                   src={`${PUB}/rare-luxe-logo.webp`}
                   className="footer-logo"
-                  alt="Rare Luxe"
+                  alt="Rare Luxe logo"
+                  width="256"
+                  height="256"
+                  loading="lazy"
+                  decoding="async"
                 />
 
               </div>
@@ -156,7 +162,7 @@ function Footer() {
                 EXPLORE
               </h5>
 
-              <div className="footer-links">
+              <nav className="footer-links" aria-label="Explore">
 
                 <Link to="/">
                   <FaHome />
@@ -178,7 +184,7 @@ function Footer() {
                   Products
                 </Link>
 
-              </div>
+              </nav>
 
             </div>
 
@@ -190,7 +196,7 @@ function Footer() {
                 SUPPORT
               </h5>
 
-              <div className="footer-links">
+              <nav className="footer-links" aria-label="Support">
 
                 <Link to="/contact">
                   <FaHeadset />
@@ -207,7 +213,7 @@ function Footer() {
                   Gallery
                 </Link>
 
-              </div>
+              </nav>
 
             </div>
 

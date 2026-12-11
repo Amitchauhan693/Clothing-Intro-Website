@@ -37,6 +37,18 @@ Example:
 
 IMPORTANT:
 - Keep the filenames exactly as shown (lowercase .jpg).
-- Do not rename the folders unless you also update src/data/brandsData.js.
+- Do not rename the folders unless you also update src/data/productsData.js
+  (the single catalog used by Home, Brands, Products, Wishlist and Search).
 - Missing images show the existing placeholder automatically.
 - The product viewer order is Front, Back, Right, Left.
+- Tip: resize exports to about 800px wide and compress before committing —
+  the catalog was optimized from ~1.5-2.5 MB photos to ~40 KB each.
+
+STATUS (Dec 2026 optimization):
+- All brands except RARE LUXE have all 32 images (8 products x 4 views).
+- RARE LUXE: polo-t-shirt, sweatshirt and t-shirt now have all four views
+  (converted from the loose PNGs that were in those folders).
+  Still missing (placeholder shown): shirt, jacket, denim-jacket, hoodie,
+  denim-jeans — add front.jpg/back.jpg/right.jpg/left.jpg to those folders.
+- Homepage video: /women-hero.mp4 (1080p, ~5.6 MB, replaces the 4K/99 MB
+  women-hero.mp4.mp4).

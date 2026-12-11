@@ -1,4 +1,5 @@
 import React from "react";
+import Reveal from "../Components/Reveal";
 import "./About.css";
 
 function About() {
@@ -11,18 +12,22 @@ function About() {
 
           {/* Left Side: Balanced Width & Height Photo */}
           <div className="col-lg-7">
-            <div className="about-photo-box">
+            <Reveal className="about-photo-box">
               <img
                 className="about-image"
-                src="https://images.unsplash.com/photo-1441986300917-64674bd600d8"
-                alt="Fashion Store"
+                src="https://images.unsplash.com/photo-1441986300917-64674bd600d8?auto=format&fit=crop&w=1400&q=70"
+                alt="Inside a premium fashion boutique curated by RARE LUXE"
+                width="1400"
+                height="900"
+                loading="lazy"
+                decoding="async"
               />
-            </div>
+            </Reveal>
           </div>
 
           {/* Right Side: Clean OUR STORY Text */}
           <div className="col-lg-5">
-            <div className="about-story-plain">
+            <Reveal className="about-story-plain">
               <span className="gold-text story-badge mb-3">OUR STORY</span>
               <h2 className="section-title about-heading mb-3">
                 ABOUT RARE LUXE
@@ -36,7 +41,7 @@ function About() {
                 We bring together iconic fashion brands, timeless
                 designs and modern trends in one place.
               </p>
-            </div>
+            </Reveal>
           </div>
 
         </div>
@@ -44,7 +49,7 @@ function About() {
         {/* Bottom Row: Clean Mission & Vision (Without Card) */}
         <div className="row g-4">
           <div className="col-md-6">
-            <div className="mv-plain">
+            <Reveal className="mv-plain">
               <div className="mv-divider" />
               <h4 className="gold-heading mb-2">Our Mission</h4>
               <p className="mb-3">
@@ -57,11 +62,11 @@ function About() {
                 <li>Seamless browsing experience focused on quality, fit, and detail</li>
                 <li>Empowering personal expression without overwhelming choices</li>
               </ul>
-            </div>
+            </Reveal>
           </div>
 
           <div className="col-md-6">
-            <div className="mv-plain">
+            <Reveal className="mv-plain" delay={120}>
               <div className="mv-divider" />
               <h4 className="gold-heading mb-2">Our Vision</h4>
               <p className="mb-3">
@@ -74,7 +79,7 @@ function About() {
                 <li>Celebrating versatile silhouettes designed to stay relevant year after year</li>
                 <li>Building a community rooted in authenticity and refined taste</li>
               </ul>
-            </div>
+            </Reveal>
           </div>
         </div>
 

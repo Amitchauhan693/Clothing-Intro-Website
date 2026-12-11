@@ -1,0 +1,27 @@
+.notfound-page {
+  min-height: 70vh;
+  display: grid;
+  place-items: center;
+  padding: 120px 20px 70px;
+  background:
+    radial-gradient(ellipse at 50% 30%, rgba(28, 56, 88, 0.55), transparent 65%),
+    linear-gradient(135deg, #061426, #030b16);
+  color: var(--rl-cream, #f4e9ce);
+}
+.notfound-card {
+  text-align: center;
+  padding: 48px 40px;
+  max-width: 520px;
+  width: 100%;
+}
+.notfound-card h1 {
+  font-family: "Cinzel", Georgia, serif;
+  font-size: clamp(56px, 10vw, 96px);
+  color: var(--rl-gold-bright, #e7c779);
+  margin: 0 0 12px;
+  line-height: 1;
+}
+.notfound-text {
+  color: #d7dde8;
+  margin-bottom: 28px;
+}

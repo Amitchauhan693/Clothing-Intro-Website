@@ -29,7 +29,7 @@
 }
 
 .gallery-heading h1 {
-  font-family: Georgia, serif;
+  font-family: "Cinzel", Georgia, serif;
   font-size: 48px;
   font-weight: 400;
   letter-spacing: 3px;
@@ -38,7 +38,7 @@
 }
 
 .gallery-heading p {
-  font-family: Georgia, serif;
+  font-family: "Cinzel", Georgia, serif;
   font-style: italic;
   font-size: 18px;
   margin-top: 8px;
@@ -69,10 +69,24 @@
 
 .gallery-card {
   position: relative;
+  margin: 0;
   overflow: hidden;
   border: 1px solid rgba(202, 170, 110, 0.55);
+  border-radius: 14px;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12), 0 14px 34px rgba(0, 0, 0, 0.32);
   cursor: pointer;
   background: #101c29;
+}
+
+.gallery-enter { animation: rlGalleryIn 0.7s cubic-bezier(0.22, 0.9, 0.28, 1) both; }
+@keyframes rlGalleryIn {
+  from { opacity: 0; transform: translateY(22px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .gallery-enter { animation: none; }
+  .gallery-card img { transition: none; }
+  .gallery-card:hover img { transform: none; }
 }
 
 .gallery-card img {
@@ -137,12 +151,21 @@
   );
 }
 
-.gallery-overlay h3 {
+/* Glass caption pill over the photo */
+.gallery-overlay h2 {
+  font-family: "Cinzel", Georgia, serif;
   font-size: 11px;
   letter-spacing: 2px;
-  font-weight: 400;
+  font-weight: 600;
   color: #f1d49b;
   margin: 0;
+  padding: 7px 13px;
+  border-radius: 999px;
+  border: 1px solid rgba(231, 199, 121, 0.4);
+  background: rgba(6, 20, 38, 0.55);
+  -webkit-backdrop-filter: blur(14px) saturate(150%);
+  backdrop-filter: blur(14px) saturate(150%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14);
 }
 
 /* RESPONSIVE */

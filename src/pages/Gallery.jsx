@@ -1,46 +1,21 @@
 import React from "react";
+import Reveal from "../Components/Reveal";
 import "./Gallery.css";
 
-function Gallery() {
-  const images = [
-    {
-      title: "THE ATELIER",
-      image: "/images/atelier.jpg",
-      className: "atelier"
-    },
-    {
-      title: "EXPLORE STORY ↗",
-      image: "/images/explore-story.jpg",
-      className: "story"
-    },
-    {
-      title: "THE DETAILS",
-      image: "/images/details-clothing.jpg",
-      className: "clothing"
-    },
-    {
-      title: "MODERN ICONS",
-      image: "/images/modern-icons.jpg",
-      className: "modern"
-    },
-    {
-      title: "TIMELESS TAILORING",
-      image: "/images/timeless-tailoring.jpg",
-      className: "tailoring"
-    },
-    {
-      title: "THE DETAILS",
-      image: "/images/luxury-details.jpg",
-      className: "luxury"
-    }
-  ];
+const IMAGES = [
+  { title: "THE ATELIER", image: "/images/atelier.jpg", className: "atelier", width: 653, height: 369 },
+  { title: "EXPLORE STORY ↗", image: "/images/explore-story.jpg", className: "story", width: 426, height: 181 },
+  { title: "THE DETAILS", image: "/images/details-clothing.jpg", className: "clothing", width: 426, height: 135 },
+  { title: "MODERN ICONS", image: "/images/modern-icons.jpg", className: "modern", width: 327, height: 369 },
+  { title: "TIMELESS TAILORING", image: "/images/timeless-tailoring.jpg", className: "tailoring", width: 712, height: 158 },
+  { title: "THE DETAILS", image: "/images/luxury-details.jpg", className: "luxury", width: 712, height: 158 },
+];
 
+function Gallery() {
   return (
     <section className="gallery-page">
-
-      <div className="gallery-heading">
-
-        <div className="gallery-top-line">
+      <Reveal className="gallery-heading">
+        <div className="gallery-top-line" aria-hidden="true">
           <span></span>
           A WORLD OF RARE LUXE
           <span></span>
@@ -50,29 +25,31 @@ function Gallery() {
 
         <p>A curated view of timeless style.</p>
 
-        <div className="heading-line"></div>
-
-      </div>
+        <div className="heading-line" aria-hidden="true"></div>
+      </Reveal>
 
       <div className="luxury-gallery">
-
-        {images.map((item, index) => (
-          <div
-            className={`gallery-card ${item.className}`}
-            key={index}
+        {IMAGES.map((item, index) => (
+          <figure
+            className={`gallery-card gallery-enter ${item.className}`}
+            key={`${item.image}-${index}`}
+            style={{ animationDelay: `${index * 90}ms` }}
           >
+            <img
+              src={item.image}
+              alt={`${item.title} — RARE LUXE editorial photograph`}
+              width={item.width}
+              height={item.height}
+              loading="lazy"
+              decoding="async"
+            />
 
-            <img src={item.image} alt={item.title} />
-
-            <div className="gallery-overlay">
-              <h3>{item.title}</h3>
-            </div>
-
-          </div>
+            <figcaption className="gallery-overlay">
+              <h2>{item.title}</h2>
+            </figcaption>
+          </figure>
         ))}
-
       </div>
-
     </section>
   );
 }

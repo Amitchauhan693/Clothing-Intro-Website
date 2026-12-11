@@ -1,7 +1,8 @@
-@import url("https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Poppins:wght@300;400;500;600;700&display=swap");
+/* Fonts (Cinzel + Poppins) are loaded from public/index.html with
+   preconnect — no render-blocking CSS @import. */
 
 /* =====================================================================
-   RARE LUXE - GLOBAL STYLES & BASE THEME
+   RARE LUXE - GLOBAL STYLES & BASE THEME / DESIGN TOKENS
 ===================================================================== */
 
 :root {
@@ -14,6 +15,19 @@
   --ink: #111111;
   --line: #e6e1d8;
   --mute: #6f6a62;
+  /* Liquid-glass system */
+  --glass-bg: linear-gradient(135deg, rgba(16, 36, 60, 0.72), rgba(6, 20, 38, 0.82));
+  --glass-bg-soft: rgba(255, 255, 255, 0.06);
+  --glass-border: 1px solid rgba(231, 199, 121, 0.38);
+  --glass-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.16);
+  --glass-shadow: 0 18px 45px rgba(0, 0, 0, 0.38), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+  --glass-blur: blur(18px) saturate(150%);
+  --gold-gradient: linear-gradient(100deg, #d5ae65, #f4d58e, #cba45b);
+  --radius-lg: 20px;
+  --radius-md: 14px;
+  --radius-pill: 9999px;
+  --focus-ring: 2px solid var(--rl-gold-bright);
+  --ease-luxe: cubic-bezier(0.22, 0.9, 0.28, 1);
 }
 
 *,
@@ -68,9 +82,13 @@ button {
 
 .luxury-header.header-home:hover,
 .luxury-header.header-home.header-scrolled {
-  background: #ffffff !important;
-  color: #071426 !important;
-  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+  /* Liquid glass navy (was flat white) */
+  background: rgba(6, 20, 38, 0.82) !important;
+  color: var(--rl-cream) !important;
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
+  border-bottom: 1px solid rgba(231, 199, 121, 0.35);
+  box-shadow: 0 10px 32px rgba(0, 0, 0, 0.35);
 }
 
 .luxury-header.header-search-open {
@@ -81,9 +99,12 @@ button {
   padding-top: env(safe-area-inset-top);
   height: calc(75px + env(safe-area-inset-top));
   z-index: 2005 !important;
-  background: #ffffff !important;
-  color: #071426 !important;
-  box-shadow: 0 2px 14px rgba(0, 0, 0, 0.14);
+  background: rgba(6, 20, 38, 0.88) !important;
+  color: var(--rl-cream) !important;
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
+  border-bottom: 1px solid rgba(231, 199, 121, 0.4);
+  box-shadow: 0 10px 32px rgba(0, 0, 0, 0.4);
 }
 
 .luxury-header .header-item:hover,
@@ -125,10 +146,17 @@ button {
   min-height: 100dvh;
   padding: 105px 0 75px;
   background-color: #061426;
+  /* Background photo is applied inline in Products.jsx ("/rl-bg.jpg",
+     compressed from the original 1.25 MB rl-bg.png) — a CSS url() to a
+     public/ file does not resolve through webpack in CRA. */
   background-size: cover;
   background-position: center;
   background-repeat: no-repeat;
+  background-attachment: fixed;
   color: #f4e9ce;
+}
+@media (hover: none) and (pointer: coarse) {
+  .products-bg { background-attachment: scroll; }
 }
 
 .products-bg .search-box {
@@ -191,6 +219,29 @@ button {
   box-shadow: 0 4px 14px rgba(217, 182, 110, 0.25);
 }
 
+.products-count {
+  text-align: center;
+  margin: 6px auto 4px;
+  font-size: 12px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgba(244, 233, 206, 0.85);
+}
+
+.products-empty {
+  max-width: 520px;
+  margin: 48px auto 0;
+  padding: 36px 28px;
+  text-align: center;
+}
+.products-empty h2 {
+  font-family: "Cinzel", Georgia, serif;
+  font-size: 24px;
+  color: var(--rl-gold-bright);
+  margin-bottom: 10px;
+}
+.products-empty p { color: #d7dde8; margin-bottom: 22px; }
+
 /* =====================================================================
    iOS & ANDROID 100dvh + NOTCH / HOME BAR SAFE AREAS
 ===================================================================== */
@@ -230,7 +281,8 @@ button {
 }
 
 .luxury-footer {
-  padding-bottom: calc(35px + env(safe-area-inset-bottom));
+  /* Compact footer: only the safe-area inset is kept */
+  padding-bottom: env(safe-area-inset-bottom);
 }
 
 .lv-wishlist-breadcrumb {
@@ -597,11 +649,11 @@ button {
   }
 
   .footer-surface {
-    padding: 26px 18px;
+    padding: 10px 18px;
   }
 
   .footer-links {
-    gap: 12px;
+    gap: 8px;
   }
 }
 
@@ -718,5 +770,99 @@ button {
   .luxury-sidebar {
     padding-top: 20px;
     padding-bottom: 24px;
+  }
+}
+
+/* =====================================================================
+   DESIGN SYSTEM UTILITIES — glass, reveal, page transitions, a11y
+===================================================================== */
+
+/* Accessible skip link (visible only on keyboard focus) */
+.skip-link {
+  position: fixed;
+  top: -60px;
+  left: 16px;
+  z-index: 3000;
+  padding: 10px 18px;
+  border-radius: var(--radius-pill);
+  background: var(--gold-gradient);
+  color: var(--rl-navy-dark);
+  font: 600 13px "Poppins", sans-serif;
+  text-decoration: none;
+  transition: top 0.2s ease;
+}
+.skip-link:focus-visible { top: 12px; }
+
+/* Consistent keyboard focus indicator everywhere */
+:focus-visible {
+  outline: var(--focus-ring);
+  outline-offset: 2px;
+}
+
+/* Reusable liquid-glass surface */
+.rl-glass {
+  background: var(--glass-bg);
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
+  border: var(--glass-border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--glass-shadow);
+}
+
+/* Route transition (App.js keys this wrapper by pathname) */
+.page-enter { animation: rlPageIn 0.45s var(--ease-luxe) both; }
+@keyframes rlPageIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Lazy-route loading indicator */
+.page-loading {
+  min-height: 60vh;
+  display: grid;
+  place-items: center;
+}
+.page-loading-dot {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 2px solid rgba(231, 199, 121, 0.25);
+  border-top-color: var(--rl-gold-bright);
+  animation: rlSpin 0.8s linear infinite;
+}
+@keyframes rlSpin { to { transform: rotate(360deg); } }
+
+/* Scroll reveal (Components/Reveal.jsx adds .is-visible) */
+.reveal {
+  opacity: 0;
+  transform: translateY(26px);
+  transition: opacity 0.7s var(--ease-luxe), transform 0.7s var(--ease-luxe);
+  will-change: opacity, transform;
+}
+.reveal.is-visible { opacity: 1; transform: translateY(0); }
+
+/* Honest inline notice (replaces fake success alerts) */
+.rl-notice {
+  margin-top: 14px;
+  padding: 12px 16px;
+  border-radius: var(--radius-md);
+  border: 1px solid rgba(231, 199, 121, 0.55);
+  background: rgba(217, 182, 110, 0.12);
+  color: var(--rl-cream);
+  font-size: 13px;
+  line-height: 1.6;
+}
+.rl-notice a { color: var(--rl-gold-bright); font-weight: 600; }
+
+/* Respect reduced motion globally */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .page-enter { animation: none; }
+  .page-loading-dot { animation-duration: 2.4s; }
+  .reveal { opacity: 1; transform: none; transition: none; }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
   }
 }
