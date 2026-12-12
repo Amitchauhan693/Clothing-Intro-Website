@@ -560,19 +560,8 @@
   transform: scale(0.98);
 }
 
-/* ========================================
-   SUCCESS MESSAGE
-======================================== */
-
-.contact-success {
-  text-align: center;
-
-  color: var(--light-gold);
-
-  font-size: 13px;
-
-  margin-top: 15px;
-}
+/* No .contact-success style: the form never claims a message was sent.
+   The honest mailto: notice uses the shared .rl-notice style in App.css. */
 
 /* ========================================
    ANIMATION

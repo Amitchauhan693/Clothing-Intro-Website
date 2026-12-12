@@ -139,6 +139,52 @@ button {
   margin-bottom: 20px;
 }
 
+/* Canonical gold CTA (previously defined twice — Home.css and Brands.css —
+   with conflicting hover states; lazy-chunk CSS leaking across routes made
+   the winner depend on navigation order). Defined once, here. */
+.gold-btn {
+  position: relative;
+  overflow: hidden;
+  display: inline-block;
+  padding: 14px 30px;
+  background: linear-gradient(100deg, #d5ae65, #f4d58e, #cba45b);
+  color: #071426;
+  border: 1px solid var(--rl-gold-bright);
+  text-decoration: none;
+  font-family: "Poppins", sans-serif;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  border-radius: var(--radius-pill);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.45), 0 8px 22px rgba(217, 182, 110, 0.18);
+  transition: transform 0.35s ease, box-shadow 0.35s ease, background 0.35s ease, color 0.35s ease;
+}
+/* Glass sheen sweep on hover */
+.gold-btn::after {
+  content: "";
+  position: absolute;
+  top: -60%;
+  left: -80%;
+  width: 45%;
+  height: 220%;
+  background: linear-gradient(100deg, transparent, rgba(255, 255, 255, 0.55), transparent);
+  transform: rotate(18deg);
+  transition: left 0.6s ease;
+  pointer-events: none;
+}
+.gold-btn:hover::after { left: 130%; }
+.gold-btn:hover {
+  background: #ffffff;
+  color: #071426;
+  border-color: #ffffff;
+  transform: translateY(-3px);
+  box-shadow: 0 8px 25px rgba(231, 199, 121, 0.25);
+}
+@media (prefers-reduced-motion: reduce) {
+  .gold-btn, .gold-btn::after { transition: none; }
+  .gold-btn:hover { transform: none; }
+}
+
 /* ================= PRODUCTS PAGE STYLES ================= */
 .products-bg {
   position: relative;

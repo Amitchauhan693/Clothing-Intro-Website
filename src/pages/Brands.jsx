@@ -23,7 +23,9 @@ function Brands() {
   // BRAND COLLECTION
   if (activeBrand) {
 
-    // Each brand has exactly 8 products, defined in brandsData.js.
+    // Products come from the central catalog (brandsData.js derives them
+    // from productsData.js): 8 categories per brand, except RARE LUXE,
+    // which has photos for 3 categories only.
     const brandProducts = activeBrand.products;
 
     // Show only available categories

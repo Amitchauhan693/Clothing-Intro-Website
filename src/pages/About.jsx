@@ -15,7 +15,7 @@ function About() {
             <Reveal className="about-photo-box">
               <img
                 className="about-image"
-                src="https://images.unsplash.com/photo-1441986300917-64674bd600d8?auto=format&fit=crop&w=1400&q=70"
+                src="/images/about-boutique.jpg"
                 alt="Inside a premium fashion boutique curated by RARE LUXE"
                 width="1400"
                 height="900"

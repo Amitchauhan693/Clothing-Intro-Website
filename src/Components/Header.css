@@ -14,10 +14,16 @@
   left: 0;
   z-index: 1000;
 
-  background: #fff;
-  color: #071426;
+  /* Liquid glass navy (was flat white — inconsistent with the midnight
+     theme on inner pages). Semi-opaque so text stays readable. */
+  background: rgba(6, 20, 38, 0.88);
+  color: #f4e9ce;
+  -webkit-backdrop-filter: blur(18px) saturate(150%);
+  backdrop-filter: blur(18px) saturate(150%);
+  border-bottom: 1px solid rgba(231, 199, 121, 0.35);
+  box-shadow: 0 10px 32px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.1);
 
-  transition: all 0.4s ease;
+  transition: background-color 0.4s ease, color 0.4s ease, box-shadow 0.4s ease;
   box-sizing: border-box;
 }
 
@@ -38,9 +44,12 @@
 @media (hover: hover) and (pointer: fine) {
 
   .luxury-header.header-home:hover {
-    background: #fff;
-    color: #071426;
-    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+    background: rgba(6, 20, 38, 0.88);
+    color: #f4e9ce;
+    -webkit-backdrop-filter: blur(18px) saturate(150%);
+    backdrop-filter: blur(18px) saturate(150%);
+    border-bottom: 1px solid rgba(231, 199, 121, 0.35);
+    box-shadow: 0 10px 32px rgba(0, 0, 0, 0.35);
   }
 
 }
@@ -156,8 +165,15 @@
   height: 100vh;
   height: 100dvh;
 
-  background: #071426;
-  color: #fff;
+  /* Liquid glass sidebar: mostly opaque navy so links stay readable */
+  background:
+    radial-gradient(circle at 15% 8%, rgba(36, 70, 105, 0.35), transparent 45%),
+    linear-gradient(160deg, rgba(10, 29, 52, 0.92), rgba(4, 13, 25, 0.94));
+  color: #f4e9ce;
+  border-right: 1px solid rgba(231, 199, 121, 0.35);
+  -webkit-backdrop-filter: blur(18px) saturate(150%);
+  backdrop-filter: blur(18px) saturate(150%);
+  box-shadow: 18px 0 45px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.1);
 
   z-index: 2002;
 
@@ -166,7 +182,7 @@
 
   overflow-y: auto;
 
-  transition: 0.4s ease;
+  transition: left 0.4s cubic-bezier(0.22, 0.9, 0.28, 1);
 }
 
 .luxury-sidebar.sidebar-open {
@@ -800,14 +816,6 @@
   padding: 24px 24px 20px;
 }
 
-.lv-search-brand {
-  font-family: 'Cinzel', serif;
-  font-size: 26px;
-  font-weight: 700;
-  letter-spacing: 4px;
-  color: #e7c779;
-}
-
 .lv-search-close {
   position: absolute;
   right: 28px;
@@ -1082,11 +1090,6 @@
 }
 
 @media (max-width: 600px) {
-  .lv-search-brand {
-    font-size: 20px;
-    letter-spacing: 2px;
-  }
-
   .lv-search-close {
     right: 14px;
   }

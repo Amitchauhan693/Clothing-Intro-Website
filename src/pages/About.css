@@ -1,10 +1,11 @@
 .about-section {
-  background-image:
-    linear-gradient(rgba(10, 10, 10, 0.76), rgba(10, 10, 10, 0.76)),
-    url("https://images.unsplash.com/photo-1441986300917-64674bd600d8?auto=format&fit=crop&w=1400&q=70");
-  background-size: cover;
-  background-position: center;
-  background-repeat: no-repeat;
+  /* The boutique photo is shown once, as the <img> in About.jsx
+     (self-hosted at /images/about-boutique.jpg). The section background is
+     a plain navy gradient — previously the same remote Unsplash URL was
+     loaded again as a CSS background. */
+  background:
+    radial-gradient(ellipse at 50% 30%, rgba(28, 56, 88, 0.5), transparent 65%),
+    linear-gradient(150deg, #061426, #030b16);
   color: #ffffff;
   padding: 4.5rem 0;
 }

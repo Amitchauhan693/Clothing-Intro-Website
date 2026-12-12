@@ -72,13 +72,7 @@
   text-shadow: 0 2px 18px rgba(3, 11, 22, 0.55);
 }
 
-.gold-text {
-  color: var(--luxury-gold);
-  letter-spacing: 5px;
-  font-size: 12px;
-  font-weight: 700;
-  margin-bottom: 20px;
-}
+/* .gold-text is defined canonically in App.css */
 
 .hero-content h1 {
   font-family: "Cinzel", Georgia, serif;
@@ -101,48 +95,9 @@
 }
 
 /* ========================================
-   GOLD BUTTON
-======================================== */
-
-.gold-btn {
-  position: relative;
-  overflow: hidden;
-  display: inline-block;
-  padding: 14px 30px;
-  background: linear-gradient(100deg, #d5ae65, #f4d58e, #cba45b);
-  color: #071426;
-  border: 1px solid var(--luxury-gold);
-  text-decoration: none;
-  font-family: "Poppins", sans-serif;
-  font-size: 12px;
-  font-weight: 700;
-  letter-spacing: 1.5px;
-  border-radius: 30px;
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.45), 0 8px 22px rgba(217, 182, 110, 0.18);
-  transition: transform 0.35s ease, box-shadow 0.35s ease, background 0.35s ease, color 0.35s ease;
-}
-/* Glass sheen sweep on hover */
-.gold-btn::after {
-  content: "";
-  position: absolute;
-  top: -60%;
-  left: -80%;
-  width: 45%;
-  height: 220%;
-  background: linear-gradient(100deg, transparent, rgba(255, 255, 255, 0.55), transparent);
-  transform: rotate(18deg);
-  transition: left 0.6s ease;
-  pointer-events: none;
-}
-.gold-btn:hover::after { left: 130%; }
-
-.gold-btn:hover {
-  background: white;
-  color: #071426;
-  border-color: white;
-  transform: translateY(-3px);
-  box-shadow: 0 8px 25px rgba(231, 199, 121, 0.25);
-}
+   GOLD BUTTON — canonical definition lives in App.css (.gold-btn).
+   Only the hero-specific flat-gold override remains here.
+   ======================================== */
 
 .hero-section .gold-btn {
   background: #e7c779;
@@ -157,12 +112,8 @@
 }
 
 /* ========================================
-   SHARED SECTIONS
-======================================== */
-
-.section-padding {
-  padding: 90px 0;
-}
+   SHARED SECTIONS (.section-padding / .section-title live in App.css)
+   ======================================== */
 
 .luxury-intro,
 .featured-section {
@@ -174,12 +125,7 @@
   );
 }
 
-.section-title {
-  font-family: "Cinzel", Georgia, serif;
-  color: var(--luxury-gold);
-  font-size: clamp(32px, 5vw, 55px);
-  margin-bottom: 22px;
-}
+/* .section-title is defined canonically in App.css */
 
 .section-description {
   max-width: 750px;
