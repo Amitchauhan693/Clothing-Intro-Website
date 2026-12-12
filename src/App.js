@@ -4,6 +4,7 @@ import {
   Routes,
   Route,
   useLocation,
+  useNavigate,
 } from "react-router-dom";
 
 import Header from "./Components/Header";
@@ -74,6 +75,19 @@ function RouteEffects() {
   return null;
 }
 
+// The main branch exposed a /login route that opened a modal. The
+// optimized UI folds login into the header drawer instead, so /login
+// redirects home and opens that drawer — the route keeps working
+// without requiring any (placeholder) OAuth credentials.
+function LoginRedirect() {
+  const navigate = useNavigate();
+  useEffect(() => {
+    navigate("/", { replace: true });
+    window.dispatchEvent(new Event("rareluxe-open-login"));
+  }, [navigate]);
+  return null;
+}
+
 function PageShell() {
   const { pathname } = useLocation();
   return (
@@ -94,6 +108,7 @@ function PageShell() {
           <Route path="/faqs" element={<FAQs />} />
           <Route path="/contact" element={<Contact />} />
           <Route path="/wishlist" element={<Wishlist />} />
+          <Route path="/login" element={<LoginRedirect />} />
           <Route path="*" element={<NotFound />} />
         </Routes>
       </Suspense>
