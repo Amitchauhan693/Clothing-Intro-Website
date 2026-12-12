@@ -705,3 +705,56 @@
   }
 
 }
+/* 1. Main footer container ka top/bottom padding kam karein */
+.footer,
+.luxury-footer,
+footer {
+  padding-top: 20px !important;
+  padding-bottom: 16px !important;
+}
+
+/* 2. Top curved wave / medallion wala area compact karein */
+.footer-top-wave,
+.footer-wave {
+  height: 45px; /* Pehle se kam */
+}
+
+/* 3. Beech wala 4-column section (Logo, Explore, Support, Follow Us) */
+.footer-main,
+.footer-grid,
+.footer-content {
+  padding: 24px 40px 20px !important; /* Top/Bottom space kam */
+  gap: 24px !important;
+}
+
+/* 4. Left side brand description aur divider ka gap kam karein */
+.footer-brand p,
+.footer-desc {
+  margin: 6px 0 !important;
+  font-size: 13px;
+  line-height: 1.4;
+}
+
+/* 5. Explore & Support links ke beech ka gap kam karein */
+.footer-links li,
+.footer-col li {
+  margin-bottom: 8px !important; /* Pehle ~16px lag raha hai */
+}
+
+.footer-col h3,
+.footer-col h4 {
+  margin-bottom: 12px !important;
+}
+
+/* 6. Neeche wala info bar (Curated Fashion / Working Hours / Contact Us) */
+.footer-bottom-info,
+.footer-features,
+.footer-highlights {
+  padding: 14px 40px !important;
+  margin-top: 10px !important;
+}
+
+.footer-copyright,
+.footer-bottom {
+  padding: 10px 20px !important;
+}

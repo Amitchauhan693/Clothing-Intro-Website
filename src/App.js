@@ -1,4 +1,4 @@
-import React, { useEffect } from "react";
+import React, { useEffect, useState } from "react";
 import {
   BrowserRouter as Router,
   Routes,
@@ -8,6 +8,7 @@ import {
 
 import Header from "./Components/Header";
 import Footer from "./Components/Footer";
+import LoginModal from "./Components/LoginModal"; // <-- Make sure path matches where you save LoginModal.jsx
 
 import Home from "./pages/Home";
 import Gallery from "./pages/Gallery";
@@ -31,10 +32,17 @@ function ScrollToTop() {
 }
 
 function App() {
+  const [showLogin, setShowLogin] = useState(false);
+
   return (
     <Router>
       <ScrollToTop />
-      <Header />
+
+      {/* Pass onOpenLogin prop so Header's Account/Login button can open the popup */}
+      <Header onOpenLogin={() => setShowLogin(true)} />
+
+      {/* Login Modal Popup */}
+      {showLogin && <LoginModal onClose={() => setShowLogin(false)} />}
 
       <main>
         <Routes>
@@ -46,6 +54,10 @@ function App() {
           <Route path="/faqs" element={<FAQs />} />
           <Route path="/contact" element={<Contact />} />
           <Route path="/wishlist" element={<Wishlist />} />
+          <Route
+            path="/login"
+            element={<LoginModal onClose={() => window.history.back()} />}
+          />
           <Route path="*" element={<Home />} />
         </Routes>
       </main>
