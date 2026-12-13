@@ -20,7 +20,7 @@ const FAQs = lazy(() => import("./pages/FAQs"));
 const Contact = lazy(() => import("./pages/Contact"));
 const Wishlist = lazy(() => import("./pages/Wishlist"));
 const NotFound = lazy(() => import("./pages/NotFound"));
-
+const ProductDetail = lazy(() => import("./pages/ProductDetail"));
 const PAGE_META = {
   "/": [
     "RARE LUXE | Luxury Fashion Collections",
@@ -110,6 +110,7 @@ function PageShell() {
           <Route path="/wishlist" element={<Wishlist />} />
           <Route path="/login" element={<LoginRedirect />} />
           <Route path="*" element={<NotFound />} />
+          <Route path="/products/:id" element={<ProductDetail />} />
         </Routes>
       </Suspense>
     </div>

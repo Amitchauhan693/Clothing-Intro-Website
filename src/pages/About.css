@@ -1,21 +1,43 @@
+/* =================================
+   RARE LUXE - ABOUT SECTION
+================================= */
+
 .about-section {
-  /* The boutique photo is shown once, as the <img> in About.jsx
-     (self-hosted at /images/about-boutique.jpg). The section background is
-     a plain navy gradient — previously the same remote Unsplash URL was
-     loaded again as a CSS background. */
+  position: relative;
+  isolation: isolate;
+
   background:
-    radial-gradient(ellipse at 50% 30%, rgba(28, 56, 88, 0.5), transparent 65%),
-    linear-gradient(150deg, #061426, #030b16);
+    linear-gradient(
+      rgba(3, 11, 22, 0.62),
+      rgba(3, 11, 22, 0.62)
+    ),
+    url("../../public/images/about-boutique.jpg");
+
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+
   color: #ffffff;
   padding: 4.5rem 0;
 }
 
-/* Left side balanced width & height photo box */
+/* MAIN CONTAINER */
+
+.about-section > .container {
+  position: relative;
+  z-index: 1;
+}
+
+/* =================================
+   LEFT SIDE PHOTO BOX
+================================= */
+
 .about-photo-box {
   width: 100%;
   height: 460px;
   border-radius: 18px;
   overflow: hidden;
+
   border: 1.5px solid rgba(255, 255, 255, 0.24);
   box-shadow: 0 16px 38px rgba(0, 0, 0, 0.52);
 }
@@ -28,63 +50,105 @@
   display: block;
 }
 
-/* OUR STORY — liquid-glass panel */
+/* =================================
+   OUR STORY - WITHOUT CARD
+================================= */
+
 .about-story-plain {
   padding: 26px 24px;
-  border-radius: 18px;
-  background: linear-gradient(150deg, rgba(13, 30, 52, 0.78), rgba(6, 20, 38, 0.88));
-  border: 1px solid rgba(231, 199, 121, 0.35);
-  -webkit-backdrop-filter: blur(16px) saturate(150%);
-  backdrop-filter: blur(16px) saturate(150%);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12), 0 16px 40px rgba(0, 0, 0, 0.35);
+
+  background: transparent !important;
+  border: none !important;
+  border-radius: 0;
+
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+
+  box-shadow: none !important;
 }
+
+/* OUR STORY BADGE */
 
 .story-badge {
   display: inline-block;
   padding: 0.3rem 0.8rem;
   border-radius: 999px;
+
   font-size: 0.78rem;
   letter-spacing: 1.4px;
   font-weight: 600;
+
+  color: #d4af62;
   border: 1px solid rgba(212, 175, 55, 0.55);
   background: rgba(212, 175, 55, 0.14);
 }
+
+/* ABOUT HEADING */
 
 .about-heading {
   font-size: clamp(1.55rem, 2.2vw, 2.05rem);
   font-weight: 700;
   letter-spacing: 0.6px;
+
+  color: #e7c779;
+  text-shadow: 0 3px 12px rgba(0, 0, 0, 0.65);
 }
+
+/* TEXT CONTENT */
 
 .about-story-plain p,
 .mv-plain p {
-  color: rgba(255, 255, 255, 0.92);
-  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.55);
+  color: #ffffff;
+  line-height: 1.75;
+
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.85);
 }
 
-/* Mission & Vision — liquid-glass panels */
+/* =================================
+   MISSION & VISION - WITHOUT CARDS
+================================= */
+
 .mv-plain {
   padding: 26px 24px;
   height: 100%;
-  border-radius: 18px;
-  background: linear-gradient(150deg, rgba(13, 30, 52, 0.72), rgba(6, 20, 38, 0.86));
-  border: 1px solid rgba(231, 199, 121, 0.32);
-  -webkit-backdrop-filter: blur(16px) saturate(150%);
-  backdrop-filter: blur(16px) saturate(150%);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12), 0 16px 40px rgba(0, 0, 0, 0.32);
+
+  background: transparent !important;
+  border: none !important;
+  border-radius: 0;
+
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+
+  box-shadow: none !important;
 }
+
+.mv-plain .gold-heading {
+  color: #e7c779;
+  text-shadow: 0 3px 12px rgba(0, 0, 0, 0.65);
+}
+
+/* GOLDEN DIVIDER */
 
 .mv-divider {
   width: 48px;
   height: 3px;
   border-radius: 999px;
-  background: linear-gradient(90deg, #d4af37, rgba(212, 175, 55, 0.2));
+
+  background: linear-gradient(
+    90deg,
+    #d4af37,
+    rgba(212, 175, 55, 0.2)
+  );
+
   margin-bottom: 0.85rem;
 }
+
+/* MISSION & VISION POINTS */
 
 .mv-points {
   list-style: none;
   padding-left: 0;
+
   display: flex;
   flex-direction: column;
   gap: 0.55rem;
@@ -93,9 +157,12 @@
 .mv-points li {
   position: relative;
   padding-left: 1.15rem;
+
   font-size: 0.94rem;
-  color: rgba(255, 255, 255, 0.92);
-  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.5);
+  line-height: 1.7;
+  color: #ffffff;
+
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.85);
 }
 
 .mv-points li::before {
@@ -103,15 +170,33 @@
   position: absolute;
   left: 0;
   top: 0;
+
   color: #d4af37;
   font-weight: bold;
 }
+
+/* =================================
+   TABLET RESPONSIVE
+================================= */
 
 @media (max-width: 991px) {
   .about-photo-box {
     height: 360px;
   }
+
+  .about-story-plain,
+  .mv-plain {
+    padding: 15px 10px;
+  }
+
+  .about-section {
+    background-position: center;
+  }
 }
+
+/* =================================
+   MOBILE RESPONSIVE
+================================= */
 
 @media (max-width: 576px) {
   .about-section {
@@ -120,5 +205,21 @@
 
   .about-photo-box {
     height: 290px;
+    border-radius: 14px;
+  }
+
+  .about-story-plain,
+  .mv-plain {
+    padding: 12px 5px;
+  }
+
+  .about-heading {
+    font-size: 1.65rem;
+  }
+
+  .about-story-plain p,
+  .mv-plain p,
+  .mv-points li {
+    font-size: 0.9rem;
   }
 }

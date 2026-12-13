@@ -55,7 +55,7 @@ function Home() {
   return (
     <>
       {/* HERO SECTION */}
-      <section className="hero-section">
+      <section className="hero-section" data-rl-hero>
         <video
           className="hero-video-bg"
           autoPlay={!reduceMotion}

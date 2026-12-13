@@ -1,14 +1,13 @@
 import React, { memo, useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { readWishlist, writeWishlist, readCart, writeCart, toggleId } from "../utils/store";
+import { VIEWS as ANGLE_VIEWS } from "../data/productsData";
 import "./ProductViewer.css";
 
-const ANGLE_VIEWS = [
-  { key: "front", label: "Front" },
-  { key: "back", label: "Back" },
-  { key: "right", label: "Right" },
-  { key: "left", label: "Left" },
-];
+// Catalog pieces carry a default size/colour, so they get a variant key;
+// legacy/unknown pieces without variants keep the plain product id.
+const variantKeyFor = (product, itemId, size, color) =>
+  product.sizes || product.colors ? `${itemId}|${size}|${color}` : itemId;
 
 const placeholder = (name, angle) =>
   "data:image/svg+xml;utf8," +
@@ -61,23 +60,37 @@ function ProductViewerInner({ product = {} }) {
   const handleAddToCart = (e) => {
     e.stopPropagation();
     const cart = readCart();
-    const existing = cart.find((item) => item.id === itemId);
+    // Default variant from the card; the details page can add other
+    // size/colour combinations as separate bag lines. Legacy bag items
+    // (saved before variants existed) have no variantKey and still match
+    // by id via the `(item.variantKey || item.id)` fallback.
+    const size = product.sizes?.[0] || "";
+    const color = product.colors?.[0] || "";
+    const variantKey = variantKeyFor(product, itemId, size, color);
+    const existing = cart.find(
+      (item) => (item.variantKey || item.id) === variantKey
+    );
     let nextCart;
 
     if (existing) {
       nextCart = cart.map((item) =>
-        item.id === itemId ? { ...item, qty: item.qty + 1 } : item
+        (item.variantKey || item.id) === variantKey
+          ? { ...item, qty: (item.qty || 1) + 1 }
+          : item
       );
     } else {
       nextCart = [
         ...cart,
         {
           id: itemId,
+          variantKey,
           brand: product.brand || "RARE LUXE",
           category: product.category || productName,
           name: productName,
           price: typeof product.price === "number" ? product.price : 2999,
           image: product.images?.front || product.image || "",
+          size,
+          color,
           qty: 1,
         },
       ];

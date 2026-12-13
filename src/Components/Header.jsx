@@ -1,6 +1,6 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { Link, NavLink, useLocation, useNavigate } from 'react-router-dom';
-import './Header.css';
+import '../Components/Header.css';
 import { PRODUCTS, MUST_HAVE_IDS, ICONIC_IDS, getProductById } from '../data/productsData';
 import { readWishlist, writeWishlist, readCart, writeCart, fallbackImg } from '../utils/store';
 
@@ -42,6 +42,7 @@ function Header() {
   const [authNotice, setAuthNotice] = useState('');
   const [cartNotice, setCartNotice] = useState('');
 
+  const headerRef = useRef(null);
   const searchInputRef = useRef(null);
   const location = useLocation();
   const navigate = useNavigate();
@@ -57,13 +58,103 @@ function Header() {
     ['Contact', '/contact'],
   ];
 
-  // Scroll effect
+  // White only when the hero has passed the fixed header, not on the first scroll.
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 20);
-    onScroll();
-    window.addEventListener('scroll', onScroll, { passive: true });
-    return () => window.removeEventListener('scroll', onScroll);
-  }, [location.pathname]);
+    const header = headerRef.current;
+    if (!header) return;
+    setScrolled(false);
+    if (!isHome) return;
+
+    const excluded = 'header, .luxury-sidebar, .login-drawer, .lv-search-overlay, footer';
+    let hero = null;
+    let frame = 0;
+    let followUntil = 0;
+    let resizeObserver;
+
+    const visible = (element) => {
+      const rect = element.getBoundingClientRect();
+      return rect.width > 0 && rect.height > 0 && getComputedStyle(element).visibility !== 'hidden';
+    };
+
+    const findHero = () => {
+      // Explicit marker on the OUTER hero section is the most reliable choice.
+      const marked = document.querySelector('[data-rl-hero]');
+      if (marked) return marked;
+      const videos = Array.from(document.querySelectorAll('#root video, main video, video'))
+        .filter((video) => !video.closest(excluded) && visible(video));
+      for (const video of videos) {
+        const wrapper = video.closest('section, [class~="hero"], [class~="hero-section"], [class~="home-hero"], [id="hero"]');
+        if (wrapper) return wrapper;
+        // Covers other names such as luxe-hero or hero-container.
+        let candidate = null;
+        for (let el = video.parentElement; el && el !== document.body; el = el.parentElement) {
+          if (el.matches('main, #root, [role="main"]')) break;
+          if (typeof el.className === 'string' && /hero/i.test(el.className) && visible(el)) candidate = el;
+        }
+        if (candidate) return candidate;
+        if (video.parentElement) return video.parentElement;
+      }
+      return Array.from(document.querySelectorAll('section.hero, section.hero-section, section.home-hero, #hero, section[class*="hero" i], .hero, .home-hero'))
+        .find((el) => !el.closest(excluded) && visible(el)) || null;
+    };
+
+    const updateHeader = () => {
+      const nextHero = findHero();
+      if (nextHero !== hero) {
+        if (hero) resizeObserver?.unobserve(hero);
+        hero = nextHero;
+        if (hero) resizeObserver?.observe(hero);
+      }
+      if (hero) {
+        const rect = hero.getBoundingClientRect();
+        // Switch to white when the next section reaches the header's lower edge.
+        // Reverses automatically when scrolling back into the hero.
+        setScrolled(rect.top < header.getBoundingClientRect().top &&
+          rect.bottom <= header.getBoundingClientRect().bottom + 1);
+      } else {
+        // Fallback for an unmarked full-screen hero. Add data-rl-hero for exact sizing.
+        const top = window.scrollY || document.scrollingElement?.scrollTop || 0;
+        setScrolled(top >= Math.max(1, window.innerHeight - header.offsetHeight));
+      }
+    };
+
+    const follow = () => {
+      updateHeader();
+      frame = performance.now() < followUntil ? requestAnimationFrame(follow) : 0;
+    };
+    const scheduleUpdate = () => {
+      followUntil = performance.now() + 450;
+      if (!frame) frame = requestAnimationFrame(follow);
+    };
+    const onScroll = (event) => {
+      if (event.target instanceof Element && event.target.closest(excluded)) return;
+      updateHeader();
+      scheduleUpdate();
+    };
+
+    if (typeof ResizeObserver !== 'undefined') {
+      resizeObserver = new ResizeObserver(scheduleUpdate);
+      resizeObserver.observe(header);
+    }
+    const observer = new MutationObserver(scheduleUpdate);
+    observer.observe(document.getElementById('root') || document.body, { childList: true, subtree: true });
+    window.addEventListener('scroll', onScroll, { capture: true, passive: true });
+    window.addEventListener('resize', scheduleUpdate);
+    window.addEventListener('wheel', scheduleUpdate, { passive: true });
+    window.addEventListener('touchmove', scheduleUpdate, { passive: true });
+    updateHeader();
+    scheduleUpdate();
+
+    return () => {
+      observer.disconnect();
+      resizeObserver?.disconnect();
+      window.removeEventListener('scroll', onScroll, true);
+      window.removeEventListener('resize', scheduleUpdate);
+      window.removeEventListener('wheel', scheduleUpdate);
+      window.removeEventListener('touchmove', scheduleUpdate);
+      if (frame) cancelAnimationFrame(frame);
+    };
+  }, [isHome, location.pathname]);
 
   // Page badalte hi sab band
   useEffect(() => {
@@ -242,6 +333,8 @@ function Header() {
   return (
     <>
       <header
+        id="rare-luxe-header"
+        ref={headerRef}
         className={`luxury-header ${isHome ? 'header-home' : ''} ${
           scrolled ? 'header-scrolled' : ''
         } ${searchOpen ? 'header-search-open' : ''}`}
@@ -260,7 +353,9 @@ function Header() {
             }}
             aria-label="Open menu"
           >
-            <span className="menu-icon">☰</span>
+            <svg className="menu-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" aria-hidden="true">
+              <path d="M4 6h16M4 12h16M4 18h16" />
+            </svg>
             <span>Menu</span>
           </button>
 
@@ -275,7 +370,10 @@ function Header() {
             }}
             aria-label="Search"
           >
-            <span className="search-icon">⌕</span>
+            <svg className="search-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" aria-hidden="true">
+              <circle cx="10.5" cy="10.5" r="6.5" />
+              <path d="m15.5 15.5 5 5" />
+            </svg>
             <span>Search</span>
           </button>
         </div>
@@ -292,7 +390,9 @@ function Header() {
           </Link>
 
           <Link to="/wishlist" className="header-item header-icon" aria-label="Wishlist">
-            ♡
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+              <path d="M20.8 8.6c0 4.2-8.8 10.4-8.8 10.4S3.2 12.8 3.2 8.6a4.7 4.7 0 0 1 8.8-2.3 4.7 4.7 0 0 1 8.8 2.3Z" />
+            </svg>
             {wishlistIds.length > 0 && <span className="header-badge">{wishlistIds.length}</span>}
           </Link>
 
@@ -328,7 +428,10 @@ function Header() {
               setLoginOpen(true);
             }}
           >
-            ♙
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+              <circle cx="12" cy="7.5" r="3.5" />
+              <path d="M4.5 21v-1a7.5 7.5 0 0 1 15 0v1Z" />
+            </svg>
           </button>
         </div>
 

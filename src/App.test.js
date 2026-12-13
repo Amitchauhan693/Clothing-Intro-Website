@@ -15,7 +15,7 @@ test('catalog is consistent: unique ids, four angles, valid brands', () => {
   expect(new Set(ids).size).toBe(ids.length);
   // 5 brands x 8 categories + RARE LUXE x 3 (only polo/sweatshirt/t-shirt
   // have real photos on disk; see BRAND_CATEGORIES in productsData.js).
-  expect(ALL_PRODUCTS).toHaveLength(43);
+  expect(ALL_PRODUCTS).toHaveLength(48);
   for (const p of ALL_PRODUCTS) {
     expect(p.images.front).toContain('/products/');
     expect(p.images.back).toContain('/back.jpg');
@@ -24,6 +24,6 @@ test('catalog is consistent: unique ids, four angles, valid brands', () => {
     expect(p.price).toBeGreaterThan(0);
   }
   expect(getProductById('gucci-jacket')?.brand).toBe('GUCCI');
-  expect(FEATURED_PRODUCTS).toHaveLength(4);
+  expect(FEATURED_PRODUCTS).toHaveLength(6);
   for (const p of FEATURED_PRODUCTS) expect(getProductById(p.id)).toBe(p);
 });

@@ -14,14 +14,13 @@
   left: 0;
   z-index: 1000;
 
-  /* Liquid glass navy (was flat white — inconsistent with the midnight
-     theme on inner pages). Semi-opaque so text stays readable. */
-  background: rgba(6, 20, 38, 0.88);
-  color: #f4e9ce;
-  -webkit-backdrop-filter: blur(18px) saturate(150%);
-  backdrop-filter: blur(18px) saturate(150%);
-  border-bottom: 1px solid rgba(231, 199, 121, 0.35);
-  box-shadow: 0 10px 32px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+  /* White navigation on all inner pages. */
+  background: #ffffff;
+  color: #191919;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  border-bottom: 1px solid #e8e8e8;
+  box-shadow: none;
 
   transition: background-color 0.4s ease, color 0.4s ease, box-shadow 0.4s ease;
   box-sizing: border-box;
@@ -37,21 +36,6 @@
 
   background: transparent;
   color: #fff;
-}
-
-/* DESKTOP HOVER */
-
-@media (hover: hover) and (pointer: fine) {
-
-  .luxury-header.header-home:hover {
-    background: rgba(6, 20, 38, 0.88);
-    color: #f4e9ce;
-    -webkit-backdrop-filter: blur(18px) saturate(150%);
-    backdrop-filter: blur(18px) saturate(150%);
-    border-bottom: 1px solid rgba(231, 199, 121, 0.35);
-    box-shadow: 0 10px 32px rgba(0, 0, 0, 0.35);
-  }
-
 }
 
 /* LEFT AND RIGHT */
@@ -1115,4 +1099,121 @@
     transition: none;
   }
 
+}
+
+
+/* =========================================================
+   LV INSPIRED HEADER — scoped to the actual navigation only.
+   Home over hero: transparent. Hover or past hero: solid white.
+   Other pages: white at all times.
+   ========================================================= */
+#rare-luxe-header.luxury-header {
+  --rl-header-ink: #191919;
+  --rl-theme-gold: #d4af62;
+  background: #ffffff !important;
+  color: var(--rl-header-ink) !important;
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+  box-shadow: none !important;
+  border-bottom: 1px solid transparent !important;
+  position: sticky !important;
+  top: 0 !important;
+  transition: background-color 0.32s ease, color 0.32s ease,
+              border-color 0.32s ease;
+}
+
+#rare-luxe-header.luxury-header::before,
+#rare-luxe-header.luxury-header::after {
+  content: none !important;
+  display: none !important;
+}
+
+#rare-luxe-header.luxury-header.header-home {
+  position: fixed !important;
+  left: 0;
+  width: 100%;
+}
+
+/* While the hero is behind the header, let the video show through. */
+#rare-luxe-header.luxury-header.header-home:not(.header-scrolled) {
+  --rl-header-ink: #ffffff;
+  background: transparent !important;
+}
+
+/* White only after passing the hero section. */
+#rare-luxe-header.luxury-header.header-home.header-scrolled {
+  --rl-header-ink: #191919;
+  background: #ffffff !important;
+}
+
+/* Hover while over the hero. */
+@media (hover: hover) and (pointer: fine) {
+  #rare-luxe-header.luxury-header.header-home:not(.header-scrolled):hover {
+    --rl-header-ink: #191919;
+    background: #ffffff !important;
+  }
+}
+
+/* Keyboard navigation also reveals the white header. */
+#rare-luxe-header.luxury-header.header-home:not(.header-scrolled):has(:focus-visible),
+#rare-luxe-header.luxury-header.header-home.header-search-open {
+  --rl-header-ink: #191919;
+  background: #ffffff !important;
+}
+
+/* Use one inherited color per navigation item. */
+#rare-luxe-header.luxury-header .header-logo,
+#rare-luxe-header.luxury-header .header-left .header-item,
+#rare-luxe-header.luxury-header .header-right .header-item {
+  color: var(--rl-header-ink) !important;
+  transition: color 0.25s ease, text-shadow 0.25s ease;
+}
+
+#rare-luxe-header.luxury-header .header-item :is(svg, span:not(.header-badge), i) {
+  color: inherit !important;
+}
+
+#rare-luxe-header.luxury-header .header-item svg {
+  flex-shrink: 0;
+  stroke: currentColor !important;
+  transition: filter 0.25s ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  #rare-luxe-header.luxury-header .header-logo:hover,
+  #rare-luxe-header.luxury-header .header-left .header-item:hover,
+  #rare-luxe-header.luxury-header .header-right .header-item:hover {
+    color: var(--rl-theme-gold) !important;
+    text-shadow: 0 0 5px rgba(212, 175, 98, 0.35);
+  }
+
+  #rare-luxe-header.luxury-header .header-item:hover svg {
+    filter: drop-shadow(0 0 2px rgba(212, 175, 98, 0.4));
+  }
+}
+
+#rare-luxe-header.luxury-header .header-logo:focus-visible,
+#rare-luxe-header.luxury-header .header-item:focus-visible {
+  color: var(--rl-theme-gold) !important;
+}
+
+#rare-luxe-header.luxury-header .header-badge {
+  color: #111111 !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #rare-luxe-header.luxury-header,
+  #rare-luxe-header.luxury-header .header-logo,
+  #rare-luxe-header.luxury-header .header-item,
+  #rare-luxe-header.luxury-header .header-item svg {
+    transition: none !important;
+  }
+}
+
+/* Keep the requested Antique Gold on the logo's individual hover. */
+@media (hover: hover) and (pointer: fine) {
+  #rare-luxe-header.luxury-header .header-logo:hover {
+    color: #B8860B !important;
+    text-shadow: 0 0 5px rgba(184, 134, 11, 0.35);
+  }
 }
