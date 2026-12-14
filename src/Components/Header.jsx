@@ -277,97 +277,178 @@ function BagDrawer({ items, onClose }) {
 }
 
 /* ---------------- Account panel ---------------- */
-function AccountPanel({ user, onSignIn, onSignOut, onClose }) {
-  const [form, setForm] = useState({ name: "", email: "" });
-  const [error, setError] = useState("");
-  const firstFieldRef = useRef(null);
+function AccountBrandIcon({ brand }) {
+  if (brand === "google") {
+    return (
+      <svg width="23" height="23" viewBox="0 0 48 48" aria-hidden="true" focusable="false">
+        <path fill="#4285F4" d="M43.61 24.46c0-1.36-.12-2.66-.35-3.92H24v7.42h11a9.4 9.4 0 0 1-4.08 6.17v5.13h6.61c3.87-3.56 6.08-8.79 6.08-14.8Z" />
+        <path fill="#34A853" d="M24 44c5.51 0 10.13-1.83 13.51-4.74l-6.59-5.13c-1.83 1.23-4.17 1.96-6.92 1.96-5.32 0-9.83-3.59-11.44-8.41H5.74v5.3A20 20 0 0 0 24 44Z" />
+        <path fill="#FBBC05" d="M12.56 27.68a12 12 0 0 1 0-7.36v-5.3H5.74a20 20 0 0 0 0 17.96l6.82-5.3Z" />
+        <path fill="#EA4335" d="M24 11.91c3 0 5.69 1.03 7.81 3.05l5.86-5.86A19.22 19.22 0 0 0 24 4 20 20 0 0 0 5.74 15.02l6.82 5.3C14.17 15.5 18.68 11.91 24 11.91Z" />
+      </svg>
+    );
+  }
+  return (
+    <svg width="23" height="23" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false">
+      <path d="M17.05 12.54c-.02-2.03 1.66-3.02 1.74-3.07-.95-1.39-2.43-1.58-2.95-1.6-1.24-.13-2.44.74-3.07.74-.63 0-1.61-.73-2.65-.71-1.36.02-2.63.81-3.33 2.02-1.44 2.49-.37 6.15 1.02 8.17.69.99 1.5 2.1 2.57 2.06 1.04-.04 1.43-.67 2.69-.67 1.25 0 1.61.67 2.72.64 1.13-.02 1.83-1.01 2.51-2 .79-1.14 1.11-2.25 1.13-2.31-.03-.01-2.36-.9-2.38-3.27ZM15.1 6.56c.57-.69.96-1.64.85-2.6-.82.03-1.81.55-2.4 1.24-.53.61-1 1.58-.87 2.52.91.07 1.85-.46 2.42-1.16Z" />
+    </svg>
+  );
+}
+
+function AccountPanel({ user, onSignOut, onClose, closing }) {
+  const [showPassword, setShowPassword] = useState(false);
+  const [message, setMessage] = useState("");
+  const dialogRef = useRef(null);
+  const closeRef = useRef(null);
+  const passwordRef = useRef(null);
 
   useEffect(() => {
-    firstFieldRef.current?.focus();
+    const previousFocus = document.activeElement;
+    closeRef.current?.focus({ preventScroll: true });
+    return () => {
+      if (previousFocus instanceof HTMLElement && previousFocus.isConnected) {
+        previousFocus.focus({ preventScroll: true });
+      }
+    };
   }, []);
 
-  const set = (field) => (e) => setForm((f) => ({ ...f, [field]: e.target.value }));
+  const trapFocus = (event) => {
+    if (event.key !== "Tab") return;
+    const controls = dialogRef.current?.querySelectorAll(
+      'button:not([disabled]), a[href], input:not([disabled])'
+    );
+    if (!controls?.length) return;
+    const first = controls[0];
+    const last = controls[controls.length - 1];
+    if (event.shiftKey && document.activeElement === first) {
+      event.preventDefault();
+      last.focus();
+    } else if (!event.shiftKey && document.activeElement === last) {
+      event.preventDefault();
+      first.focus();
+    }
+  };
 
-  const submit = (e) => {
-    e.preventDefault();
-    const name = form.name.trim();
-    const email = form.email.trim();
-    if (!name) return setError("Please enter your name.");
-    if (!/^\S+@\S+\.\S+$/.test(email)) return setError("Please enter a valid email address.");
-    onSignIn({ name, email });
-    onClose();
+  // The existing store only saves local profile details, not authenticated
+  // accounts. These actions deliberately do not simulate successful sign-in
+  // or store passwords. Replace these handlers when real auth is connected.
+  const authUnavailable = (method) => {
+    setMessage(`${method} is not configured yet. No login details have been sent.`);
+  };
+
+  const submit = (event) => {
+    event.preventDefault();
+    if (passwordRef.current) passwordRef.current.value = "";
+    setShowPassword(false);
+    authUnavailable("Email and password sign-in");
   };
 
   return (
-    <div className="hdr-modal glass-panel" role="dialog" aria-modal="true" aria-label="Account">
-      <button type="button" className="hdr-close hdr-modal__close" onClick={onClose} aria-label="Close account panel">
-        <Icon name="close" />
-      </button>
-
-      {user ? (
-        <div className="hdr-profile">
-          <h2>Hi, {user.name}</h2>
-          <p className="hdr-muted">{user.email}</p>
-          <nav className="hdr-profile__nav" aria-label="Account">
-            <Link to="/wishlist" className="hdr-link" onClick={onClose}>
-              My Wishlist
-            </Link>
-            <Link to="/products" className="hdr-link" onClick={onClose}>
-              Continue Shopping
-            </Link>
-          </nav>
+    <aside
+      ref={dialogRef}
+      className={`hdr-account${closing ? " hdr-account--closing" : ""}`}
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="hdr-account-title"
+      onKeyDown={trapFocus}
+    >
+      <div className="hdr-account__inner">
+        <div className="hdr-account__head">
+          <h2 id="hdr-account-title">My Account</h2>
           <button
+            ref={closeRef}
             type="button"
-            className="hdr-primary"
-            onClick={() => {
-              onSignOut();
-              onClose();
-            }}
+            className="hdr-account__close"
+            onClick={onClose}
+            aria-label="Close account panel"
           >
-            Sign out
+            <Icon name="close" size={22} />
           </button>
         </div>
-      ) : (
-        <>
-          <h2 className="hdr-modal__title">Welcome to RARE LUXE</h2>
-          <form className="hdr-form" onSubmit={submit} noValidate>
-            <label>
-              Name
-              <input
-                ref={firstFieldRef}
-                type="text"
-                value={form.name}
-                onChange={set("name")}
-                autoComplete="name"
-                required
-              />
-            </label>
-            <label>
-              Email
-              <input
-                type="email"
-                value={form.email}
-                onChange={set("email")}
-                autoComplete="email"
-                required
-              />
-            </label>
-            {error && (
-              <p className="hdr-error" role="alert">
-                {error}
-              </p>
-            )}
-            <button type="submit" className="hdr-primary">
-              Save Details
+
+        {user ? (
+          <div className="hdr-profile">
+            <h2>Hi, {user.name}</h2>
+            <p className="hdr-muted">{user.email}</p>
+            <nav className="hdr-profile__nav" aria-label="Account">
+              <Link to="/wishlist" className="hdr-link" onClick={onClose}>My Wishlist</Link>
+              <Link to="/products" className="hdr-link" onClick={onClose}>Continue Shopping</Link>
+            </nav>
+            <button
+              type="button"
+              className="hdr-account__submit"
+              onClick={() => { onSignOut(); onClose(); }}
+            >
+              Sign out
             </button>
-          </form>
-          <p className="hdr-notice" role="note">
-            Saved on this device only — there is no account backend and no password is stored.
-            Purchases are completed with the brands’ official retailers.
-          </p>
-        </>
-      )}
-    </div>
+          </div>
+        ) : (
+          <>
+            <h3 className="hdr-account__subtitle">I already have an account</h3>
+            <div className="hdr-account__socials">
+              <button type="button" className="hdr-account__social" onClick={() => authUnavailable("Google sign-in")}>
+                <AccountBrandIcon brand="google" />
+                <span>Sign in with Google</span>
+              </button>
+              <button type="button" className="hdr-account__social" onClick={() => authUnavailable("Apple sign-in")}>
+                <AccountBrandIcon brand="apple" />
+                <span>Sign in with Apple</span>
+              </button>
+            </div>
+
+            <div className="hdr-account__divider"><span>OR</span></div>
+
+            <form className="hdr-account__form" onSubmit={submit}>
+              <p className="hdr-account__required">Required Fields*</p>
+              <div className="hdr-account__field">
+                <label htmlFor="hdr-account-email">Login*</label>
+                <input id="hdr-account-email" type="email" autoComplete="username" required />
+              </div>
+
+              <div className="hdr-account__field hdr-account__field--password">
+                <label htmlFor="hdr-account-password">Password*</label>
+                <div className="hdr-account__password">
+                  <input
+                    ref={passwordRef}
+                    id="hdr-account-password"
+                    type={showPassword ? "text" : "password"}
+                    autoComplete="current-password"
+                    required
+                  />
+                  <button
+                    type="button"
+                    className="hdr-account__eye"
+                    onClick={() => setShowPassword((visible) => !visible)}
+                    aria-label={showPassword ? "Hide password" : "Show password"}
+                    aria-pressed={showPassword}
+                  >
+                    <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                      {showPassword ? (
+                        <><path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6-10-6-10-6Z" /><circle cx="12" cy="12" r="3" /></>
+                      ) : (
+                        <><path d="m3 3 18 18M10.6 6.1A10 10 0 0 1 12 6c6.5 0 10 6 10 6a13 13 0 0 1-3 3.4M6.2 7.5A15 15 0 0 0 2 12s3.5 6 10 6a11 11 0 0 0 4.1-.8M10 10a2.8 2.8 0 0 0 4 4" /></>
+                      )}
+                    </svg>
+                  </button>
+                </div>
+              </div>
+
+              <button type="button" className="hdr-account__link hdr-account__forgot" onClick={() => authUnavailable("Password recovery")}>
+                Forgot your password?
+              </button>
+              <p className="hdr-account__magic">
+                Or use a one-time login link to Sign In: {" "}
+                <button type="button" className="hdr-account__link" onClick={() => authUnavailable("One-time email login")}>
+                  Email me the link
+                </button>
+              </p>
+              <button type="submit" className="hdr-account__submit">Sign In</button>
+              {message && <p className="hdr-account__message" role="status">{message}</p>}
+            </form>
+          </>
+        )}
+      </div>
+    </aside>
   );
 }
 
@@ -377,14 +458,41 @@ export default function Header() {
   const isHome = location.pathname === "/";
   const [scrolled, setScrolled] = useState(false);
   const [panel, setPanel] = useState(null); // null | "search" | "bag" | "account"
+  const [accountClosing, setAccountClosing] = useState(false);
   const [searchQuery, setSearchQuery] = useState("");
   const [wishlistIds, setWishlistIds] = useState(() => readWishlist());
   const [cartItems, setCartItems] = useState(() => readCart());
   const [user, setUser] = useState(() => readUser());
   const prevPathname = useRef(location.pathname);
 
-  const closePanel = useCallback(() => setPanel(null), []);
-  const togglePanel = (name) => setPanel((p) => (p === name ? null : name));
+  const closePanel = useCallback(() => {
+    if (panel === "account" && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      setAccountClosing(true);
+    } else {
+      setPanel(null);
+    }
+  }, [panel]);
+
+  const togglePanel = (name) => {
+    if (panel === name) closePanel();
+    else {
+      setAccountClosing(false);
+      setPanel(name);
+    }
+  };
+
+  useEffect(() => {
+    if (!accountClosing) return undefined;
+    if (panel !== "account") {
+      setAccountClosing(false);
+      return undefined;
+    }
+    const timer = window.setTimeout(() => {
+      setPanel(null);
+      setAccountClosing(false);
+    }, 260);
+    return () => window.clearTimeout(timer);
+  }, [accountClosing, panel]);
 
   // Home: transparent over the hero, solid after scrolling a little.
   useEffect(() => {
@@ -421,7 +529,10 @@ export default function Header() {
 
   // Wishlist page "Sign In" button and the /login redirect open this panel.
   useEffect(() => {
-    const openAccount = () => setPanel("account");
+    const openAccount = () => {
+      setAccountClosing(false);
+      setPanel("account");
+    };
     window.addEventListener("rareluxe-open-login", openAccount);
     return () => window.removeEventListener("rareluxe-open-login", openAccount);
   }, []);
@@ -550,7 +661,7 @@ export default function Header() {
           searching so the search bar itself stays clickable. */}
       {panel && (
         <div
-          className={`hdr-overlay${searchOpen ? " hdr-overlay--search" : ""}`}
+          className={`hdr-overlay${searchOpen ? " hdr-overlay--search" : ""}${panel === "account" ? " hdr-overlay--account" : ""}${panel === "account" && accountClosing ? " hdr-overlay--account-closing" : ""}`}
           onClick={closePanel}
           aria-hidden="true"
         />
@@ -561,10 +672,7 @@ export default function Header() {
       {panel === "account" && (
         <AccountPanel
           user={user}
-          onSignIn={(details) => {
-            writeUser(details);
-            setUser(readUser());
-          }}
+          closing={accountClosing}
           onSignOut={() => {
             writeUser(null);
             setUser(null);
