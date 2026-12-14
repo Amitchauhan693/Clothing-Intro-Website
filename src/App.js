@@ -10,6 +10,7 @@ import {
 import Header from "./Components/Header";
 import Footer from "./Components/Footer";
 import Home from "./pages/Home";
+import { getProductById } from "./data/productsData";
 
 // Route-level code splitting: only the homepage ships in the first bundle.
 const Gallery = lazy(() => import("./pages/Gallery"));
@@ -64,12 +65,22 @@ function RouteEffects() {
   }, [pathname]);
 
   useEffect(() => {
+    let meta = PAGE_META[pathname];
+    if (!meta && pathname.startsWith("/products/")) {
+      // Product detail pages: title them after the piece, not "Not Found".
+      const product = getProductById(pathname.slice("/products/".length));
+      meta = product
+        ? [
+            `${product.name} | RARE LUXE`,
+            `${product.name} — ${product.category} from ${product.brand}, shown in front, back, right and left views at RARE LUXE.`,
+          ]
+        : undefined;
+    }
     const [title, description] =
-      PAGE_META[pathname] ||
-      ["Page Not Found | RARE LUXE", "This page could not be found at RARE LUXE."];
+      meta || ["Page Not Found | RARE LUXE", "This page could not be found at RARE LUXE."];
     document.title = title;
-    const meta = document.querySelector('meta[name="description"]');
-    if (meta) meta.setAttribute("content", description);
+    const metaEl = document.querySelector('meta[name="description"]');
+    if (metaEl) metaEl.setAttribute("content", description);
   }, [pathname]);
 
   return null;
@@ -109,8 +120,8 @@ function PageShell() {
           <Route path="/contact" element={<Contact />} />
           <Route path="/wishlist" element={<Wishlist />} />
           <Route path="/login" element={<LoginRedirect />} />
-          <Route path="*" element={<NotFound />} />
           <Route path="/products/:id" element={<ProductDetail />} />
+          <Route path="*" element={<NotFound />} />
         </Routes>
       </Suspense>
     </div>

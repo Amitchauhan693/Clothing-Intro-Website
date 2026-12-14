@@ -4,6 +4,9 @@
 
 export const WL_KEY = "rareluxe_wishlist";
 export const CART_KEY = "rareluxe_cart";
+// Frontend-only profile (name + email). There is no auth backend on this
+// site, so nothing sensitive is ever stored here — no passwords.
+export const USER_KEY = "rareluxe_user";
 
 export const readWishlist = () => {
   try {
@@ -43,6 +46,29 @@ export const writeCart = (items) => {
 
 export const toggleId = (list, id) =>
   list.includes(id) ? list.filter((x) => x !== id) : [...list, id];
+
+export const readUser = () => {
+  try {
+    const v = JSON.parse(localStorage.getItem(USER_KEY) || "null");
+    return v && typeof v === "object" && v.email ? v : null;
+  } catch {
+    return null;
+  }
+};
+
+// user: { name, email } to save, or null to sign out (removes the key).
+export const writeUser = (user) => {
+  try {
+    if (user) {
+      localStorage.setItem(USER_KEY, JSON.stringify({ name: user.name || "", email: user.email || "" }));
+    } else {
+      localStorage.removeItem(USER_KEY);
+    }
+    window.dispatchEvent(new Event("rareluxe-user"));
+  } catch {
+    /* storage unavailable — fail silently */
+  }
+};
 
 const esc = (s) => String(s || "").replace(/&/g, "&amp;").replace(/</g, "&lt;");
 
