@@ -1,5 +1,12 @@
-# https://www.robotstxt.org/robotstxt.html
+# RARE LUXE robots.txt
+# Domain matches the published contact emails (hello@rareluxe.com /
+# support@rareluxe.com). Update if the production domain differs.
 User-agent: *
 Allow: /
+
+# User-specific page (wishlist is saved in the visitor's own browser)
+# and the legacy /login redirect — nothing indexable lives there.
+Disallow: /wishlist
+Disallow: /login
 
 Sitemap: https://rareluxe.com/sitemap.xml

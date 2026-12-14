@@ -131,9 +131,9 @@ function Footer() {
 
               </div>
 
-              <h2 className="footer-brand-name">
+              <p className="footer-brand-name">
                 RARE LUXE
-              </h2>
+              </p>
 
               <p className="footer-tagline">
                 Luxury is not just what you wear.

@@ -5,10 +5,10 @@ import "./Gallery.css";
 const IMAGES = [
   { title: "THE ATELIER", image: "/images/atelier.jpg", className: "atelier", width: 653, height: 369 },
   { title: "EXPLORE STORY ↗", image: "/images/explore-story.jpg", className: "story", width: 426, height: 181 },
-  { title: "THE DETAILS", image: "/images/details-clothing.jpg", className: "clothing", width: 426, height: 135 },
+  { title: "THE DETAILS", image: "/images/details-clothing.jpg", className: "clothing", width: 426, height: 135, alt: "Close-up of clothing details from the RARE LUXE collection" },
   { title: "MODERN ICONS", image: "/images/modern-icons.jpg", className: "modern", width: 327, height: 369 },
   { title: "TIMELESS TAILORING", image: "/images/timeless-tailoring.jpg", className: "tailoring", width: 712, height: 158 },
-  { title: "THE DETAILS", image: "/images/luxury-details.jpg", className: "luxury", width: 712, height: 158 },
+  { title: "THE DETAILS", image: "/images/luxury-details.jpg", className: "luxury", width: 712, height: 158, alt: "Fine luxury fashion details and craftsmanship" },
 ];
 
 function Gallery() {
@@ -37,7 +37,7 @@ function Gallery() {
           >
             <img
               src={item.image}
-              alt={`${item.title} — RARE LUXE editorial photograph`}
+              alt={item.alt || `${item.title} — RARE LUXE editorial photograph`}
               width={item.width}
               height={item.height}
               loading="lazy"

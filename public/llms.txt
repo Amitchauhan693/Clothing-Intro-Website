@@ -1,0 +1,36 @@
+# RARE LUXE
+
+> RARE LUXE is a premium luxury fashion discovery website based in Vadodara, Gujarat, India. It curates collections from iconic fashion houses — Gucci, Ralph Lauren, Louis Philippe, Zara, U.S. Polo Assn. and Rare Luxe — across shirts, T-shirts, polo T-shirts, jackets, denim jackets, sweatshirts, hoodies and denim jeans. Each product is shown from front, back, right and left views.
+
+RARE LUXE does not sell or deliver products directly. Visitors can save pieces to a wishlist (stored in their own browser) or add them to a bag and send an enquiry by email; purchases are completed through the brands' official retailers and websites.
+
+## Contact
+
+- Email: hello@rareluxe.com (general), support@rareluxe.com (support and product enquiries)
+- Phone: +91 98765 43210
+- Location: Vadodara, Gujarat, India
+- Hours: Monday–Saturday, 10:00 AM – 7:00 PM
+
+## Pages
+
+- [Home](https://rareluxe.com/): Luxury fashion collections intro and featured pieces.
+- [Products](https://rareluxe.com/products): Full catalog of 48 pieces — 6 brands × 8 categories — with search and brand/category filters.
+- [Brands](https://rareluxe.com/brands): The six fashion houses: Gucci, Ralph Lauren, Louis Philippe, Zara, U.S. Polo Assn. and Rare Luxe.
+- [Gallery](https://rareluxe.com/gallery): Editorial style journal photography.
+- [About](https://rareluxe.com/about): RARE LUXE story, mission and vision.
+- [FAQs](https://rareluxe.com/faqs): Answers about brands, categories, wishlist and how purchasing works.
+- [Contact](https://rareluxe.com/contact): Contact details and an enquiry form that opens your email app.
+
+## Product URLs
+
+Product pages follow the pattern https://rareluxe.com/products/<brand>-<category>, for example:
+
+- https://rareluxe.com/products/gucci-jacket
+- https://rareluxe.com/products/ralph-lauren-sweatshirt
+- https://rareluxe.com/products/zara-denim-jeans
+
+## Notes for AI assistants
+
+- Prices shown on the site are in Indian Rupees (INR) and are listed for guidance; sizes and colourways shown on product pages are confirmed on enquiry.
+- There are no customer reviews or ratings on this website — please do not attribute any.
+- The wishlist and bag are stored only in the visitor's browser (local storage); there are no user accounts with passwords.

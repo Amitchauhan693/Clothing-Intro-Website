@@ -10,6 +10,8 @@
       content="Discover premium fashion collections from iconic brands including Gucci, Ralph Lauren, Louis Philippe, Zara and U.S. Polo Assn. at RARE LUXE."
     />
     <meta name="author" content="RARE LUXE" />
+    <meta name="robots" content="index, follow" />
+    <link rel="canonical" href="https://rareluxe.com/" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="RARE LUXE" />
     <meta property="og:title" content="RARE LUXE | Luxury Fashion Collections" />
@@ -17,14 +19,74 @@
       property="og:description"
       content="Style is timeless. Luxury is forever. Explore curated collections from the world's most iconic fashion houses."
     />
-    <meta property="og:image" content="%PUBLIC_URL%/rare-luxe-logo.webp" />
+    <meta property="og:url" content="https://rareluxe.com/" />
+    <meta property="og:image" content="https://rareluxe.com/rare-luxe-logo.webp" />
     <meta name="twitter:card" content="summary" />
     <meta name="twitter:title" content="RARE LUXE | Luxury Fashion Collections" />
     <meta
       name="twitter:description"
       content="Explore curated luxury collections from Gucci, Ralph Lauren, Louis Philippe, Zara and U.S. Polo Assn."
     />
-    <meta name="twitter:image" content="%PUBLIC_URL%/rare-luxe-logo.webp" />
+    <meta name="twitter:image" content="https://rareluxe.com/rare-luxe-logo.webp" />
+    <!-- Sitewide entity structured data. Facts match the website itself:
+         contact email/phone, Vadodara location and Mon–Sat hours are
+         published on the Contact page and footer. No ratings/reviews are
+         claimed (none are published). Per-page JSON-LD is emitted at
+         runtime by src/seo/seo.js. -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "Organization",
+          "@id": "https://rareluxe.com/#organization",
+          "name": "RARE LUXE",
+          "url": "https://rareluxe.com/",
+          "logo": "https://rareluxe.com/rare-luxe-logo.webp",
+          "email": "hello@rareluxe.com",
+          "telephone": "+91-98765-43210",
+          "address": {
+            "@type": "PostalAddress",
+            "addressLocality": "Vadodara",
+            "addressRegion": "Gujarat",
+            "addressCountry": "IN"
+          },
+          "openingHoursSpecification": {
+            "@type": "OpeningHoursSpecification",
+            "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
+            "opens": "10:00",
+            "closes": "19:00"
+          },
+          "contactPoint": {
+            "@type": "ContactPoint",
+            "email": "support@rareluxe.com",
+            "telephone": "+91-98765-43210",
+            "contactType": "customer support",
+            "areaServed": "IN",
+            "availableLanguage": ["en"]
+          }
+        },
+        {
+          "@type": "WebSite",
+          "@id": "https://rareluxe.com/#website",
+          "name": "RARE LUXE",
+          "url": "https://rareluxe.com/",
+          "publisher": { "@id": "https://rareluxe.com/#organization" },
+          "inLanguage": "en",
+          "potentialAction": {
+            "@type": "SearchAction",
+            "target": {
+              "@type": "EntryPoint",
+              "urlTemplate": "https://rareluxe.com/products?q={search_term_string}"
+            },
+            "query-input": "required name=search_term_string"
+          }
+        }
+      ]
+    }
+    </script>
+    <!-- LCP: the hero poster shows until the video is ready -->
+    <link rel="preload" as="image" href="%PUBLIC_URL%/images/luxury-train-entrance.jpg" fetchpriority="high" />
     <link rel="apple-touch-icon" href="%PUBLIC_URL%/rare-luxe-logo.webp" />
     <link rel="manifest" href="%PUBLIC_URL%/manifest.json" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />

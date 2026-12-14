@@ -128,9 +128,23 @@ function ProductDetail() {
   return (
     <section className="pd-page">
       <div className="container">
-        <Link to="/products" className="pd-back">
-          ← Back to Products
-        </Link>
+        <nav aria-label="Breadcrumb" className="pd-breadcrumb">
+          <ol>
+            <li>
+              <Link to="/">Home</Link>
+            </li>
+            <li aria-hidden="true">/</li>
+            <li>
+              <Link to="/products">Products</Link>
+            </li>
+            <li aria-hidden="true">/</li>
+            <li>
+              <Link to="/brands">{product.brand}</Link>
+            </li>
+            <li aria-hidden="true">/</li>
+            <li aria-current="page">{product.name}</li>
+          </ol>
+        </nav>
 
         <div className="pd-layout">
           {/* Four-angle gallery */}

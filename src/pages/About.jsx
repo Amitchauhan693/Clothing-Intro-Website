@@ -36,9 +36,9 @@ function About() {
                 OUR STORY
               </span>
 
-              <h2 className="section-title about-heading mb-3">
+              <h1 className="section-title about-heading mb-3">
                 ABOUT RARE LUXE
-              </h2>
+              </h1>
 
               <p className="mb-3">
                 RARE LUXE is a premium fashion discovery destination
@@ -67,9 +67,9 @@ function About() {
 
               <div className="mv-divider" />
 
-              <h4 className="gold-heading mb-2">
+              <h2 className="gold-heading mb-2">
                 Our Mission
-              </h4>
+              </h2>
 
               <p className="mb-3">
                 To make discovering premium fashion simple, inspiring,
@@ -106,9 +106,9 @@ function About() {
 
               <div className="mv-divider" />
 
-              <h4 className="gold-heading mb-2">
+              <h2 className="gold-heading mb-2">
                 Our Vision
-              </h4>
+              </h2>
 
               <p className="mb-3">
                 To become a trusted global destination for

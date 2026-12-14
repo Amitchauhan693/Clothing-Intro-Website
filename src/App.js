@@ -10,7 +10,9 @@ import {
 import Header from "./Components/Header";
 import Footer from "./Components/Footer";
 import Home from "./pages/Home";
-import { getProductById } from "./data/productsData";
+import { getProductById, PRODUCTS, FEATURED_PRODUCTS, BRAND_NAMES } from "./data/productsData";
+import { QUESTIONS } from "./data/faqsData";
+import { applySeo, breadcrumbLd, productLd, faqLd, itemListLd } from "./seo/seo";
 
 // Route-level code splitting: only the homepage ships in the first bundle.
 const Gallery = lazy(() => import("./pages/Gallery"));
@@ -36,7 +38,7 @@ const PAGE_META = {
     "Explore RARE LUXE's iconic fashion houses: Gucci, Ralph Lauren, Louis Philippe, Zara, U.S. Polo Assn. and Rare Luxe.",
   ],
   "/products": [
-    "Products | RARE LUXE",
+    "Luxury Products: Shirts, Jackets, Denim & More | RARE LUXE",
     "Shop shirts, polo t-shirts, jackets, hoodies, sweatshirts and denim from the world's iconic fashion houses.",
   ],
   "/about": [
@@ -66,21 +68,76 @@ function RouteEffects() {
 
   useEffect(() => {
     let meta = PAGE_META[pathname];
+    let jsonLd = null;
+    let type = "website";
+    let image;
+
+    if (pathname === "/") {
+      jsonLd = itemListLd(
+        "Featured Pieces",
+        FEATURED_PRODUCTS.map((p) => ({ name: p.name, path: `/products/${p.id}` }))
+      );
+    } else if (pathname === "/products") {
+      jsonLd = itemListLd(
+        "Luxury Products",
+        PRODUCTS.map((p) => ({ name: p.name, path: `/products/${p.id}` }))
+      );
+    } else if (pathname === "/brands") {
+      jsonLd = itemListLd(
+        "Brands",
+        BRAND_NAMES.map((name) => ({ name }))
+      );
+    } else if (pathname === "/faqs") {
+      jsonLd = faqLd(QUESTIONS);
+    }
+
     if (!meta && pathname.startsWith("/products/")) {
       // Product detail pages: title them after the piece, not "Not Found".
       const product = getProductById(pathname.slice("/products/".length));
-      meta = product
-        ? [
-            `${product.name} | RARE LUXE`,
-            `${product.name} — ${product.category} from ${product.brand}, shown in front, back, right and left views at RARE LUXE.`,
-          ]
-        : undefined;
+      if (product) {
+        meta = [
+          `${product.name} | RARE LUXE`,
+          `${product.name} — ${product.category} from ${product.brand}, shown in front, back, right and left views at RARE LUXE.`,
+        ];
+        type = "product";
+        image = product.images?.front;
+        // Product + breadcrumb structured data, matching the visible
+        // breadcrumb trail rendered by ProductDetail.
+        jsonLd = {
+          "@context": "https://schema.org",
+          "@graph": [
+            productLd(product),
+            breadcrumbLd([
+              { name: "Home", path: "/" },
+              { name: "Products", path: "/products" },
+              { name: product.brand, path: "/brands" },
+              { name: product.name },
+            ]),
+          ],
+        };
+      }
     }
+
     const [title, description] =
       meta || ["Page Not Found | RARE LUXE", "This page could not be found at RARE LUXE."];
-    document.title = title;
-    const metaEl = document.querySelector('meta[name="description"]');
-    if (metaEl) metaEl.setAttribute("content", description);
+
+    // Canonical: clean path only (query variants like /products?q=… and
+    // the /login redirect canonicalize to their indexable parent).
+    const canonicalPath =
+      pathname === "/login" ? "/" : pathname.startsWith("/products/") && !meta ? "/products" : pathname;
+
+    // User-specific / transient / not-found routes must never be indexed.
+    const noindex = pathname === "/wishlist" || pathname === "/login" || !meta;
+
+    applySeo({
+      title,
+      description,
+      path: canonicalPath,
+      type,
+      image,
+      noindex,
+      jsonLd,
+    });
   }, [pathname]);
 
   return null;

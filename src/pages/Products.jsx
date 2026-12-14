@@ -50,7 +50,7 @@ function Products() {
       <div className="container">
         <Reveal className="text-center">
           <p className="gold-text">SWIPE TO EXPLORE</p>
-          <h1 className="section-title">PRODUCT</h1>
+          <h1 className="section-title">Luxury Products</h1>
         </Reveal>
 
         <input

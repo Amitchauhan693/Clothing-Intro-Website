@@ -12,16 +12,32 @@
   overflow-x: clip;
 }
 
-.pd-back {
-  display: inline-block;
+/* Visible breadcrumb trail — mirrors the BreadcrumbList JSON-LD in App.js */
+.pd-breadcrumb {
   margin-bottom: 22px;
-  color: var(--rl-gold-bright);
   font-size: 13px;
   font-weight: 600;
   letter-spacing: 0.08em;
+}
+.pd-breadcrumb ol {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.pd-breadcrumb a {
+  color: var(--rl-gold-bright);
   text-decoration: none;
 }
-.pd-back:hover { color: #ffffff; text-decoration: underline; }
+.pd-breadcrumb a:hover { color: #ffffff; text-decoration: underline; }
+.pd-breadcrumb li[aria-hidden="true"] { color: rgba(244, 233, 206, 0.45); }
+.pd-breadcrumb li[aria-current="page"] {
+  color: var(--rl-cream);
+  overflow-wrap: anywhere;
+}
 
 .pd-layout {
   display: grid;
