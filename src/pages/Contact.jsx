@@ -85,7 +85,7 @@ function Contact() {
 
           {/* LIQUID GLASS CONTACT CARD */}
 
-          <div className="contact-glass-card">
+          <div className="contact-glass-card glass-panel">
 
             {/* EMAIL */}
 
@@ -181,7 +181,7 @@ function Contact() {
         {/* LIQUID GLASS FORM */}
 
         <form
-          className="rare-contact-form contact-glass-form"
+          className="rare-contact-form contact-glass-form glass-panel"
           onSubmit={handleSubmit}
         >
 

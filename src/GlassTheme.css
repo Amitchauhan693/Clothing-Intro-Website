@@ -1,0 +1,80 @@
+/* =====================================================================
+   RARE LUXE — Frosted Glassmorphism design system
+   Centralized glass tokens + reusable utility. Imported in src/index.js
+   AFTER App.css, so these --glass-* values win over the earlier navy
+   token definitions for every var() consumer (e.g. .rl-glass in App.css).
+
+   Component stylesheets (Header.css, FAQ, Contact, ...) keep their own
+   navy-tinted glass surfaces for readability; where a component defines
+   its own background/border, that later-loaded rule wins over
+   .glass-panel. This file supplies the shared frosted system: tokens,
+   the .glass-panel utility, a no-backdrop-filter fallback, reduced blur
+   on small screens, and reduced-motion handling.
+   ===================================================================== */
+
+:root {
+  --glass-bg: rgba(255, 255, 255, 0.08);
+  --glass-hover: rgba(255, 255, 255, 0.16);
+  --glass-active: rgba(255, 255, 255, 0.20);
+  --glass-border: rgba(255, 255, 255, 0.18);
+  --glass-blur: 24px;
+  --glass-radius: 24px;
+  --glass-text: #ffffff;
+  --glass-muted: rgba(255, 255, 255, 0.70);
+  --glass-shadow: 0 8px 32px rgba(0, 0, 0, 0.18);
+}
+
+/* Reusable frosted panel */
+.glass-panel {
+  background: var(--glass-bg);
+  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(150%);
+  backdrop-filter: blur(var(--glass-blur)) saturate(150%);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--glass-radius);
+  box-shadow: var(--glass-shadow), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+  color: var(--glass-text);
+  transition: background-color 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease,
+    transform 0.3s ease;
+}
+
+/* Small screens: lighter blur keeps scrolling smooth on phones while the
+   frosted look (and the page imagery behind it) stays visible. */
+@media (max-width: 767px) {
+  :root {
+    --glass-blur: 16px;
+  }
+}
+
+/* Respect reduced-motion: glass surfaces appear without slide/hover motion */
+@media (prefers-reduced-motion: reduce) {
+  .glass-panel {
+    transition: none;
+  }
+}
+
+/* Fallback for browsers without backdrop-filter: opaque deep navy so text
+   stays readable even though the frost effect is unavailable. Covers the
+   shared .rl-glass surfaces plus every component surface that carries
+   .glass-panel or relies on blur over imagery. */
+@supports not (
+  (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))
+) {
+  :root {
+    --glass-bg: rgba(9, 24, 43, 0.94);
+    --glass-hover: rgba(16, 36, 60, 0.96);
+    --glass-active: rgba(20, 44, 72, 0.98);
+  }
+
+  .glass-panel,
+  .rl-glass,
+  .site-header--inner,
+  .site-header--home.is-scrolled,
+  .hdr-search,
+  .faq-item,
+  .cta-card,
+  .contact-glass-card,
+  .contact-glass-form,
+  .brands-bottom-glass {
+    background: linear-gradient(150deg, #0d2038, #061426);
+  }
+}

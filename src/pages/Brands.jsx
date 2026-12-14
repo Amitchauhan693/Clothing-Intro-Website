@@ -165,7 +165,7 @@ function Brands() {
         </div>
 
         {/* BOTTOM GLASS BAR */}
-        <div className="brands-bottom-glass">
+        <div className="brands-bottom-glass glass-panel">
 
           <div className="bottom-label">
             <span>✧</span>

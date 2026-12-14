@@ -75,7 +75,7 @@ function FAQs() {
               <Reveal
                 as="div"
                 delay={index * 60}
-                className={`faq-item ${isOpen ? "active" : ""}`}
+                className={`faq-item glass-panel ${isOpen ? "active" : ""}`}
                 key={item.question}
               >
                 <h2 className="faq-q-heading">

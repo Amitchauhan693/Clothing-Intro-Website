@@ -161,7 +161,8 @@
 .site-header__actions button:hover,
 .header-icon-link:hover {
   color: var(--rl-gold-bright);
-  opacity: 0.9;
+  background: var(--glass-hover, rgba(255, 255, 255, 0.16));
+  border-radius: 999px;
 }
 
 /* Count badge on wishlist / bag, dot on account */
@@ -201,9 +202,10 @@
   left: 0;
   right: 0;
   padding: 0.75rem 3rem 1.25rem;
-  background: var(--header-solid);
-  -webkit-backdrop-filter: blur(18px) saturate(150%);
-  backdrop-filter: blur(18px) saturate(150%);
+  /* Frosted layer over the page (navy-tinted for text contrast) */
+  background: linear-gradient(160deg, rgba(255, 255, 255, 0.08), rgba(6, 20, 38, 0.62));
+  -webkit-backdrop-filter: blur(var(--glass-blur, 24px)) saturate(150%);
+  backdrop-filter: blur(var(--glass-blur, 24px)) saturate(150%);
   border-bottom: 1px solid var(--header-line);
   box-shadow: 0 18px 40px rgba(0, 0, 0, 0.4);
 }
@@ -289,15 +291,15 @@
 
 .hdr-drawer,
 .hdr-modal {
-  --panel-bg: linear-gradient(160deg, rgba(12, 32, 56, 0.97), rgba(5, 15, 28, 0.98));
+  --panel-bg: linear-gradient(160deg, rgba(255, 255, 255, 0.09), rgba(8, 22, 40, 0.9));
   --panel-line: rgba(231, 199, 121, 0.32);
 
   position: fixed;
   z-index: 2100;
   color: var(--rl-cream);
   background: var(--panel-bg);
-  -webkit-backdrop-filter: blur(20px) saturate(150%);
-  backdrop-filter: blur(20px) saturate(150%);
+  -webkit-backdrop-filter: blur(var(--glass-blur, 24px)) saturate(150%);
+  backdrop-filter: blur(var(--glass-blur, 24px)) saturate(150%);
   border-left: 1px solid var(--panel-line);
   font-family: "Poppins", system-ui, sans-serif;
   font-size: 0.92rem;

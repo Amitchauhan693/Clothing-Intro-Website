@@ -183,7 +183,7 @@ function BagDrawer({ items, onClose }) {
   }, [items, total]);
 
   return (
-    <aside className="hdr-drawer" role="dialog" aria-modal="true" aria-label="Shopping bag">
+    <aside className="hdr-drawer glass-panel" role="dialog" aria-modal="true" aria-label="Shopping bag">
       <div className="hdr-drawer__head">
         <h2>Shopping Bag ({items.reduce((s, i) => s + (i.qty || 1), 0)})</h2>
         <button ref={closeRef} type="button" className="hdr-close" onClick={onClose} aria-label="Close bag">
@@ -299,7 +299,7 @@ function AccountPanel({ user, onSignIn, onSignOut, onClose }) {
   };
 
   return (
-    <div className="hdr-modal" role="dialog" aria-modal="true" aria-label="Account">
+    <div className="hdr-modal glass-panel" role="dialog" aria-modal="true" aria-label="Account">
       <button type="button" className="hdr-close hdr-modal__close" onClick={onClose} aria-label="Close account panel">
         <Icon name="close" />
       </button>

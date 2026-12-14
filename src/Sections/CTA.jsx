@@ -5,7 +5,7 @@ import './CTA.css';
 function CTA() {
   return (
     <section className="cta-section">
-      <div className="container text-center cta-card">
+      <div className="container text-center cta-card glass-panel">
 
         <span className="cta-label">YOUR STYLE, YOUR STORY</span>
 
