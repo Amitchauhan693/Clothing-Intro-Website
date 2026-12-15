@@ -1,39 +1,75 @@
+
 <!DOCTYPE html>
 <html lang="en">
   <head>
     <meta charset="utf-8" />
-    <link rel="icon" type="image/webp" href="%PUBLIC_URL%/rare-luxe-logo.webp" />
-    <link rel="icon" type="image/x-icon" href="%PUBLIC_URL%/favicon.ico" />
+
+    <!-- Website Favicon -->
+    <link
+      rel="icon"
+      type="image/webp"
+      href="%PUBLIC_URL%/rare-luxe-logo.webp"
+    />
+
+    <!-- Browser fallback -->
+    <link
+      rel="alternate icon"
+      type="image/x-icon"
+      href="%PUBLIC_URL%/favicon.ico"
+    />
+
+    <!-- Apple Touch Icon -->
+    <link
+      rel="apple-touch-icon"
+      href="%PUBLIC_URL%/rare-luxe-logo.webp"
+    />
+
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#061426" />
+
+    <!-- SEO -->
     <meta
       name="description"
       content="Discover premium fashion collections from iconic brands including Gucci, Ralph Lauren, Louis Philippe, Zara and U.S. Polo Assn. at RARE LUXE."
     />
     <meta name="author" content="RARE LUXE" />
     <meta name="robots" content="index, follow" />
+
     <link rel="canonical" href="https://rareluxe.com/" />
+
+    <!-- Open Graph / Social SEO -->
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="RARE LUXE" />
-    <meta property="og:title" content="RARE LUXE | Luxury Fashion Collections" />
+    <meta
+      property="og:title"
+      content="RARE LUXE | Luxury Fashion Collections"
+    />
     <meta
       property="og:description"
       content="Style is timeless. Luxury is forever. Explore curated collections from the world's most iconic fashion houses."
     />
     <meta property="og:url" content="https://rareluxe.com/" />
-    <meta property="og:image" content="https://rareluxe.com/rare-luxe-logo.webp" />
+    <meta
+      property="og:image"
+      content="https://rareluxe.com/rare-luxe-logo.webp"
+    />
+
+    <!-- Twitter SEO -->
     <meta name="twitter:card" content="summary" />
-    <meta name="twitter:title" content="RARE LUXE | Luxury Fashion Collections" />
+    <meta
+      name="twitter:title"
+      content="RARE LUXE | Luxury Fashion Collections"
+    />
     <meta
       name="twitter:description"
       content="Explore curated luxury collections from Gucci, Ralph Lauren, Louis Philippe, Zara and U.S. Polo Assn."
     />
-    <meta name="twitter:image" content="https://rareluxe.com/rare-luxe-logo.webp" />
-    <!-- Sitewide entity structured data. Facts match the website itself:
-         contact email/phone, Vadodara location and Mon–Sat hours are
-         published on the Contact page and footer. No ratings/reviews are
-         claimed (none are published). Per-page JSON-LD is emitted at
-         runtime by src/seo/seo.js. -->
+    <meta
+      name="twitter:image"
+      content="https://rareluxe.com/rare-luxe-logo.webp"
+    />
+
+    <!-- Organization & Website Structured Data -->
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
@@ -54,7 +90,14 @@
           },
           "openingHoursSpecification": {
             "@type": "OpeningHoursSpecification",
-            "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
+            "dayOfWeek": [
+              "Monday",
+              "Tuesday",
+              "Wednesday",
+              "Thursday",
+              "Friday",
+              "Saturday"
+            ],
             "opens": "10:00",
             "closes": "19:00"
           },
@@ -72,7 +115,9 @@
           "@id": "https://rareluxe.com/#website",
           "name": "RARE LUXE",
           "url": "https://rareluxe.com/",
-          "publisher": { "@id": "https://rareluxe.com/#organization" },
+          "publisher": {
+            "@id": "https://rareluxe.com/#organization"
+          },
           "inLanguage": "en",
           "potentialAction": {
             "@type": "SearchAction",
@@ -86,20 +131,36 @@
       ]
     }
     </script>
-    <!-- LCP: the hero poster shows until the video is ready -->
-    <link rel="preload" as="image" href="%PUBLIC_URL%/images/luxury-train-entrance.jpg" fetchpriority="high" />
-    <link rel="apple-touch-icon" type="image/webp" href="%PUBLIC_URL%/rare-luxe-logo.webp" />
+
+    <!-- Performance Optimization / LCP -->
+    <link
+      rel="preload"
+      as="image"
+      href="%PUBLIC_URL%/images/luxury-train-entrance.jpg"
+      fetchpriority="high"
+    />
+
+    <!-- PWA Manifest -->
     <link rel="manifest" href="%PUBLIC_URL%/manifest.json" />
+
+    <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+
     <link
       href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Poppins:wght@300;400;500;600;700&display=swap"
       rel="stylesheet"
     />
+
+    <!-- Website Title -->
     <title>RARE LUXE | Luxury Fashion Collections</title>
   </head>
+
   <body>
-    <noscript>You need to enable JavaScript to run this app.</noscript>
+    <noscript>
+      You need to enable JavaScript to run this app.
+    </noscript>
+
     <div id="root"></div>
   </body>
 </html>
