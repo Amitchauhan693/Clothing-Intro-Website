@@ -6,7 +6,7 @@ import {
   useLocation,
   useNavigate,
 } from "react-router-dom";
-
+import ResetPassword from "./pages/ResetPassword";
 import Header from "./Components/Header";
 import Footer from "./Components/Footer";
 import Home from "./pages/Home";
@@ -182,6 +182,10 @@ function PageShell() {
           <Route path="/login" element={<LoginRedirect />} />
           <Route path="/products/:id" element={<ProductDetail />} />
           <Route path="*" element={<NotFound />} />
+          <Route
+  path="/reset-password"
+  element={<ResetPassword />}
+/>
         </Routes>
       </Suspense>
     </div>

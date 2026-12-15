@@ -11,31 +11,77 @@ import {
   FaPinterestP,
   FaYoutube,
 } from "react-icons/fa";
+
 import { FaXTwitter } from "react-icons/fa6";
+import { supabase } from "../lib/supabaseClient";
 import "./Contact.css";
 
 function Contact() {
   const [notice, setNotice] = useState(null);
+  const [loading, setLoading] = useState(false);
 
-  // This site has no mail server/backend, so the form must NOT claim a
-  // message was received. Instead it composes a real email in the
-  // visitor's own mail app (mailto:) — nothing is sent until they press
-  // send there. The address below is the site's published contact email.
-  const handleSubmit = (e) => {
+  // SUPABASE CONTACT DATABASE
+
+  const handleSubmit = async (e) => {
     e.preventDefault();
-    const data = new FormData(e.target);
-    const name = data.get("name") || "";
-    const email = data.get("email") || "";
-    const phone = data.get("phone") || "";
-    const subject = data.get("subject") || "RARE LUXE enquiry";
-    const message = data.get("message") || "";
-    const href =
-      `mailto:support@rareluxe.com` +
-      `?subject=${encodeURIComponent(`[RARE LUXE] ${subject}`)}` +
-      `&body=${encodeURIComponent(
-        `Name: ${name}\nEmail: ${email}\nPhone: ${phone}\n\n${message}`
-      )}`;
-    setNotice(href);
+
+    if (loading) return;
+
+    const form = e.currentTarget;
+    const data = new FormData(form);
+
+    const name = String(data.get("name") || "").trim();
+    const email = String(data.get("email") || "").trim();
+    const phone = String(data.get("phone") || "").trim();
+    const subject = String(data.get("subject") || "").trim();
+    const message = String(data.get("message") || "").trim();
+
+    // Form Validation
+
+    if (!name || !email || !phone || !subject || !message) {
+      setNotice("Please fill in all required fields.");
+      return;
+    }
+
+    if (!/^[0-9]{10}$/.test(phone)) {
+      setNotice("Please enter a valid 10-digit mobile number.");
+      return;
+    }
+
+    setLoading(true);
+    setNotice(null);
+
+    try {
+      const { error } = await supabase
+        .from("contact_messages")
+        .insert([
+          {
+            name: name,
+            email: email,
+            phone: phone,
+            subject: subject,
+            message: message,
+          },
+        ]);
+
+      if (error) throw error;
+
+      setNotice("Message submitted successfully!");
+
+      console.log("Contact Message Saved To Supabase");
+
+      form.reset();
+
+    } catch (error) {
+      console.error("Contact Database Error:", error.message);
+
+      setNotice(
+        "Failed to send message. Please try again."
+      );
+
+    } finally {
+      setLoading(false);
+    }
   };
 
   const socialLinks = [
@@ -97,7 +143,12 @@ function Contact() {
 
               <div>
                 <h4>Email</h4>
-                <p><a href="mailto:support@rareluxe.com">support@rareluxe.com</a></p>
+
+                <p>
+                  <a href="mailto:support@rareluxe.com">
+                    support@rareluxe.com
+                  </a>
+                </p>
               </div>
 
             </div>
@@ -112,7 +163,12 @@ function Contact() {
 
               <div>
                 <h4>Phone</h4>
-                <p><a href="tel:+919876543210">+91 98765 43210</a></p>
+
+                <p>
+                  <a href="tel:+919876543210">
+                    +91 98765 43210
+                  </a>
+                </p>
               </div>
 
             </div>
@@ -285,16 +341,22 @@ function Contact() {
           <button
             type="submit"
             className="contact-submit-btn"
+            disabled={loading}
           >
-            SEND MESSAGE <span>→</span>
+            {loading ? "SENDING..." : "SEND MESSAGE"}
+
+            <span>→</span>
           </button>
 
+          {/* SUCCESS / ERROR MESSAGE */}
+
           {notice && (
-            <p className="contact-notice rl-notice" role="status" aria-live="polite">
-              This form doesn’t send from the website itself — it opens your
-              email app with your message ready. Press send there to deliver
-              it to <a href={notice}>support@rareluxe.com</a>, or just write to
-              us directly at that address.
+            <p
+              className="contact-notice rl-notice"
+              role="status"
+              aria-live="polite"
+            >
+              {notice}
             </p>
           )}
 

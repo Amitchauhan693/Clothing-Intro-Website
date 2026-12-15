@@ -3,7 +3,11 @@ import { Link } from "react-router-dom";
 import ProductViewer from "../Components/ProductViewer";
 import Reveal from "../Components/Reveal";
 import CTA from "../Sections/CTA";
-import { FEATURED_PRODUCTS } from "../data/productsData";
+import {
+  PRODUCTS,
+  FEATURED_PRODUCTS,
+} from "../data/productsData";
+import { supabase } from "../lib/supabaseClient";
 import "./Home.css";
 
 const JOURNEY_IMAGES = [
@@ -34,28 +38,164 @@ const JOURNEY_IMAGES = [
 ];
 
 function Home() {
-  // Respect prefers-reduced-motion: never autoplay the hero video for
-  // users who asked the OS/browser to minimize movement. The poster
-  // (a local editorial still) shows instead of a blank/black frame.
+
+  // ========================================
+  // FEATURED PRODUCTS STATE
+  // ========================================
+
+  const [featuredProducts, setFeaturedProducts] =
+    useState(FEATURED_PRODUCTS);
+
+  // ========================================
+  // FETCH FEATURED PRODUCTS FROM SUPABASE
+  // ========================================
+
+  useEffect(() => {
+    let active = true;
+
+    const fetchFeaturedProducts = async () => {
+      try {
+        const { data, error } = await supabase
+          .from("products")
+          .select("*")
+          .eq("featured", true);
+
+        if (error) throw error;
+
+        if (!active) return;
+
+        // Preserve existing product properties
+
+        const updatedProducts = data.map((item) => {
+          const localProduct = PRODUCTS.find(
+            (product) =>
+              String(product.id) === String(item.id)
+          );
+
+          return {
+            ...localProduct,
+            ...item,
+
+            price: Number(
+              item.price ?? localProduct?.price ?? 0
+            ),
+
+            originalPrice: Number(
+              item.originalPrice ??
+              item.original_price ??
+              localProduct?.originalPrice ??
+              0
+            ),
+
+            stockStatus:
+              item.stockStatus ??
+              item.stock_status ??
+              localProduct?.stockStatus,
+
+            images:
+              item.images ??
+              localProduct?.images ??
+              {},
+
+            sizes:
+              item.sizes ??
+              localProduct?.sizes ??
+              [],
+
+            colors:
+              item.colors ??
+              localProduct?.colors ??
+              [],
+
+            tags:
+              item.tags ??
+              localProduct?.tags ??
+              [],
+          };
+        });
+
+        // Preserve featured product order
+
+        const order = new Map(
+          FEATURED_PRODUCTS.map((product, index) => [
+            String(product.id),
+            index,
+          ])
+        );
+
+        updatedProducts.sort(
+          (a, b) =>
+            (order.get(String(a.id)) ??
+              FEATURED_PRODUCTS.length) -
+            (order.get(String(b.id)) ??
+              FEATURED_PRODUCTS.length)
+        );
+
+        setFeaturedProducts(updatedProducts);
+
+        console.log(
+          "Featured Products Loaded From Supabase:",
+          data.length
+        );
+
+      } catch (error) {
+        console.error(
+          "Featured Products Database Error:",
+          error.message
+        );
+      }
+    };
+
+    fetchFeaturedProducts();
+
+    return () => {
+      active = false;
+    };
+  }, []);
+
+  // ========================================
+  // HERO VIDEO MOTION SETTINGS
+  // ========================================
+
   const prefersReducedMotion = () =>
     typeof window !== "undefined" &&
     typeof window.matchMedia === "function" &&
-    window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    window.matchMedia(
+      "(prefers-reduced-motion: reduce)"
+    ).matches;
 
-  const [reduceMotion, setReduceMotion] = useState(prefersReducedMotion);
+  const [reduceMotion, setReduceMotion] =
+    useState(prefersReducedMotion);
 
   useEffect(() => {
-    if (typeof window.matchMedia !== "function") return undefined;
-    const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
-    const onChange = (e) => setReduceMotion(e.matches);
+    if (typeof window.matchMedia !== "function") {
+      return undefined;
+    }
+
+    const mq = window.matchMedia(
+      "(prefers-reduced-motion: reduce)"
+    );
+
+    const onChange = (e) =>
+      setReduceMotion(e.matches);
+
     mq.addEventListener?.("change", onChange);
-    return () => mq.removeEventListener?.("change", onChange);
+
+    return () =>
+      mq.removeEventListener?.("change", onChange);
+
   }, []);
 
   return (
     <>
+
       {/* HERO SECTION */}
-      <section className="hero-section" data-rl-hero>
+
+      <section
+        className="hero-section"
+        data-rl-hero
+      >
+
         <video
           className="hero-video-bg"
           autoPlay={!reduceMotion}
@@ -67,14 +207,24 @@ function Home() {
           aria-hidden="true"
           tabIndex={-1}
         >
-          {/* Re-encoded: 4K/99 MB original -> 1080p/5.6 MB, faststart */}
-          <source src="/women-hero.mp4" type="video/mp4" />
+
+          <source
+            src="/women-hero.mp4"
+            type="video/mp4"
+          />
+
         </video>
 
-        <div className="hero-overlay" aria-hidden="true"></div>
+        <div
+          className="hero-overlay"
+          aria-hidden="true"
+        ></div>
 
         <div className="container hero-content">
-          <p className="gold-text">WELCOME TO RARE LUXE</p>
+
+          <p className="gold-text">
+            WELCOME TO RARE LUXE
+          </p>
 
           <h1>
             STYLE IS <span>TIMELESS.</span>
@@ -87,41 +237,72 @@ function Home() {
             most iconic fashion brands.
           </p>
 
-          <Link to="/products" className="gold-btn">
+          <Link
+            to="/products"
+            className="gold-btn"
+          >
             EXPLORE COLLECTION
           </Link>
+
         </div>
+
       </section>
 
       {/* INTRODUCTION */}
-      <section className="luxury-intro section-padding text-center">
-        <Reveal className="container">
-          <p className="gold-text">DISCOVER RARE LUXE</p>
 
-          <h2 className="section-title">Luxury Beyond Fashion</h2>
+      <section className="luxury-intro section-padding text-center">
+
+        <Reveal className="container">
+
+          <p className="gold-text">
+            DISCOVER RARE LUXE
+          </p>
+
+          <h2 className="section-title">
+            Luxury Beyond Fashion
+          </h2>
 
           <p className="section-description">
-            RARE LUXE brings together timeless designs, premium fashion
-            and iconic brands to redefine your style.
+            RARE LUXE brings together timeless designs,
+            premium fashion and iconic brands to redefine
+            your style.
           </p>
+
         </Reveal>
+
       </section>
 
       {/* THREE EDITORIAL PHOTOS */}
+
       <section className="journey-section">
+
         <div className="container">
+
           <Reveal className="journey-heading text-center">
-            <p className="gold-text">THE JOURNEY OF ELEGANCE</p>
+
+            <p className="gold-text">
+              THE JOURNEY OF ELEGANCE
+            </p>
+
             <h2>RARE LUXE</h2>
+
             <p className="journey-tagline">
               A JOURNEY THROUGH TIMELESS LUXURY
             </p>
+
             <span className="journey-divider"></span>
+
           </Reveal>
 
           <div className="journey-gallery">
+
             {JOURNEY_IMAGES.map((photo, index) => (
-              <article className={`journey-card journey-card-${index + 1}`} key={photo.src}>
+
+              <article
+                className={`journey-card journey-card-${index + 1}`}
+                key={photo.src}
+              >
+
                 <img
                   src={photo.src}
                   alt={photo.alt}
@@ -130,51 +311,109 @@ function Home() {
                   loading="lazy"
                   decoding="async"
                 />
-                <div className="journey-card-shade" aria-hidden="true"></div>
+
+                <div
+                  className="journey-card-shade"
+                  aria-hidden="true"
+                ></div>
+
                 <div className="journey-card-caption">
+
                   <span>{photo.title}</span>
+
                   <p>{photo.subtitle}</p>
+
                 </div>
+
               </article>
+
             ))}
+
           </div>
 
           <p className="journey-footer">
             RARE LUXE <span>—</span> BEYOND THE ORDINARY
           </p>
+
         </div>
+
       </section>
 
-      {/* FEATURED PRODUCTS */}
+      {/* FEATURED PRODUCTS FROM SUPABASE */}
+
       <section className="featured-section section-padding">
+
         <div className="container">
+
           <Reveal className="text-center featured-heading">
-            <p className="gold-text">HANDPICKED FOR YOU</p>
-            <h2 className="section-title">Featured Pieces</h2>
-            <p className="section-description">
-              Discover exceptional pieces selected from iconic fashion collections.
+
+            <p className="gold-text">
+              HANDPICKED FOR YOU
             </p>
+
+            <h2 className="section-title">
+              Featured Pieces
+            </h2>
+
+            <p className="section-description">
+              Discover exceptional pieces selected
+              from iconic fashion collections.
+            </p>
+
           </Reveal>
 
           <div className="row g-4 mt-3">
-            {FEATURED_PRODUCTS.map((product, i) => (
-              <div className="col-lg-3 col-md-6 col-sm-6" key={product.id}>
+
+            {featuredProducts.map((product, i) => (
+
+              <div
+                className="col-lg-3 col-md-6 col-sm-6"
+                key={product.id}
+              >
+
                 <Reveal delay={i * 90}>
+
                   <ProductViewer product={product} />
+
                 </Reveal>
+
               </div>
+
             ))}
+
           </div>
+
+          {featuredProducts.length === 0 && (
+
+            <div className="text-center mt-4" role="status">
+
+              <p className="gold-text">
+                No featured pieces available at the moment.
+              </p>
+
+            </div>
+
+          )}
 
           <div className="text-center mt-5">
-            <Link to="/products" className="gold-btn">
+
+            <Link
+              to="/products"
+              className="gold-btn"
+            >
               VIEW ALL PRODUCTS
             </Link>
+
           </div>
+
         </div>
+
       </section>
 
+      {/* CTA SECTION */}
+
       <CTA />
+
     </>
   );
 }
