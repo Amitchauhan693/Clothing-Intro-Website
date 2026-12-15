@@ -53,6 +53,55 @@ const ICON_PATHS = {
   close: <path d="M6 6l12 12M18 6 6 18" />,
 };
 
+/* RARE LUXE brand mark: Champagne Gold (#D4AF69) RL monogram on
+   Midnight Navy (#0B1424) — mirrors public/favicon.svg. */
+function BrandMark({ size = 38 }) {
+  return (
+    <svg
+      className="site-header__mark"
+      width={size}
+      height={size}
+      viewBox="0 0 512 512"
+      aria-hidden="true"
+      focusable="false"
+    >
+      <rect width="512" height="512" rx="96" fill="#0B1424" />
+      <rect
+        x="26"
+        y="26"
+        width="460"
+        height="460"
+        rx="76"
+        fill="none"
+        stroke="#D4AF69"
+        strokeWidth="10"
+      />
+      <text
+        x="196"
+        y="326"
+        textAnchor="middle"
+        fontFamily="Cinzel, Georgia, serif"
+        fontSize="228"
+        fontWeight="700"
+        fill="#D4AF69"
+      >
+        R
+      </text>
+      <text
+        x="304"
+        y="340"
+        textAnchor="middle"
+        fontFamily="Cinzel, Georgia, serif"
+        fontSize="228"
+        fontWeight="700"
+        fill="#D4AF69"
+      >
+        L
+      </text>
+    </svg>
+  );
+}
+
 function Icon({ name, size = 20 }) {
   return (
     <svg
@@ -353,6 +402,10 @@ function AccountPanel({ user, onSignOut, onClose, closing }) {
       onKeyDown={trapFocus}
     >
       <div className="hdr-account__inner">
+        <div className="hdr-account__brand">
+          <BrandMark size={44} />
+          <span className="hdr-account__brand-word">RARE LUXE</span>
+        </div>
         <div className="hdr-account__head">
           <h2 id="hdr-account-title">My Account</h2>
           <button

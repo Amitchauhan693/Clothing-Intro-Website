@@ -4,8 +4,7 @@ import { ALL_PRODUCTS, FEATURED_PRODUCTS, getProductById } from './data/products
 
 test('renders RARE LUXE header and hero', () => {
   render(<App />);
-  // Header brand + hero headline (the old CRA test asserted a
-  // "learn react" link that never existed on this site).
+  // Header brand + hero headline.
   expect(screen.getAllByText(/RARE LUXE/i).length).toBeGreaterThan(0);
   expect(screen.getByText(/STYLE IS/i)).toBeInTheDocument();
 });

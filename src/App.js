@@ -26,7 +26,7 @@ const NotFound = lazy(() => import("./pages/NotFound"));
 const ProductDetail = lazy(() => import("./pages/ProductDetail"));
 const PAGE_META = {
   "/": [
-    "RARE LUXE | Luxury Fashion Collections",
+    "RARE LUXE | Luxury Fashion Collection",
     "Discover premium fashion collections from iconic brands including Gucci, Ralph Lauren, Louis Philippe, Zara and U.S. Polo Assn. at RARE LUXE.",
   ],
   "/gallery": [
@@ -164,6 +164,9 @@ function PageShell() {
         fallback={
           <div className="page-loading" role="status" aria-label="Loading page">
             <span className="page-loading-dot" aria-hidden="true" />
+            <span className="page-loading-brand" aria-hidden="true">
+              RARE LUXE
+            </span>
           </div>
         }
       >

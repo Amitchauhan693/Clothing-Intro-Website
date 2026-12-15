@@ -96,7 +96,7 @@ function Footer() {
 
           <img
             src={`${PUB}/rare-luxe-logo.webp`}
-            alt=""
+            alt="RARE LUXE"
             width="256"
             height="256"
           />

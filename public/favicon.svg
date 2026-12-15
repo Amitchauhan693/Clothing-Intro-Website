@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="RARE LUXE">
+  <title>RARE LUXE</title>
+  <defs>
+    <linearGradient id="rl-gold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#F4D58E"/>
+      <stop offset="0.52" stop-color="#D4AF69"/>
+      <stop offset="1" stop-color="#A87F3D"/>
+    </linearGradient>
+  </defs>
+  <!-- Midnight Navy field -->
+  <rect width="512" height="512" rx="96" fill="#0B1424"/>
+  <!-- Champagne Gold double frame -->
+  <rect x="26" y="26" width="460" height="460" rx="76" fill="none" stroke="#D4AF69" stroke-width="5"/>
+  <rect x="40" y="40" width="432" height="432" rx="64" fill="none" stroke="#D4AF69" stroke-width="1.5" opacity="0.35"/>
+  <!-- Interlocked RL monogram -->
+  <text x="196" y="326" text-anchor="middle" font-family="Cinzel, 'Playfair Display', Georgia, 'Times New Roman', serif" font-size="228" font-weight="700" fill="url(#rl-gold)">R</text>
+  <text x="304" y="340" text-anchor="middle" font-family="Cinzel, 'Playfair Display', Georgia, 'Times New Roman', serif" font-size="228" font-weight="700" fill="url(#rl-gold)">L</text>
+  <!-- Diamond accent -->
+  <path d="M256 384 L267 399 L256 414 L245 399 Z" fill="#D4AF69"/>
+</svg>

@@ -586,6 +586,17 @@ button {
   min-height: 60vh;
   display: grid;
   place-items: center;
+  align-content: center;
+  gap: 18px;
+}
+.page-loading-brand {
+  font-family: "Cinzel", Georgia, serif;
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.35em;
+  /* optically re-centres the tracked-out wordmark */
+  text-indent: 0.35em;
+  color: var(--rl-gold-bright);
 }
 .page-loading-dot {
   width: 44px;
