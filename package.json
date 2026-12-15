@@ -4,6 +4,7 @@
   "private": true,
   "description": "RARE LUXE — premium luxury fashion discovery: Gucci, Ralph Lauren, Louis Philippe, Zara, U.S. Polo Assn. and Rare Luxe collections.",
   "dependencies": {
+    "@supabase/supabase-js": "^2.120.1",
     "@testing-library/dom": "^10.4.2",
     "@testing-library/jest-dom": "^6.9.1",
     "@testing-library/react": "^16.3.3",
